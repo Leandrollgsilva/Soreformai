@@ -1,0 +1,1119 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Só ReformAI — portal 100% gratuito sobre a reforma tributária do consumo: oráculo de dúvidas técnicas, simulador de impactos de CBS e IBS e fontes oficiais para contadores, empresários e interessados." />
+    <link rel="icon" href="data:," />
+    <title>Só ReformAI — portal gratuito da reforma tributária</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef2f5;
+        --surface: #ffffff;
+        --ink: #0c1b2a;
+        --ink-soft: #3f5468;
+        --line: #cfdbe5;
+        --pain: #c6530c;
+        --pain-soft: #fdeadd;
+        --solve: #0a705c;
+        --solve-soft: #dff3ec;
+        --panel: #0c1b2a;
+        --panel-2: #12283d;
+        --panel-ink: #eef5fa;
+        --panel-soft: #a9c0d2;
+        --panel-line: #27445e;
+        --lime: #b8e62e;
+        --focus: #0a705c;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #08131e;
+          --surface: #0e1e2e;
+          --ink: #eaf2f8;
+          --ink-soft: #a8bccc;
+          --line: #20384e;
+          --pain: #ff9a52;
+          --pain-soft: #33200f;
+          --solve: #3fd6b2;
+          --solve-soft: #0d2e28;
+          --panel: #050d16;
+          --panel-2: #0b1c2c;
+          --panel-ink: #eef5fa;
+          --panel-soft: #8fa9bd;
+          --panel-line: #1d344a;
+          --focus: #b8e62e;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input, select, textarea { font: inherit; }
+      button { min-height: 2.75rem; cursor: pointer; }
+      a { color: var(--solve); }
+      a:hover { text-decoration-thickness: 2px; }
+      :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+      .wrap { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem; }
+      @media (min-width: 48rem) { .wrap { padding: 0 2.5rem; } }
+      section { scroll-margin-top: 1.5rem; }
+      header {
+        display: flex; align-items: center; justify-content: space-between;
+        flex-wrap: wrap; gap: 0.9rem 1.5rem; padding: 1.3rem 0 0;
+      }
+      .wordmark {
+        font-family: "Archivo", sans-serif; font-weight: 800;
+        font-size: 1.35rem; letter-spacing: -0.02em; line-height: 1;
+        white-space: nowrap; color: var(--ink); text-decoration: none;
+      }
+      .wordmark .ai { color: var(--solve); }
+      nav.main {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.15rem;
+        font-size: 0.95rem; font-weight: 500;
+      }
+      nav.main a { color: var(--ink); text-decoration: none; padding: 0.35rem 0; }
+      nav.main a:hover { color: var(--solve); text-decoration: underline; text-underline-offset: 0.3rem; }
+      .free-badge {
+        display: inline-flex; align-items: center; gap: 0.5rem;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; font-weight: 500;
+        border: 1px solid var(--line); background: var(--surface);
+        border-radius: 999px; padding: 0.45rem 0.9rem; white-space: nowrap;
+      }
+      .free-badge .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--solve); flex: none; }
+      .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 3rem 0 3.2rem; align-items: start; }
+      @media (min-width: 64rem) {
+        .hero { grid-template-columns: 1fr 1fr; gap: 3.5rem; padding: 4.2rem 0 4rem; }
+      }
+      .context { font-family: "IBM Plex Mono", monospace; font-size: 0.85rem; color: var(--ink-soft); margin: 0.4rem 0 1.1rem; }
+      .context b { color: var(--ink); font-weight: 500; }
+      h1 {
+        font-family: "Archivo", sans-serif; font-weight: 800;
+        font-size: clamp(2.45rem, 6.5vw, 4.1rem);
+        line-height: 1.04; letter-spacing: -0.025em;
+        margin: 0 0 1.35rem; text-wrap: balance;
+      }
+      h1 .pain { color: var(--pain); }
+      h1 .solve { color: var(--solve); }
+      .lede { font-size: clamp(1.05rem, 2.4vw, 1.22rem); color: var(--ink-soft); margin: 0 0 1.6rem; max-width: 36rem; }
+      .lede strong { color: var(--ink); font-weight: 600; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.8rem; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 0.55rem;
+        border-radius: 999px; padding: 0.8rem 1.45rem;
+        font-weight: 600; font-size: 1rem; text-decoration: none;
+        border: 1px solid transparent; min-height: 2.75rem;
+      }
+      .btn-primary { background: var(--ink); color: var(--bg); }
+      @media (prefers-color-scheme: dark) { .btn-primary { background: var(--lime); color: #0c1b2a; } }
+      .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      .btn:hover { text-decoration: underline; text-underline-offset: 0.25rem; }
+      .hero-points { margin: 0; padding: 0; list-style: none; max-width: 34rem; }
+      .hero-points li {
+        display: flex; gap: 0.7rem; padding: 0.65rem 0;
+        border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.98rem;
+      }
+      .hero-points li strong { color: var(--ink); font-weight: 600; }
+      .hero-points .tick { color: var(--solve); font-weight: 700; flex: none; }
+      .oracle {
+        background: var(--panel); color: var(--panel-ink);
+        border: 1px solid var(--panel-line);
+        border-radius: 1.5rem; padding: 1.6rem 1.4rem 1.4rem;
+      }
+      @media (min-width: 48rem) { .oracle { padding: 2rem 2rem 1.6rem; } }
+      .oracle-head {
+        display: flex; flex-wrap: wrap; align-items: baseline;
+        justify-content: space-between; gap: 0.4rem 1rem; margin-bottom: 0.35rem;
+      }
+      .oracle-head h2 { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.55rem; letter-spacing: -0.02em; margin: 0; }
+      .oracle-head h2 .ai { color: var(--lime); }
+      .oracle-tag { font-family: "IBM Plex Mono", monospace; font-size: 0.78rem; color: var(--panel-soft); }
+      .oracle-sub { color: var(--panel-soft); margin: 0 0 1.2rem; font-size: 0.97rem; }
+      .chat-log {
+        display: flex; flex-direction: column; gap: 0.8rem;
+        max-height: 26rem; overflow-y: auto;
+        padding: 0.2rem 0.15rem 0.4rem; scrollbar-width: thin;
+      }
+      .msg { max-width: 92%; border-radius: 1rem; padding: 0.85rem 1.05rem; font-size: 0.97rem; overflow-wrap: anywhere; }
+      .msg p { margin: 0 0 0.55rem; }
+      .msg p:last-child { margin-bottom: 0; }
+      .msg ul { margin: 0.3rem 0 0.55rem; padding-left: 1.15rem; }
+      .msg li { margin: 0.2rem 0; }
+      .msg .msg-title { font-weight: 600; color: var(--panel-ink); }
+      .msg .fonte {
+        font-family: "IBM Plex Mono", monospace; font-size: 0.76rem;
+        color: var(--panel-soft); border-top: 1px solid var(--panel-line);
+        padding-top: 0.55rem; margin-top: 0.7rem;
+      }
+      .msg-oracle { background: var(--panel-2); border: 1px solid var(--panel-line); align-self: flex-start; border-bottom-left-radius: 0.3rem; }
+      .msg-user { background: var(--lime); color: #0c1b2a; align-self: flex-end; border-bottom-right-radius: 0.3rem; font-weight: 500; }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; }
+      .chip {
+        background: transparent; color: var(--panel-ink);
+        border: 1px solid var(--panel-line); border-radius: 999px;
+        padding: 0.5rem 0.95rem; font-size: 0.88rem; font-weight: 500; min-height: 2.5rem;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .chip:hover { border-color: var(--lime); background: rgba(184, 230, 46, 0.07); }
+      .chat-form { display: flex; gap: 0.6rem; margin-top: 1rem; }
+      .chat-form label { position: absolute; left: -9999px; }
+      .chat-form input {
+        flex: 1; min-width: 0; min-height: 3rem;
+        background: var(--panel-2); color: var(--panel-ink);
+        border: 1px solid var(--panel-line); border-radius: 0.9rem;
+        padding: 0.7rem 1rem; font-size: 1rem;
+      }
+      .chat-form input::placeholder { color: var(--panel-soft); }
+      .chat-form button {
+        background: var(--lime); color: #0c1b2a; border: 0; border-radius: 0.9rem;
+        padding: 0.7rem 1.3rem; font-weight: 700; flex: none;
+      }
+      .oracle-note { color: var(--panel-soft); font-size: 0.82rem; margin: 0.85rem 0 0; }
+      .numbers {
+        border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      @media (min-width: 64rem) { .numbers { grid-template-columns: repeat(4, 1fr); } }
+      .number { padding: 1.5rem 1.2rem 1.5rem 0; }
+      .number + .number { border-left: 1px solid var(--line); padding-left: 1.2rem; }
+      @media (max-width: 63.99rem) {
+        .number:nth-child(3) { border-left: 0; padding-left: 0; }
+        .number:nth-child(n+3) { border-top: 1px solid var(--line); }
+      }
+      .number .value {
+        font-family: "Archivo", sans-serif; font-weight: 800;
+        font-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -0.02em; line-height: 1.05; display: block;
+      }
+      .number .value .solve { color: var(--solve); }
+      .number .label { color: var(--ink-soft); font-size: 0.9rem; display: block; margin-top: 0.35rem; max-width: 15rem; }
+      .section { padding: 3.4rem 0 0.6rem; }
+      .section-head { max-width: 44rem; margin-bottom: 2rem; }
+      .section-head h2 {
+        font-family: "Archivo", sans-serif; font-weight: 800;
+        font-size: clamp(1.8rem, 4.5vw, 2.6rem); letter-spacing: -0.02em;
+        line-height: 1.1; margin: 0 0 0.7rem; text-wrap: balance;
+      }
+      .section-head h2 .pain { color: var(--pain); }
+      .section-head h2 .solve { color: var(--solve); }
+      .section-head p { color: var(--ink-soft); font-size: 1.05rem; margin: 0; }
+      .audience { border-top: 1px solid var(--line); }
+      .aud-row {
+        display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem 2.5rem; padding: 1.7rem 0;
+        border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      @media (min-width: 56rem) { .aud-row { grid-template-columns: 16rem 1fr auto; } }
+      .aud-row h3 { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.015em; margin: 0; }
+      .aud-row p { margin: 0; color: var(--ink-soft); max-width: 38rem; }
+      .aud-row a { font-weight: 600; white-space: nowrap; }
+      .sim { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+      @media (min-width: 64rem) { .sim { grid-template-columns: 1fr 1fr; gap: 2rem; } }
+      .card { background: var(--surface); border: 1px solid var(--line); border-radius: 1.5rem; padding: 1.6rem 1.4rem; }
+      @media (min-width: 48rem) { .card { padding: 2rem; } }
+      .card h3 { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.015em; margin: 0 0 1.2rem; }
+      .field { margin-bottom: 1.15rem; }
+      .field label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; }
+      .field .help { color: var(--ink-soft); font-size: 0.85rem; margin: 0.3rem 0 0; }
+      .field input, .field select {
+        width: 100%; min-height: 3rem;
+        background: var(--bg); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 0.8rem;
+        padding: 0.65rem 0.9rem; font-size: 1rem;
+      }
+      .field-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+      @media (max-width: 30rem) { .field-row { grid-template-columns: 1fr; } }
+      .sim-note { background: var(--solve-soft); border-radius: 0.9rem; padding: 0.9rem 1.05rem; font-size: 0.9rem; margin: 0; }
+      .result-main { border-bottom: 1px solid var(--line); padding-bottom: 1.2rem; margin-bottom: 1.2rem; }
+      .result-main .r-label { color: var(--ink-soft); font-size: 0.92rem; display: block; }
+      .result-main .r-value {
+        font-family: "Archivo", sans-serif; font-weight: 800;
+        font-size: clamp(2rem, 5.5vw, 2.9rem); letter-spacing: -0.025em; line-height: 1.1;
+        display: block; margin: 0.15rem 0 0.3rem;
+      }
+      .result-main .r-sub { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+      .delta-up { color: var(--pain); font-weight: 700; }
+      .delta-down { color: var(--solve); font-weight: 700; }
+      .breakdown { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+      .breakdown th, .breakdown td { text-align: left; padding: 0.55rem 0; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+      .breakdown td { text-align: right; font-family: "IBM Plex Mono", monospace; font-size: 0.93rem; white-space: nowrap; }
+      .breakdown th { font-weight: 500; color: var(--ink-soft); padding-right: 1rem; }
+      .breakdown tr.total th, .breakdown tr.total td { color: var(--ink); font-weight: 700; border-bottom: 0; }
+      .bars { margin: 1.4rem 0 0.4rem; }
+      .bar-row { margin-bottom: 0.9rem; }
+      .bar-row .bar-label { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 0.3rem; }
+      .bar-row .bar-label b { color: var(--ink); font-family: "IBM Plex Mono", monospace; font-weight: 500; }
+      .bar-track { height: 0.85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s ease; }
+      .bar-fill.now { background: var(--pain); }
+      .bar-fill.next { background: var(--solve); }
+      .copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-top: 1.3rem; }
+      .copy-btn { background: var(--ink); color: var(--bg); border: 0; border-radius: 999px; padding: 0.7rem 1.35rem; font-weight: 600; }
+      @media (prefers-color-scheme: dark) { .copy-btn { background: var(--lime); color: #0c1b2a; } }
+      .copy-feedback { color: var(--solve); font-weight: 600; font-size: 0.92rem; }
+      .sim-disclaimer { color: var(--ink-soft); font-size: 0.86rem; margin: 1.1rem 0 0; }
+      .timeline { border-top: 1px solid var(--line); }
+      .tl-row {
+        display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.25rem 2.5rem; padding: 1.35rem 0;
+        border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      @media (min-width: 56rem) { .tl-row { grid-template-columns: 11rem 1fr 1fr; } }
+      .tl-year { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; }
+      .tl-year .tag { display: block; font-family: "IBM Plex Mono", monospace; font-weight: 400; font-size: 0.76rem; color: var(--solve); margin-top: 0.15rem; letter-spacing: 0; }
+      .tl-row p { margin: 0; color: var(--ink-soft); font-size: 0.97rem; }
+      .tl-row p strong { color: var(--ink); font-weight: 600; }
+      .repos { border-top: 1px solid var(--line); }
+      .repo-row {
+        display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.35rem 2.5rem; padding: 1.5rem 0;
+        border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      @media (min-width: 56rem) { .repo-row { grid-template-columns: 1fr 1.4fr auto; } }
+      .repo-row h3 { margin: 0; font-size: 1.02rem; font-weight: 600; }
+      .repo-row h3 code { font-family: "IBM Plex Mono", monospace; font-size: 0.92rem; font-weight: 500; overflow-wrap: anywhere; }
+      .repo-row p { margin: 0; color: var(--ink-soft); font-size: 0.96rem; }
+      .repo-row a { font-weight: 600; white-space: nowrap; }
+      .roadmap {
+        display: grid; gap: 0; margin-top: 2rem;
+        border: 1px solid var(--line); border-radius: 1.5rem; overflow: hidden; background: var(--surface);
+      }
+      .road-step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.3rem 2rem; padding: 1.4rem 1.5rem; align-items: baseline; }
+      .road-step + .road-step { border-top: 1px solid var(--line); }
+      @media (min-width: 56rem) { .road-step { grid-template-columns: 3.5rem 1fr 1.6fr; } }
+      .road-step .num { font-family: "IBM Plex Mono", monospace; color: var(--ink-soft); font-size: 0.85rem; }
+      .road-step h3 { margin: 0; font-family: "Archivo", sans-serif; font-weight: 700; font-size: 1.12rem; }
+      .road-step p { margin: 0; color: var(--ink-soft); font-size: 0.96rem; }
+      .road-step .status-now { color: var(--solve); font-weight: 600; }
+      .sources { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+      .sources li {
+        display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem;
+        justify-content: space-between; align-items: baseline;
+        padding: 1rem 0; border-bottom: 1px solid var(--line);
+      }
+      .sources .src-name { font-weight: 600; }
+      .sources .src-desc { color: var(--ink-soft); font-size: 0.92rem; }
+      .closing { padding: 3.2rem 0 2.8rem; }
+      .closing p {
+        font-family: "Archivo", sans-serif; font-weight: 700;
+        font-size: clamp(1.5rem, 4vw, 2.2rem); letter-spacing: -0.02em; line-height: 1.2;
+        margin: 0 0 1.2rem; max-width: 42rem; text-wrap: balance;
+      }
+      .closing p .pain { color: var(--pain); }
+      .closing p .solve { color: var(--solve); }
+      footer {
+        border-top: 1px solid var(--line); padding: 1.4rem 0 2.4rem;
+        display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between;
+        font-family: "IBM Plex Mono", monospace; font-size: 0.82rem; color: var(--ink-soft);
+      }
+      .legal { color: var(--ink-soft); font-size: 0.86rem; max-width: 56rem; padding: 0 0 2.2rem; margin: 0; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .bar-fill { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="wordmark" href="#topo">Só Reform<span class="ai">AI</span></a>
+        <nav class="main" aria-label="Seções do portal">
+          <a href="#oraculo">Oráculo</a>
+          <a href="#simulador">Simulador</a>
+          <a href="#cronograma">Cronograma</a>
+          <a href="#base-oficial">Base oficial</a>
+          <a href="#fontes">Fontes</a>
+        </nav>
+        <span class="free-badge"><span class="dot" aria-hidden="true"></span>100% gratuito</span>
+      </header>
+      <main id="topo">
+        <section class="hero">
+          <div>
+            <p class="context">Reforma tributária do consumo <b>+</b> inteligência artificial</p>
+            <h1>O <span class="pain">“ai”</span> da reforma vira <span class="solve">IA</span> que resolve.</h1>
+            <p class="lede">
+              A <strong>Só ReformAI</strong> é um portal <strong>100% gratuito</strong> para
+              contadores, empresários e todos que precisam se atualizar sobre a reforma:
+              tire dúvidas técnicas com o <strong>Oráculo da Reforma</strong>, simule o impacto
+              da CBS e do IBS na sua operação e acompanhe a transição até 2033 — sem cadastro
+              e sem pagar nada.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#oraculo">Perguntar ao Oráculo</a>
+              <a class="btn btn-ghost" href="#simulador">Simular meu impacto</a>
+            </div>
+            <ul class="hero-points">
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong>Para contadores:</strong> respostas com a base legal (LC 214/2025) para apoiar o atendimento aos clientes.</span></li>
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong>Para empresários:</strong> impacto em reais, mês a mês, com débito, crédito e saldo a recolher.</span></li>
+              <li><span class="tick" aria-hidden="true">✓</span><span><strong>Para interessados:</strong> o que muda, quando muda e onde conferir na fonte oficial.</span></li>
+            </ul>
+          </div>
+          <div class="oracle" id="oraculo">
+            <div class="oracle-head">
+              <h2>Oráculo da Reform<span class="ai">AI</span></h2>
+              <span class="oracle-tag">dúvidas técnicas · grátis</span>
+            </div>
+            <p class="oracle-sub">Pergunte sobre CBS, IBS, alíquotas, créditos, Simples Nacional, split payment e a transição. Cada resposta indica a base legal.</p>
+            <div class="chat-log" id="chatLog" aria-live="polite" aria-label="Conversa com o Oráculo da Reforma"></div>
+            <div class="chips" id="chips" aria-label="Perguntas frequentes"></div>
+            <form class="chat-form" id="chatForm">
+              <label for="chatInput">Sua dúvida sobre a reforma tributária</label>
+              <input id="chatInput" type="text" autocomplete="off" maxlength="300" placeholder="Ex.: qual a alíquota da CBS em 2027?" />
+              <button type="submit">Perguntar</button>
+            </form>
+            <p class="oracle-note">Respostas informativas, com base na legislação vigente. Para decidir sobre a sua empresa, valide com o seu contador.</p>
+          </div>
+        </section>
+        <section class="numbers" aria-label="Números-chave da reforma em 2027">
+          <div class="number">
+            <span class="value">10,4<span class="solve">%</span></span>
+            <span class="label">CBS-padrão em 2027 (referência de 10,5% menos 0,1 ponto)</span>
+          </div>
+          <div class="number">
+            <span class="value">0,1<span class="solve">%</span></span>
+            <span class="label">IBS em 2027 e 2028 — 0,05% estadual + 0,05% municipal</span>
+          </div>
+          <div class="number">
+            <span class="value">2033</span>
+            <span class="label">ano em que ICMS e ISS são extintos e o IBS fica completo</span>
+          </div>
+          <div class="number">
+            <span class="value">R$ 0</span>
+            <span class="label">custo do portal: oráculo, simulador e guias gratuitos</span>
+          </div>
+        </section>
+        <section class="section" aria-label="Para quem é o portal">
+          <div class="section-head">
+            <h2>Um portal só, três jeitos de usar</h2>
+            <p>A reforma muda preço, crédito, nota fiscal e contrato. Aqui você encontra a explicação, o número e a fonte — no mesmo lugar.</p>
+          </div>
+          <div class="audience">
+            <div class="aud-row">
+              <h3>Contadores</h3>
+              <p>Respostas rápidas com artigo da lei para a dúvida do cliente, cronograma da transição e o código oficial da Receita para conferir o cálculo operação a operação.</p>
+              <a href="#base-oficial">Ver a base oficial →</a>
+            </div>
+            <div class="aud-row">
+              <h3>Empresários</h3>
+              <p>Quanto a CBS e o IBS pesam no seu faturamento depois dos créditos — e quanto isso difere da carga que você paga hoje nos tributos substituídos.</p>
+              <a href="#simulador">Abrir o simulador →</a>
+            </div>
+            <div class="aud-row">
+              <h3>Interessados</h3>
+              <p>O que é o IVA dual, por que PIS e Cofins acabam em 2027, quem paga alíquota reduzida ou zero e o que acontece até 2033, em linguagem direta.</p>
+              <a href="#cronograma">Ver o cronograma →</a>
+            </div>
+          </div>
+        </section>
+        <section class="section" id="simulador">
+          <div class="section-head">
+            <h2>Simulador de impacto: <span class="solve">CBS + IBS</span> na sua operação</h2>
+            <p>Informe a receita e as compras creditáveis do mês. O simulador aplica a alíquota do cenário escolhido, abate os créditos e compara o saldo com a carga que você paga hoje nos tributos que serão substituídos.</p>
+          </div>
+          <div class="sim">
+            <div class="card">
+              <h3>Seus números</h3>
+              <div class="field">
+                <label for="cenario">Cenário</label>
+                <select id="cenario">
+                  <option value="2027" selected>2027 — CBS cobrada, IBS de 0,1%</option>
+                  <option value="2026">2026 — ano de teste (CBS 0,9% + IBS 0,1%)</option>
+                  <option value="pleno">Fase plena — cenário editável (teto de 26,5%)</option>
+                </select>
+                <p class="help" id="cenarioHelp">Referência da CBS de 10,5% para 2027 (Resolução do Senado nº 61/2026), cobrada a 10,4% com o desconto de 0,1 ponto; IBS de 0,05% + 0,05%. Para 2028, a referência será recalculada — ajuste os campos de alíquota para testar a hipótese.</p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="aliquotaCbs">Alíquota CBS (%)</label>
+                  <input id="aliquotaCbs" type="number" inputmode="decimal" min="0" max="60" step="0.01" value="10.4" />
+                </div>
+                <div class="field">
+                  <label for="aliquotaIbs">Alíquota IBS (%)</label>
+                  <input id="aliquotaIbs" type="number" inputmode="decimal" min="0" max="60" step="0.01" value="0.1" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="receita">Receita mensal de vendas/serviços (R$)</label>
+                <input id="receita" type="number" inputmode="decimal" min="0" step="any" value="100000" />
+                <p class="help">Valor da operação sem CBS e IBS — na reforma o tributo é calculado “por fora” e somado ao preço.</p>
+              </div>
+              <div class="field">
+                <label for="compras">Compras mensais com crédito (R$)</label>
+                <input id="compras" type="number" inputmode="decimal" min="0" step="any" value="40000" />
+                <p class="help">Mercadorias, insumos e serviços adquiridos de contribuintes, também sem CBS/IBS. Uso ou consumo pessoal não gera crédito.</p>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="reducaoVendas">Tratamento das suas vendas</label>
+                  <select id="reducaoVendas">
+                    <option value="0" selected>Alíquota padrão</option>
+                    <option value="30">Redução de 30% (profissões regulamentadas)</option>
+                    <option value="60">Redução de 60% (saúde, educação etc.)</option>
+                    <option value="100">Alíquota zero (cesta básica etc.)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="reducaoCompras">Tratamento das suas compras</label>
+                  <select id="reducaoCompras">
+                    <option value="0" selected>Alíquota padrão</option>
+                    <option value="30">Redução de 30%</option>
+                    <option value="60">Redução de 60%</option>
+                    <option value="100">Alíquota zero</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cargaAtual">Carga atual comparável (% da receita)</label>
+                <input id="cargaAtual" type="number" inputmode="decimal" min="0" max="60" step="0.01" value="9.25" />
+                <p class="help">Exemplo: 9,25% é a soma nominal de PIS + Cofins no regime não cumulativo. Ajuste para a sua carga efetiva — em 2027 e 2028, ICMS e ISS continuam sendo cobrados à parte.</p>
+              </div>
+              <p class="sim-note">Regra geral do regime regular: débito nas vendas menos crédito nas compras. Regimes específicos (combustíveis, serviços financeiros, imóveis, planos de saúde etc.) têm base e crédito próprios.</p>
+            </div>
+            <div class="card" aria-live="polite">
+              <h3>Resultado mensal estimado</h3>
+              <div class="result-main">
+                <span class="r-label" id="saldoLabel">Saldo de CBS + IBS a recolher</span>
+                <span class="r-value" id="saldoValor">—</span>
+                <p class="r-sub" id="saldoSub">—</p>
+              </div>
+              <table class="breakdown">
+                <tbody>
+                  <tr><th scope="row" id="debitoCbsLabel">Débito de CBS nas vendas</th><td id="debitoCbs">—</td></tr>
+                  <tr><th scope="row" id="debitoIbsLabel">Débito de IBS nas vendas</th><td id="debitoIbs">—</td></tr>
+                  <tr><th scope="row">Crédito nas compras</th><td id="credito">—</td></tr>
+                  <tr><th scope="row">Alíquota total aplicada às vendas</th><td id="aliquotaTotal">—</td></tr>
+                  <tr><th scope="row">Carga efetiva sobre a receita</th><td id="cargaEfetiva">—</td></tr>
+                  <tr><th scope="row">Valor ao cliente (receita + tributo por fora)</th><td id="valorCliente">—</td></tr>
+                  <tr class="total"><th scope="row">Diferença anual vs. carga atual informada</th><td id="diferencaAnual">—</td></tr>
+                </tbody>
+              </table>
+              <div class="bars" aria-hidden="true">
+                <div class="bar-row">
+                  <div class="bar-label"><span>Carga atual comparável (mês)</span><b id="barAtualValor">—</b></div>
+                  <div class="bar-track"><div class="bar-fill now" id="barAtual" style="width:0%"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-label"><span>Saldo CBS + IBS (mês)</span><b id="barNovoValor">—</b></div>
+                  <div class="bar-track"><div class="bar-fill next" id="barNovo" style="width:0%"></div></div>
+                </div>
+              </div>
+              <div class="copy-row">
+                <button class="copy-btn" id="copyBtn" type="button">Copiar resumo da simulação</button>
+                <span class="copy-feedback" id="copyFeedback" role="status"></span>
+              </div>
+              <p class="sim-disclaimer">Estimativa para avaliação de impacto, não apuração fiscal. Não considera Imposto Seletivo, regimes específicos, créditos de estoque/ativo, split payment nem a parcela de ICMS/ISS que permanece na transição. Confira o enquadramento de cada item (NCM/NBS e cClassTrib) antes de precificar.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="cronograma">
+          <div class="section-head">
+            <h2>A transição, ano a ano</h2>
+            <p>Cinco tributos sobre o consumo — PIS, Cofins, IPI, ICMS e ISS — dão lugar ao IVA dual (CBS + IBS) e ao Imposto Seletivo. Nada muda de uma vez: são oito anos de transição.</p>
+          </div>
+          <div class="timeline">
+            <div class="tl-row">
+              <div class="tl-year">2026<span class="tag">ano de teste</span></div>
+              <p><strong>CBS a 0,9% e IBS a 0,1%</strong> destacados na nota. Quem cumpre as obrigações acessórias fica dispensado de recolher; o que for recolhido compensa com PIS/Cofins.</p>
+              <p>Hora de adaptar ERP, cadastro de itens e emissão de documentos fiscais. Optantes do Simples não aplicam as alíquotas de teste.</p>
+            </div>
+            <div class="tl-row">
+              <div class="tl-year">2027–2028<span class="tag">CBS entra</span></div>
+              <p><strong>CBS cobrada de verdade</strong> (10,4% na regra geral em 2027; a referência de 2028 será recalculada) e <strong>IBS a 0,1%</strong> nos dois anos. PIS e Cofins são extintos; IPI vai a zero, salvo exceções como a Zona Franca de Manaus. Começa o Imposto Seletivo.</p>
+              <p>ICMS e ISS continuam integrais. É o momento de rever preço, contrato e crédito — e, no Simples, de avaliar a apuração de IBS/CBS pelo regime regular.</p>
+            </div>
+            <div class="tl-row">
+              <div class="tl-year">2029–2032<span class="tag">troca gradual</span></div>
+              <p>O <strong>IBS sobe</strong> com alíquotas de referência fixadas pelo Senado, enquanto <strong>ICMS e ISS caem</strong> para 90%, 80%, 70% e 60% das alíquotas atuais, ano a ano.</p>
+              <p>Benefícios fiscais de ICMS/ISS reduzem na mesma proporção. Planejamento de longo prazo e contratos precisam acompanhar a curva.</p>
+            </div>
+            <div class="tl-row">
+              <div class="tl-year">2033<span class="tag">modelo completo</span></div>
+              <p><strong>ICMS e ISS extintos.</strong> Fica o IVA dual: CBS (União) + IBS (estados e municípios), com não cumulatividade ampla e tributação no destino.</p>
+              <p>As alíquotas plenas serão fixadas pelo Senado; a LC 214/2025 prevê um teto de referência de 26,5% para a soma.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="base-oficial">
+          <div class="section-head">
+            <h2>Calculadoras sobre o <span class="solve">código oficial</span> da Receita</h2>
+            <p>Em novembro de 2026, a Receita Federal publicou no GitHub o código-fonte da sua Calculadora de Tributos, sob licença MIT (Portaria Cotec nº 342/2026). As calculadoras da Só ReformAI serão construídas sobre esses repositórios — a mesma regra de cálculo que a Receita usa, traduzida para uma experiência simples e gratuita.</p>
+          </div>
+          <div class="repos">
+            <div class="repo-row">
+              <h3><code>calculadora-rtc-regime-regular</code></h3>
+              <p>API que calcula CBS, IBS e Imposto Seletivo no regime regular, consulta as tabelas oficiais (CST, cClassTrib, NCM, NBS, alíquotas de referência) e gera/valida os grupos de tributação dos documentos fiscais eletrônicos.</p>
+              <a href="https://github.com/ReceitaFederal/calculadora-rtc-regime-regular" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <div class="repo-row">
+              <h3><code>calculadora-rtc-simples-nacional</code></h3>
+              <p>API que calcula CBS e IBS nas operações de optantes do Simples Nacional e consulta as atividades do regime vigentes em cada data.</p>
+              <a href="https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <div class="repo-row">
+              <h3><code>calculadora-rtc-gerador-danfse</code></h3>
+              <p>Serviço que gera o DANFSe — a representação impressa da NFS-e — em PDF, a partir do XML da nota.</p>
+              <a href="https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+          <div class="roadmap" aria-label="O que já está no ar e o que vem a seguir">
+            <div class="road-step">
+              <span class="num">01</span>
+              <h3>Portal + Oráculo <span class="status-now">· no ar</span></h3>
+              <p>Primeira página do portal gratuito, com o Oráculo respondendo dúvidas técnicas com a base legal indicada em cada resposta.</p>
+            </div>
+            <div class="road-step">
+              <span class="num">02</span>
+              <h3>Simulador de impacto <span class="status-now">· no ar</span></h3>
+              <p>Estimativa mensal de débito, crédito e saldo de CBS + IBS pela regra geral, com cenários de 2026, 2027 e fase plena editável.</p>
+            </div>
+            <div class="road-step">
+              <span class="num">03</span>
+              <h3>Calculadoras por operação</h3>
+              <p>Cálculo item a item a partir do código oficial da Receita: regime regular, Simples Nacional e geração de DANFSe, com CST e cClassTrib.</p>
+            </div>
+          </div>
+          <p class="sim-disclaimer">O código da Receita é público e pode ser usado, modificado e incorporado, inclusive comercialmente, nos termos da licença MIT. A própria Portaria ressalva que a publicação não implica suporte técnico, compromisso de manutenção nem efeito normativo do código — a referência continua sendo a lei.</p>
+        </section>
+
+        <section class="section" id="fontes">
+          <div class="section-head">
+            <h2>Confira na fonte oficial</h2>
+            <p>Tudo o que o portal afirma pode ser verificado nestes documentos. Atualizado em 20 de dezembro de 2026.</p>
+          </div>
+          <ul class="sources">
+            <li>
+              <span><span class="src-name">Lei Complementar nº 214/2025</span> <span class="src-desc">— institui IBS, CBS e Imposto Seletivo e regulamenta a reforma do consumo</span></span>
+              <a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm" target="_blank" rel="noopener">Planalto ↗</a>
+            </li>
+            <li>
+              <span><span class="src-name">Resolução do Senado nº 61/2026</span> <span class="src-desc">— fixa a alíquota de referência da CBS em 10,5% para 2027</span></span>
+              <a href="https://legis.senado.gov.br/norma/44612226/publicacao/44616287" target="_blank" rel="noopener">Senado ↗</a>
+            </li>
+            <li>
+              <span><span class="src-name">Portaria Cotec nº 342/2026</span> <span class="src-desc">— autoriza a publicação das calculadoras da Receita no GitHub, licença MIT</span></span>
+              <a href="https://normas.receita.fazenda.gov.br/sijut2consulta/link.action?idAto=154581" target="_blank" rel="noopener">Receita ↗</a>
+            </li>
+            <li>
+              <span><span class="src-name">Receita Federal no GitHub</span> <span class="src-desc">— repositórios oficiais das calculadoras de tributos</span></span>
+              <a href="https://github.com/ReceitaFederal" target="_blank" rel="noopener">GitHub ↗</a>
+            </li>
+            <li>
+              <span><span class="src-name">Receita publica o código aberto</span> <span class="src-desc">— notícia oficial sobre a Calculadora de Tributos</span></span>
+              <a href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/receita-federal-publica-primeiro-codigo-fonte-aberto-no-github-e-amplia-transparencia-da-reforma-tributaria" target="_blank" rel="noopener">gov.br ↗</a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="closing">
+          <p>Do <span class="pain">“ai”</span> da dúvida à <span class="solve">IA</span> que resolve — de graça, para quem precisa se atualizar.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#oraculo">Perguntar ao Oráculo</a>
+            <a class="btn btn-ghost" href="#simulador">Simular meu impacto</a>
+          </div>
+        </section>
+      </main>
+
+      <p class="legal">Conteúdo informativo sobre a reforma tributária do consumo, elaborado a partir da Emenda Constitucional nº 132/2023, da Lei Complementar nº 214/2025 e dos atos oficiais citados. Não substitui parecer tributário nem a análise do seu contador sobre o enquadramento de cada operação. Alíquotas e prazos podem ser alterados por lei ou decisão judicial — confira sempre a fonte oficial.</p>
+
+      <footer>
+        <span>© 2026 Só ReformAI · soreformai.com.br</span>
+        <span>Portal gratuito · reforma tributária + inteligência artificial</span>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        'use strict';
+
+        /* ================= Oráculo da Reforma ================= */
+        var KB = [
+          {
+            keys: ['aliquota 2027', 'aliquota cbs', 'quanto e a cbs', 'quanto vai ser', '10,5', '10.5', '10,4', 'referencia'],
+            title: 'Alíquota em 2027: CBS de 10,4% + IBS de 0,1%',
+            body: [
+              'A alíquota de referência da CBS para 2027 foi fixada em 10,5% pela Resolução do Senado nº 61/2026. A lei manda descontar 0,1 ponto percentual da CBS em 2027 e 2028 para abrir espaço ao IBS — então, em 2027, a CBS-padrão cobrada fica em 10,4%. Para 2028, a alíquota de referência ainda será recalculada com os dados do primeiro ano de cobrança.',
+              'O IBS nesses dois anos é de 0,1% no total: 0,05% estadual + 0,05% municipal. Somando os dois, a operação sem tratamento diferenciado paga 10,5% em 2027.',
+              'Itens com redução de 30% pagam 7,35% no total; com redução de 60%, 4,2%; e os de alíquota zero, nada. Use o simulador desta página para ver o efeito depois dos créditos.'
+            ],
+            fonte: 'Base legal: Resolução do Senado nº 61/2026; LC 214/2025, arts. 344 e 347.'
+          },
+          {
+            keys: ['quando comeca', 'cronograma', 'transicao', 'prazo', 'quando muda', '2033', '2029', 'calendario'],
+            title: 'Cronograma da transição (2026–2033)',
+            body: [
+              { list: [
+                '2026 — ano de teste: CBS a 0,9% e IBS a 0,1% na nota, com recolhimento dispensado para quem cumpre as obrigações acessórias.',
+                '2027–2028 — CBS cobrada (10,4% na regra geral em 2027; referência de 2028 a recalcular), IBS a 0,1%, PIS e Cofins extintos, IPI a zero (salvo exceções) e início do Imposto Seletivo. ICMS e ISS continuam integrais.',
+                '2029–2032 — o IBS sobe e ICMS/ISS caem para 90%, 80%, 70% e 60% das alíquotas atuais.',
+                '2033 — ICMS e ISS extintos; fica o IVA dual (CBS + IBS).'
+              ] }
+            ],
+            fonte: 'Base legal: EC 132/2023 (ADCT, arts. 125 a 129); LC 214/2025, arts. 343 a 353.'
+          },
+          {
+            keys: ['credito', 'como funciona o credito', 'nao cumulativ', 'cumulativ', 'abater', 'compensar credito', 'ressarcimento'],
+            title: 'Crédito: não cumulatividade ampla',
+            body: [
+              'No regime regular, o IBS e a CBS pagos nas aquisições viram crédito para abater do tributo devido nas vendas. A regra é ampla: em princípio, toda compra de bem ou serviço gera crédito.',
+              'As exceções principais são os bens e serviços de uso ou consumo pessoal e as hipóteses expressas na lei. E o crédito é “financeiro”: além do documento fiscal idôneo, é preciso que o débito do fornecedor tenha sido extinto (pago, compensado ou via split payment, por exemplo).',
+              'Se o crédito superar o débito no período, o saldo pode ser compensado nos períodos seguintes ou ressarcido, nas condições da lei.'
+            ],
+            fonte: 'Base legal: LC 214/2025, arts. 47 e seguintes.'
+          },
+          {
+            keys: ['simples', 'mei', 'microempresa', 'das', 'hibrido', 'regime regular simples'],
+            title: 'Simples Nacional: dentro do DAS ou pelo regime regular',
+            body: [
+              'Quem está no Simples pode manter IBS e CBS dentro do recolhimento unificado (DAS), sem apropriar créditos das próprias compras — e o cliente do regime regular só credita o montante de IBS/CBS efetivamente devido dentro do Simples.',
+              'A alternativa é optar por apurar e recolher IBS e CBS pelo regime regular, mantendo os demais tributos no DAS (o chamado “Simples híbrido”). Aí a empresa apropria créditos das compras e transfere crédito integral aos clientes — o que pode valer muito para quem vende para outras empresas.',
+              'A opção é semestral, com janelas próprias de comunicação. A decisão depende do perfil de clientes, da margem, dos custos creditáveis e da alíquota efetiva no Simples: simule os dois cenários antes de optar.'
+            ],
+            fonte: 'Base legal: LC 214/2025, art. 41, §§ 2º e 3º, e art. 47, § 9º; regulamentação do CGSN.'
+          },
+          {
+            keys: ['reducao', 'reduzida', 'aliquota zero', 'cesta basica', 'saude', 'educacao', 'profissional', 'profissoes', '30%', '60%', 'contador paga', 'advogado'],
+            title: 'Quem paga menos: reduções de 30%, 60% e alíquota zero',
+            body: [
+              { list: [
+                'Redução de 30% — serviços de profissões intelectuais de natureza científica, literária ou artística fiscalizadas por conselho profissional (contabilistas, advogados, engenheiros, arquitetos, administradores, economistas etc.), nas condições da lei.',
+                'Redução de 60% — entre outros: serviços de saúde e de educação listados nos anexos, medicamentos e dispositivos médicos, alimentos fora da cesta básica, produtos de higiene e limpeza listados, insumos agropecuários e produções artísticas/culturais nacionais.',
+                'Alíquota zero — itens da Cesta Básica Nacional de Alimentos (arroz, feijão, carnes, leite, café, pão francês etc.), hortifrutícolas e ovos, e hipóteses específicas como certos medicamentos e produtos de saúde menstrual.'
+              ] },
+              'A redução vale para o item listado, não para tudo o que a empresa vende. O enquadramento depende de NCM/NBS, do anexo da lei e das condições de cada hipótese.'
+            ],
+            fonte: 'Base legal: LC 214/2025, arts. 125 a 156 e anexos.'
+          },
+          {
+            keys: ['split', 'pagamento dividido', 'segregacao', 'recolhimento na liquidacao'],
+            title: 'Split payment: o tributo separado no pagamento',
+            body: [
+              'No split payment, quando o cliente paga, a parcela de IBS e CBS é segregada e recolhida diretamente aos entes, e o fornecedor recebe o valor líquido do tributo.',
+              'O efeito prático é duplo: o crédito do adquirente fica vinculado ao recolhimento efetivo, e o fluxo de caixa do fornecedor muda — o tributo não “passa” pela conta da empresa para ser recolhido depois.',
+              'A implantação é gradual, começando pelas operações em que o pagamento é eletrônico e o documento fiscal está vinculado à transação. Vale mapear meios de pagamento e prazos com clientes e fornecedores.'
+            ],
+            fonte: 'Base legal: LC 214/2025, arts. 27 e 31 a 35 (modalidades de extinção do débito e recolhimento na liquidação).'
+          },
+          {
+            keys: ['base de calculo', 'por fora', 'preco', 'precificar', 'valor da operacao', 'incluido no preco'],
+            title: 'Base de cálculo e preço “por fora”',
+            body: [
+              'A base do IBS e da CBS é o valor da operação, sem incluir os próprios IBS/CBS. Diferente do ICMS “por dentro”, o tributo novo é calculado por fora e somado ao preço: um serviço de R$ 1.000,00 com alíquota total de 10,5% sai por R$ 1.105,00, com R$ 105,00 de tributo destacado.',
+              'Na transição, até 2032, a base também não inclui o ICMS e o ISS da operação.',
+              'Para precificar, o número que importa não é só a alíquota: é o saldo depois dos créditos das compras. É exatamente o que o simulador desta página estima.'
+            ],
+            fonte: 'Base legal: LC 214/2025, arts. 12 e 13.'
+          },
+          {
+            keys: ['seletivo', 'imposto seletivo', 'cigarro', 'bebida alcoolica', 'acucarada', 'veiculo'],
+            title: 'Imposto Seletivo: o tributo sobre o que faz mal',
+            body: [
+              'O Imposto Seletivo incide sobre bens e serviços prejudiciais à saúde ou ao meio ambiente — como produtos fumígenos, bebidas alcoólicas e açucaradas, veículos, embarcações e aeronaves, e extração de bens minerais, nas hipóteses da lei.',
+              'Ele começa junto com a CBS em 2027, ao mesmo tempo em que o IPI vai a zero como regra geral (com exceções, como produtos com industrialização incentivada na Zona Franca de Manaus). As alíquotas do Seletivo são fixadas por lei própria, por produto.',
+              'Diferente do IBS/CBS, o Seletivo não gera crédito na cadeia: é um tributo regulatório, para desestimular o consumo.'
+            ],
+            fonte: 'Base legal: CF, art. 153, VIII; LC 214/2025, arts. 409 e seguintes.'
+          },
+          {
+            keys: ['nota fiscal', 'documento fiscal', 'nfe', 'nf-e', 'nfse', 'nfs-e', 'danfse', 'cst', 'cclasstrib', 'xml'],
+            title: 'Documento fiscal: IBS e CBS na nota',
+            body: [
+              'Os documentos fiscais eletrônicos (NF-e, NFC-e, NFS-e etc.) passam a trazer os grupos de tributação do IBS e da CBS, com CST e código de classificação tributária (cClassTrib) por item — é esse enquadramento que define alíquota, redução ou regime específico de cada operação.',
+              'Cadastro de itens limpo (NCM/NBS corretos) vira pré-requisito: item mal classificado significa alíquota errada, crédito errado e retrabalho.',
+              'A calculadora oficial da Receita gera e valida os grupos de tributação no XML, e o gerador de DANFSe produz a representação impressa da NFS-e em PDF. Os links estão na seção “Base oficial” desta página.'
+            ],
+            fonte: 'Base legal: LC 214/2025; notas técnicas dos documentos fiscais eletrônicos; Portaria Cotec nº 342/2026.'
+          },
+          {
+            keys: ['github', 'codigo da receita', 'calculadora oficial', 'receita federal calculadora', 'open source', 'mit'],
+            title: 'A calculadora oficial da Receita é código aberto',
+            body: [
+              'Em novembro de 2026, a Receita Federal publicou no GitHub, sob licença MIT, o código-fonte da sua Calculadora de Tributos: regime regular (CBS, IBS e Imposto Seletivo), Simples Nacional (CBS e IBS) e o gerador de DANFSe.',
+              'Licença MIT significa que qualquer pessoa pode usar, modificar e incorporar o código, inclusive em produto comercial. A Portaria Cotec nº 342/2026 ressalva apenas que não há garantia de suporte nem efeito normativo do código — a lei continua sendo a referência.',
+              'É sobre esses repositórios que as calculadoras da Só ReformAI serão construídas. Os links oficiais estão na seção “Base oficial”.'
+            ],
+            fonte: 'Base legal: Portaria Cotec nº 342, de 12/11/2026; github.com/ReceitaFederal.'
+          },
+          {
+            keys: ['pis', 'cofins', 'ipi', 'icms', 'iss', 'extinto', 'acaba', 'substitu'],
+            title: 'O que acaba, e quando',
+            body: [
+              { list: [
+                'PIS e Cofins — extintos em 2027, substituídos pela CBS.',
+                'IPI — alíquota zero como regra geral a partir de 2027, com exceções como a Zona Franca de Manaus; a função seletiva passa ao Imposto Seletivo.',
+                'ICMS e ISS — continuam integrais em 2027–2028, reduzem de 2029 a 2032 (90%, 80%, 70%, 60%) e são extintos em 2033, substituídos pelo IBS.'
+              ] },
+              'Ou seja: em 2027 a troca é federal (CBS no lugar de PIS/Cofins); a troca estadual/municipal (IBS no lugar de ICMS/ISS) é gradual e só termina em 2033.'
+            ],
+            fonte: 'Base legal: EC 132/2023 (ADCT, arts. 126 a 129); LC 214/2025.'
+          },
+          {
+            keys: ['regime especifico', 'combustivel', 'financeiro', 'imovel', 'imobiliario', 'plano de saude', 'hotelaria', 'restaurante', 'bar'],
+            title: 'Regimes específicos: quando a regra geral não basta',
+            body: [
+              'Algumas atividades têm mecânica própria de base, alíquota e crédito — não é só uma redução percentual. É o caso, entre outros, de combustíveis, serviços financeiros, operações com imóveis, planos de saúde, hotelaria, bares e restaurantes e sociedades cooperativas.',
+              'Nesses regimes, simular com a alíquota padrão pode distorcer o resultado. O simulador desta página estima a regra geral; para regime específico, o enquadramento precisa ser analisado item a item.',
+              'Se a sua empresa está em um desses setores, traga a dúvida com o segmento que o Oráculo indica o caminho — e valide o cálculo com o contador.'
+            ],
+            fonte: 'Base legal: LC 214/2025, Título V do Livro I (regimes específicos).'
+          },
+          {
+            keys: ['cashback', 'baixa renda', 'devolucao'],
+            title: 'Cashback para famílias de baixa renda',
+            body: [
+              'A reforma prevê a devolução de parte do IBS e da CBS para famílias de baixa renda inscritas no CadÚnico, em consumos como energia elétrica, água, esgoto, gás de cozinha e telecomunicações, além de uma devolução geral sobre os demais consumos.',
+              'Os percentuais e o operacional são definidos na regulamentação de cada ente, dentro dos limites da LC 214/2025.',
+              'Para empresas, o ponto prático é o cadastro correto do consumidor e do documento fiscal, para que a devolução chegue a quem tem direito.'
+            ],
+            fonte: 'Base legal: CF, arts. 156-A, § 5º, VIII, e 195, § 18; LC 214/2025, arts. 112 a 124.'
+          },
+          {
+            keys: ['exportacao', 'importacao', 'exterior', 'destino', 'origem'],
+            title: 'Destino, exportação e importação',
+            body: [
+              'O IBS e a CBS seguem o princípio do destino: o tributo pertence ao lugar onde o bem ou serviço é consumido, e não onde é produzido. Isso encerra a guerra fiscal entre estados e municípios.',
+              'Exportações são imunes, com manutenção dos créditos das aquisições — quem exporta não carrega tributo no preço e pode compensar ou ressarcir o saldo credor.',
+              'Importações de bens e serviços são tributadas nas mesmas condições das operações internas, para não desvantajar o produto nacional.'
+            ],
+            fonte: 'Base legal: CF, arts. 156-A e 195; LC 214/2025, arts. 8º, 9º e 64 e seguintes.'
+          },
+          {
+            keys: ['autonomo', 'pessoa fisica', 'profissional liberal', 'contribuinte', 'quem paga', 'quem e contribuinte'],
+            title: 'Quem é contribuinte do IBS e da CBS',
+            body: [
+              'É contribuinte quem realiza operações com bens ou serviços no exercício de atividade econômica, de forma habitual ou em volume que caracterize atividade econômica — empresas e também pessoas físicas nessa condição, nas hipóteses da lei.',
+              'Ficam fora, por exemplo, o fornecimento de serviços por empregado ao empregador e a atuação como administrador ou membro de conselho.',
+              'Profissionais liberais que prestam serviços por pessoa jurídica seguem o regime da empresa; a redução de 30% para profissões regulamentadas pode se aplicar, nas condições da lei.'
+            ],
+            fonte: 'Base legal: LC 214/2025, arts. 4º a 6º e 21.'
+          },
+          {
+            keys: ['compra publica', 'governo', 'licitacao', 'administracao publica', 'redutor'],
+            title: 'Compras públicas têm redutor próprio',
+            body: [
+              'Nas operações contratadas pela administração pública direta, autarquias e fundações públicas, aplica-se um redutor sobre as alíquotas da CBS (e regra correspondente para o IBS), para manter a carga das compras governamentais.',
+              'Para 2027, a Resolução do Senado nº 61/2026 fixou o redutor da CBS em 39,7%, observadas as exceções legais.',
+              'Quem vende para o governo precisa considerar esse redutor na formação de preço das propostas a partir de 2027.'
+            ],
+            fonte: 'Base legal: LC 214/2025, art. 472; Resolução do Senado nº 61/2026, art. 2º.'
+          },
+          {
+            keys: ['o que fazer', 'como me preparar', 'preparar', 'por onde comecar', 'checklist', 'adaptar', 'erp', 'sistema'],
+            title: 'Por onde começar a se preparar',
+            body: [
+              { list: [
+                'Mapeie o enquadramento de cada item vendido e comprado (NCM/NBS, CST, cClassTrib, redução ou regime específico).',
+                'Simule o impacto com débito e crédito reais — não só com a alíquota nominal — e revise a formação de preço “por fora”.',
+                'Atualize ERP e emissor de documentos fiscais para os grupos de IBS/CBS e teste a emissão.',
+                'Revise contratos de longo prazo: quem absorve a mudança de carga na transição?',
+                'Se estiver no Simples, compare DAS × regime regular antes da janela de opção.',
+                'Organize o fluxo de caixa para o split payment e para os novos prazos de recolhimento.'
+              ] }
+            ],
+            fonte: 'Roteiro prático a partir da LC 214/2025 e do cronograma de transição.'
+          },
+          {
+            keys: ['iva dual', 'o que e a reforma', 'o que muda', 'resumo da reforma', 'explica a reforma'],
+            title: 'A reforma em uma frase: IVA dual',
+            body: [
+              'A reforma do consumo troca cinco tributos (PIS, Cofins, IPI, ICMS e ISS) por um IVA dual: a CBS, federal, e o IBS, de estados e municípios — mais o Imposto Seletivo sobre o que faz mal à saúde ou ao meio ambiente.',
+              'As regras são as mesmas para os dois: base ampla, alíquota uniforme com reduções listadas em lei, crédito amplo nas compras, tributação no destino e preço com tributo por fora.',
+              'A transição vai de 2026 (teste) a 2033 (modelo completo). Pergunte por “cronograma”, “alíquota 2027” ou “crédito” que eu detalho.'
+            ],
+            fonte: 'Base legal: EC 132/2023; LC 214/2025.'
+          }
+        ];
+
+        var FALLBACK = {
+          title: 'Boa pergunta — vamos por partes',
+          body: [
+            'Ainda não tenho uma resposta pronta e segura para essa formulação, e prefiro não chutar em matéria tributária.',
+            'Tente perguntar por um destes temas: alíquota de 2027, cronograma da transição, crédito, Simples Nacional, alíquota reduzida ou zero, split payment, Imposto Seletivo, nota fiscal, cashback ou como se preparar.',
+            'Se a dúvida é sobre o impacto na sua empresa, o simulador logo abaixo estima débito, crédito e saldo com os seus números.'
+          ],
+          fonte: 'Dica: inclua o tema e o ano (ex.: “crédito em 2027” ou “Simples híbrido”).'
+        };
+
+        function normalize(s) {
+          return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        function findAnswer(question) {
+          var q = ' ' + normalize(question) + ' ';
+          var best = null, bestScore = 0;
+          KB.forEach(function (entry) {
+            var score = 0;
+            entry.keys.forEach(function (key) {
+              if (q.indexOf(normalize(key)) !== -1) score += key.length;
+            });
+            if (score > bestScore) { bestScore = score; best = entry; }
+          });
+          return bestScore > 0 ? best : FALLBACK;
+        }
+
+        var log = document.getElementById('chatLog');
+        var form = document.getElementById('chatForm');
+        var input = document.getElementById('chatInput');
+        var chipsBox = document.getElementById('chips');
+
+        function scrollLog() { log.scrollTop = log.scrollHeight; }
+
+        function addUser(text) {
+          var div = document.createElement('div');
+          div.className = 'msg msg-user';
+          var p = document.createElement('p');
+          p.textContent = text;
+          div.appendChild(p);
+          log.appendChild(div);
+          scrollLog();
+        }
+
+        function addOracle(entry) {
+          var div = document.createElement('div');
+          div.className = 'msg msg-oracle';
+          var title = document.createElement('p');
+          title.className = 'msg-title';
+          title.textContent = entry.title;
+          div.appendChild(title);
+          entry.body.forEach(function (block) {
+            if (typeof block === 'string') {
+              var p = document.createElement('p');
+              p.textContent = block;
+              div.appendChild(p);
+            } else if (block.list) {
+              var ul = document.createElement('ul');
+              block.list.forEach(function (item) {
+                var li = document.createElement('li');
+                li.textContent = item;
+                ul.appendChild(li);
+              });
+              div.appendChild(ul);
+            }
+          });
+          if (entry.fonte) {
+            var f = document.createElement('p');
+            f.className = 'fonte';
+            f.textContent = entry.fonte;
+            div.appendChild(f);
+          }
+          log.appendChild(div);
+          scrollLog();
+        }
+
+        function ask(question) {
+          var q = question.trim();
+          if (!q) return;
+          addUser(q);
+          window.setTimeout(function () { addOracle(findAnswer(q)); }, 220);
+        }
+
+        addOracle({
+          title: 'Olá! Eu sou o Oráculo da Reforma.',
+          body: [
+            'Respondo dúvidas técnicas sobre CBS, IBS, Imposto Seletivo e a transição até 2033 — sempre indicando a base legal.',
+            'Escolha uma pergunta abaixo ou escreva a sua.'
+          ],
+          fonte: null
+        });
+
+        [
+          'Qual a alíquota da CBS em 2027?',
+          'Como funciona o crédito?',
+          'Simples Nacional: vale o regime regular?',
+          'Quem tem alíquota reduzida ou zero?',
+          'O que é split payment?',
+          'Qual o cronograma da transição?'
+        ].forEach(function (q) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'chip';
+          b.textContent = q;
+          b.addEventListener('click', function () { ask(q); });
+          chipsBox.appendChild(b);
+        });
+
+        form.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          ask(input.value);
+          input.value = '';
+          input.focus();
+        });
+
+        /* ================= Simulador de impacto ================= */
+        var BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+        var PCT = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        var els = {
+          cenario: document.getElementById('cenario'),
+          cenarioHelp: document.getElementById('cenarioHelp'),
+          cbs: document.getElementById('aliquotaCbs'),
+          ibs: document.getElementById('aliquotaIbs'),
+          receita: document.getElementById('receita'),
+          compras: document.getElementById('compras'),
+          redVendas: document.getElementById('reducaoVendas'),
+          redCompras: document.getElementById('reducaoCompras'),
+          cargaAtual: document.getElementById('cargaAtual'),
+          saldoLabel: document.getElementById('saldoLabel'),
+          saldoValor: document.getElementById('saldoValor'),
+          saldoSub: document.getElementById('saldoSub'),
+          debitoCbsLabel: document.getElementById('debitoCbsLabel'),
+          debitoIbsLabel: document.getElementById('debitoIbsLabel'),
+          debitoCbs: document.getElementById('debitoCbs'),
+          debitoIbs: document.getElementById('debitoIbs'),
+          credito: document.getElementById('credito'),
+          aliquotaTotal: document.getElementById('aliquotaTotal'),
+          cargaEfetiva: document.getElementById('cargaEfetiva'),
+          valorCliente: document.getElementById('valorCliente'),
+          diferencaAnual: document.getElementById('diferencaAnual'),
+          barAtual: document.getElementById('barAtual'),
+          barNovo: document.getElementById('barNovo'),
+          barAtualValor: document.getElementById('barAtualValor'),
+          barNovoValor: document.getElementById('barNovoValor'),
+          copyBtn: document.getElementById('copyBtn'),
+          copyFeedback: document.getElementById('copyFeedback')
+        };
+
+        var CENARIOS = {
+          '2026': {
+            cbs: 0.9, ibs: 0.1,
+            help: 'Ano de teste: CBS a 0,9% e IBS a 0,1% destacados na nota. Quem cumpre as obrigações acessórias fica dispensado de recolher; o recolhido compensa com PIS/Cofins (LC 214/2025, arts. 343, 346 e 348).'
+          },
+          '2027': {
+            cbs: 10.4, ibs: 0.1,
+            help: 'Referência da CBS de 10,5% para 2027 (Resolução do Senado nº 61/2026), cobrada a 10,4% com o desconto de 0,1 ponto; IBS de 0,05% + 0,05%. Para 2028, a referência será recalculada — ajuste os campos de alíquota para testar a hipótese.'
+          },
+          'pleno': {
+            cbs: 8.8, ibs: 17.7,
+            help: 'Cenário ilustrativo e editável somando 26,5%, o teto de referência previsto na LC 214/2025. As alíquotas plenas ainda serão fixadas pelo Senado — ajuste os campos para testar outras premissas.'
+          }
+        };
+
+        function num(el) {
+          var v = parseFloat(String(el.value).replace(',', '.'));
+          return isFinite(v) && v > 0 ? v : 0;
+        }
+
+        var lastSummary = '';
+
+        function simulate() {
+          var receita = num(els.receita);
+          var compras = num(els.compras);
+          var aliqCbs = num(els.cbs) / 100;
+          var aliqIbs = num(els.ibs) / 100;
+          var fatorVendas = 1 - num(els.redVendas) / 100;
+          var fatorCompras = 1 - num(els.redCompras) / 100;
+          var cargaAtualPct = num(els.cargaAtual) / 100;
+
+          var debitoCbs = receita * aliqCbs * fatorVendas;
+          var debitoIbs = receita * aliqIbs * fatorVendas;
+          var debito = debitoCbs + debitoIbs;
+          var credito = compras * (aliqCbs + aliqIbs) * fatorCompras;
+          var saldo = debito - credito;
+          var aliquotaVendas = (aliqCbs + aliqIbs) * fatorVendas * 100;
+          var cargaEfetiva = receita > 0 ? (saldo / receita) * 100 : 0;
+          var atualMes = receita * cargaAtualPct;
+          var diffMes = saldo - atualMes;
+          var diffAno = diffMes * 12;
+
+          els.debitoCbsLabel.textContent = 'Débito de CBS nas vendas (' + PCT.format(aliqCbs * fatorVendas * 100) + '%)';
+          els.debitoIbsLabel.textContent = 'Débito de IBS nas vendas (' + PCT.format(aliqIbs * fatorVendas * 100) + '%)';
+          els.debitoCbs.textContent = BRL.format(debitoCbs);
+          els.debitoIbs.textContent = BRL.format(debitoIbs);
+          els.credito.textContent = '− ' + BRL.format(credito);
+          els.aliquotaTotal.textContent = PCT.format(aliquotaVendas) + '%';
+          els.cargaEfetiva.textContent = PCT.format(cargaEfetiva) + '%';
+          els.valorCliente.textContent = BRL.format(receita + debito);
+
+          if (saldo >= 0) {
+            els.saldoLabel.textContent = 'Saldo de CBS + IBS a recolher (mês)';
+            els.saldoValor.textContent = BRL.format(saldo);
+          } else {
+            els.saldoLabel.textContent = 'Saldo credor de CBS + IBS (mês)';
+            els.saldoValor.textContent = BRL.format(Math.abs(saldo));
+          }
+
+          var sub = 'Carga efetiva de ' + PCT.format(cargaEfetiva) + '% sobre a receita, depois dos créditos. ';
+          if (diffMes > 0.005) {
+            sub += 'São ' + BRL.format(diffMes) + ' a mais por mês que a carga atual informada (' + BRL.format(atualMes) + ').';
+          } else if (diffMes < -0.005) {
+            sub += 'São ' + BRL.format(Math.abs(diffMes)) + ' a menos por mês que a carga atual informada (' + BRL.format(atualMes) + ').';
+          } else {
+            sub += 'Praticamente igual à carga atual informada (' + BRL.format(atualMes) + ' por mês).';
+          }
+          els.saldoSub.textContent = sub;
+
+          els.diferencaAnual.textContent =
+            (diffAno > 0 ? '+ ' : diffAno < 0 ? '− ' : '') + BRL.format(Math.abs(diffAno));
+          els.diferencaAnual.className = diffAno > 0.005 ? 'delta-up' : diffAno < -0.005 ? 'delta-down' : '';
+
+          var maxBar = Math.max(atualMes, Math.abs(saldo), 1);
+          els.barAtual.style.width = Math.min(100, (atualMes / maxBar) * 100) + '%';
+          els.barNovo.style.width = Math.min(100, (Math.abs(saldo) / maxBar) * 100) + '%';
+          els.barAtualValor.textContent = BRL.format(atualMes);
+          els.barNovoValor.textContent = BRL.format(Math.abs(saldo)) + (saldo < 0 ? ' (credor)' : '');
+
+          var cenarioNome = els.cenario.options[els.cenario.selectedIndex].text;
+          lastSummary = [
+            'Só ReformAI — simulação de impacto CBS + IBS',
+            'Cenário: ' + cenarioNome,
+            'Receita mensal (sem CBS/IBS): ' + BRL.format(receita),
+            'Compras mensais com crédito: ' + BRL.format(compras),
+            'Alíquotas: CBS ' + PCT.format(aliqCbs * 100) + '% · IBS ' + PCT.format(aliqIbs * 100) +
+              '% · aplicada às vendas: ' + PCT.format(aliquotaVendas) + '%',
+            'Débito CBS: ' + BRL.format(debitoCbs) + ' · Débito IBS: ' + BRL.format(debitoIbs),
+            'Crédito nas compras: ' + BRL.format(credito),
+            (saldo >= 0 ? 'Saldo a recolher (mês): ' : 'Saldo credor (mês): ') + BRL.format(Math.abs(saldo)),
+            'Carga efetiva sobre a receita: ' + PCT.format(cargaEfetiva) + '%',
+            'Carga atual informada: ' + PCT.format(cargaAtualPct * 100) + '% (' + BRL.format(atualMes) + '/mês)',
+            'Diferença anual estimada: ' + (diffAno > 0 ? '+' : diffAno < 0 ? '−' : '') + BRL.format(Math.abs(diffAno)),
+            'Estimativa pela regra geral do regime regular; não é apuração fiscal. soreformai.com.br'
+          ].join('\n');
+        }
+
+        els.cenario.addEventListener('change', function () {
+          var c = CENARIOS[els.cenario.value];
+          if (c) {
+            els.cbs.value = c.cbs;
+            els.ibs.value = c.ibs;
+            els.cenarioHelp.textContent = c.help;
+          }
+          simulate();
+        });
+
+        [els.cbs, els.ibs, els.receita, els.compras, els.redVendas, els.redCompras, els.cargaAtual]
+          .forEach(function (el) {
+            el.addEventListener('input', simulate);
+            el.addEventListener('change', simulate);
+          });
+
+        els.copyBtn.addEventListener('click', function () {
+          function done(ok) {
+            els.copyFeedback.textContent = ok ? 'Resumo copiado.' : 'Não foi possível copiar automaticamente.';
+            window.setTimeout(function () { els.copyFeedback.textContent = ''; }, 3500);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lastSummary).then(function () { done(true); }, function () { done(false); });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = lastSummary;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok);
+          }
+        });
+
+        simulate();
+      })();
+    </script>
+  </body>
+</html>
