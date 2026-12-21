@@ -494,7 +494,7 @@
             </div>
             <div class="tl-row">
               <div class="tl-year">2027–2028<span class="tag">CBS entra</span></div>
-              <p><strong>CBS cobrada de verdade</strong> (10,4% na regra geral em 2027; a referência de 2028 será recalculada) e <strong>IBS a 0,1%</strong> nos dois anos. PIS e Cofins são extintos; IPI vai a zero, salvo exceções como a Zona Franca de Manaus. Começa o Imposto Seletivo.</p>
+              <p><strong>CBS cobrada de verdade a partir de 1º de março de 2027</strong> — o início, antes previsto para 1º de janeiro, foi adiado por acordo homologado no STF em 21/12/2026 (eficácia imediata, ad referendum do Plenário); janeiro e fevereiro seguem as regras de 2026. CBS a 10,4% na regra geral em 2027 (a referência de 2028 será recalculada) e <strong>IBS a 0,1%</strong> nos dois anos. PIS e Cofins são extintos; IPI vai a zero, salvo exceções como a Zona Franca de Manaus. Começa o Imposto Seletivo.</p>
               <p>ICMS e ISS continuam integrais. É o momento de rever preço, contrato e crédito — e, no Simples, de avaliar a apuração de IBS/CBS pelo regime regular.</p>
             </div>
             <div class="tl-row">
@@ -513,7 +513,7 @@
         <section class="section" id="fontes">
           <div class="section-head">
             <h2>Confira na fonte oficial</h2>
-            <p>Tudo o que está nesta página pode ser verificado nestes documentos. Atualizado em 20 de dezembro de 2026.</p>
+            <p>Tudo o que está nesta página pode ser verificado nestes documentos. Atualizado em 21 de dezembro de 2026.</p>
           </div>
           <ul class="sources">
             <li>
@@ -523,6 +523,10 @@
             <li>
               <span><span class="src-name">Resolução do Senado nº 61/2026</span> <span class="src-desc">— fixa a alíquota de referência da CBS em 10,5% para 2027</span></span>
               <a href="https://legis.senado.gov.br/norma/44612226/publicacao/44616287" target="_blank" rel="noopener">Senado ↗</a>
+            </li>
+            <li>
+              <span><span class="src-name">STF — ADIs 8.053 e 8.071 (21/12/2026)</span> <span class="src-desc">— homologação do acordo que adia o início da cobrança da CBS, do IBS e do Imposto Seletivo para 1º de março de 2027, ad referendum do Plenário</span></span>
+              <a href="https://conjur.com.br/2026-dez-21/toffoli-homologa-acordo-que-adia-implementacao-da-reforma-tributaria-para-marco/" target="_blank" rel="noopener">ConJur ↗</a>
             </li>
             <li>
               <span><span class="src-name">Portaria Cotec nº 342/2026</span> <span class="src-desc">— autoriza a publicação das calculadoras da Receita no GitHub, licença MIT</span></span>
@@ -621,7 +625,7 @@
                   <option value="2026">2026 — ano de teste (CBS 0,9% + IBS 0,1%)</option>
                   <option value="pleno">Fase plena — cenário editável (alíquotas a definir)</option>
                 </select>
-                <p class="help" id="cenarioHelp">Referência da CBS de 10,5% para 2027 (Resolução do Senado nº 61/2026), cobrada a 10,4% com o desconto de 0,1 ponto; IBS de 0,05% + 0,05%. Para 2028, a referência será recalculada — ajuste os campos de alíquota para testar a hipótese.</p>
+                <p class="help" id="cenarioHelp">Cobrança a partir de 1º de março de 2027 (adiamento homologado no STF em 21/12/2026). Referência da CBS de 10,5% para 2027 (Resolução do Senado nº 61/2026), cobrada a 10,4% com o desconto de 0,1 ponto; IBS de 0,05% + 0,05%. Para 2028, a referência será recalculada — ajuste os campos de alíquota para testar a hipótese.</p>
               </div>
               <div class="field-row">
                 <div class="field">
@@ -795,7 +799,25 @@
         })();
 
         /* ================= Leo, seu parceiro na Reforma Tributária ================= */
+        /* Base de conhecimento do Leo — revisão manual a cada fato novo.
+           Última atualização: 21/12/2026 (homologação do adiamento no STF).
+           Ao atualizar notícias/cronograma, revisar também esta base. */
         var KB = [
+          {
+            keys: ['data de inicio', 'inicio da reforma', 'inicio da cobranca', 'quando comeca a reforma', 'quando a reforma comeca', 'quando comeca', 'comeca a cobranca', 'qual a data', 'adiamento', 'adiada', 'adiado', 'prorrogacao', 'prorrogada', 'marco de 2027', '1o de marco', '01/03', '01/01', 'janeiro ou marco', 'toffoli', 'homolog', 'stf', 'plenario', 'referendo'],
+            title: 'Início da cobrança: 1º de março de 2027',
+            body: [
+              'Mudou: não é mais 1º de janeiro. Em 21 de dezembro de 2026, o ministro Dias Toffoli, do STF, homologou o acordo entre a União, o Comitê Gestor do IBS e as confederações do setor produtivo que adia para 1º de março de 2027 o início da cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo.',
+              'A decisão tem eficácia imediata, efeito vinculante e alcance geral — ou seja, o calendário de março já vale. Ela ainda passa por referendo do Plenário, em sessão virtual extraordinária de 21/12 (18h) a 22/12/2026 (18h); se o Plenário não referendar, o cenário volta a ser reavaliado.',
+              { list: [
+                'Janeiro e fevereiro de 2027 — seguem as regras de 2026: PIS/Pasep, Cofins, IPI, IOF-Seguros, ICMS e ISS cobrados normalmente, e o período de testes da CBS/IBS é prorrogado.',
+                'A partir de 1º de março de 2027 — CBS cobrada a 10,4% na regra geral (referência de 10,5% menos 0,1 ponto), IBS a 0,1% e início do Imposto Seletivo; PIS e Cofins deixam de ser cobrados.',
+                'O adiamento foi classificado como excepcional, único e improrrogável, sem reabertura dos prazos de anterioridade.'
+              ] },
+              'Na prática: use os dois meses extras para fechar cadastro de itens, ERP e emissão de documentos — não conte com novo adiamento.'
+            ],
+            fonte: 'Base legal: STF, ADIs 8.053 e 8.071, decisão de 21/12/2026 (rel. Min. Dias Toffoli), ad referendum do Plenário. Informação atualizada em 21/12/2026.'
+          },
           {
             keys: ['aliquota 2027', 'aliquota cbs', 'aliquota', 'quanto e a cbs', 'quanto vai ser', 'quanto vou pagar', 'percentual', '10,5', '10.5', '10,4', 'referencia'],
             title: 'Alíquota em 2027: CBS de 10,4% + IBS de 0,1%',
@@ -812,7 +834,7 @@
             body: [
               { list: [
                 '2026 — ano de teste: CBS a 0,9% e IBS a 0,1% na nota, com recolhimento dispensado para quem cumpre as obrigações acessórias.',
-                '2027–2028 — CBS cobrada (10,4% na regra geral em 2027; referência de 2028 a recalcular), IBS a 0,1%, PIS e Cofins extintos, IPI a zero (salvo exceções) e início do Imposto Seletivo. ICMS e ISS continuam integrais.',
+                '2027–2028 — a cobrança começa em 1º de março de 2027 (adiamento homologado no STF em 21/12/2026; janeiro e fevereiro seguem as regras de 2026): CBS cobrada (10,4% na regra geral em 2027; referência de 2028 a recalcular), IBS a 0,1%, PIS e Cofins extintos, IPI a zero (salvo exceções) e início do Imposto Seletivo. ICMS e ISS continuam integrais.',
                 '2029–2032 — o IBS sobe e ICMS/ISS caem para 90%, 80%, 70% e 60% das alíquotas atuais.',
                 '2033 — ICMS e ISS extintos; fica o IVA dual (CBS + IBS).'
               ] }
@@ -877,7 +899,7 @@
             title: 'Imposto Seletivo: o tributo sobre o que faz mal',
             body: [
               'O Imposto Seletivo incide sobre bens e serviços prejudiciais à saúde ou ao meio ambiente — como produtos fumígenos, bebidas alcoólicas e açucaradas, veículos, embarcações e aeronaves, e extração de bens minerais, nas hipóteses da lei.',
-              'Ele começa junto com a CBS em 2027, ao mesmo tempo em que o IPI vai a zero como regra geral (com exceções, como produtos com industrialização incentivada na Zona Franca de Manaus). As alíquotas do Seletivo são fixadas por lei própria, por produto.',
+              'Ele começa junto com a CBS, em 1º de março de 2027 (adiamento homologado no STF em 21/12/2026), ao mesmo tempo em que o IPI vai a zero como regra geral (com exceções, como produtos com industrialização incentivada na Zona Franca de Manaus). As alíquotas do Seletivo são fixadas por lei própria, por produto.',
               'Diferente do IBS/CBS, o Seletivo não gera crédito na cadeia: é um tributo regulatório, para desestimular o consumo.'
             ],
             fonte: 'Base legal: CF, art. 153, VIII; LC 214/2025, arts. 409 e seguintes.'
@@ -907,8 +929,8 @@
             title: 'O que acaba, e quando',
             body: [
               { list: [
-                'PIS e Cofins — extintos em 2027, substituídos pela CBS.',
-                'IPI — alíquota zero como regra geral a partir de 2027, com exceções como a Zona Franca de Manaus; a função seletiva passa ao Imposto Seletivo.',
+                'PIS e Cofins — extintos com a entrada da CBS, a partir de 1º de março de 2027 (adiamento homologado no STF); em janeiro e fevereiro de 2027 ainda são cobrados normalmente.',
+                'IPI — alíquota zero como regra geral a partir de março de 2027, com exceções como a Zona Franca de Manaus; a função seletiva passa ao Imposto Seletivo.',
                 'ICMS e ISS — continuam integrais em 2027–2028, reduzem de 2029 a 2032 (90%, 80%, 70%, 60%) e são extintos em 2033, substituídos pelo IBS.'
               ] },
               'Ou seja: em 2027 a troca é federal (CBS no lugar de PIS/Cofins); a troca estadual/municipal (IBS no lugar de ICMS/ISS) é gradual e só termina em 2033.'
@@ -996,7 +1018,7 @@
           title: 'Boa pergunta — vamos por partes',
           body: [
             'Ainda não tenho uma resposta pronta e segura para essa formulação, e prefiro não chutar em matéria tributária.',
-            'Tente perguntar por um destes temas: alíquota de 2027, cronograma da transição, crédito, Simples Nacional, alíquota reduzida ou zero, split payment, Imposto Seletivo, nota fiscal, cashback ou como se preparar.',
+            'Tente perguntar por um destes temas: data de início e o adiamento para março de 2027, alíquota de 2027, cronograma da transição, crédito, Simples Nacional, alíquota reduzida ou zero, split payment, Imposto Seletivo, nota fiscal, cashback ou como se preparar.',
             'Se a dúvida é sobre o impacto na sua empresa, a aba Simulador estima débito, crédito e saldo com os seus números.'
           ],
           fonte: 'Dica: inclua o tema e o ano (ex.: “crédito em 2027” ou “Simples híbrido”).'
@@ -1125,7 +1147,7 @@
               body: [
                 'Pergunta do seu jeito — respondo com base legal, sem juridiquês.'
               ],
-              fonte: null
+              fonte: 'Base de conhecimento atualizada em 21/12/2026, já com o adiamento da cobrança para 1º de março de 2027.'
             });
           }, 550);
         }
@@ -1209,7 +1231,7 @@
           },
           '2027': {
             cbs: 10.4, ibs: 0.1,
-            help: 'Referência da CBS de 10,5% para 2027 (Resolução do Senado nº 61/2026), cobrada a 10,4% com o desconto de 0,1 ponto; IBS de 0,05% + 0,05%. Para 2028, a referência será recalculada — ajuste os campos de alíquota para testar a hipótese.'
+            help: 'Cobrança a partir de 1º de março de 2027 (adiamento homologado no STF em 21/12/2026). Referência da CBS de 10,5% para 2027 (Resolução do Senado nº 61/2026), cobrada a 10,4% com o desconto de 0,1 ponto; IBS de 0,05% + 0,05%. Para 2028, a referência será recalculada — ajuste os campos de alíquota para testar a hipótese.'
           },
           'pleno': {
             cbs: null, ibs: null,
