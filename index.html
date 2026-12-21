@@ -401,6 +401,7 @@
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       }
       .news-link { display: inline-block; margin-top: 0.55rem; font-weight: 600; font-size: 0.9rem; }
+      .news-note { color: var(--ink-soft); font-size: 0.82rem; line-height: 1.45; margin: 0.75rem 0 0; }
       .news-controls {
         display: none; align-items: center; gap: 0.6rem;
         margin-top: 0.8rem; padding-top: 0.7rem; border-top: 1px solid var(--line);
@@ -513,7 +514,7 @@
         <section class="section" id="fontes">
           <div class="section-head">
             <h2>Confira na fonte oficial</h2>
-            <p>Tudo o que está nesta página pode ser verificado nestes documentos — <strong>só fontes oficiais</strong> (Planalto, Senado, STF, Receita Federal e Fazenda/gov.br). Portais de notícias não entram na base do Leo nem neste card. Atualizado em 21 de dezembro de 2026.</p>
+            <p>Tudo o que está nesta página pode ser verificado nestes documentos — <strong>só fontes oficiais</strong> (Planalto, Senado, STF, Receita Federal e Fazenda/gov.br). É dessa base oficial que o Leo responde. O card de notícias logo abaixo é outra coisa: ali só repostamos manchetes dos sites de notícias, com link para a matéria original. Atualizado em 21 de dezembro de 2026.</p>
           </div>
           <ul class="sources">
             <li>
@@ -547,44 +548,54 @@
           </ul>
         </section>
 
-        <section class="section" id="noticias" aria-label="Atualizações oficiais da reforma">
+        <section class="section" id="noticias" aria-label="Notícias da reforma tributária">
           <div class="news-mini" id="newsMini">
             <div class="news-mini-head">
               <span class="news-live-dot" aria-hidden="true"></span>
-              <h2>Atualizações oficiais</h2>
-              <span class="news-updated">só fontes oficiais · 21 dez 2026</span>
+              <h2>Notícias da reforma</h2>
+              <span class="news-updated">manchetes dos sites · 21 dez 2026</span>
             </div>
             <div class="news-viewport" id="newsViewport">
               <article class="news-item is-active">
                 <div class="news-meta">
-                  <span class="news-tag">Fonte oficial</span>
-                  <span class="news-source">Ministério da Fazenda · gov.br</span>
+                  <span class="news-tag">Destaque</span>
+                  <span class="news-source">UOL Notícias</span>
+                  <time datetime="2026-12-21">21 dez 2026</time>
+                </div>
+                <h3><a href="https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/21/toffoli-homologa-acordo-da-tributaria-e-pede-sessao-virtual-no-recesso.ghtm" target="_blank" rel="noopener">Toffoli adia reforma tributária para março; STF julga no virtual hoje</a></h3>
+                <p>O relator homologou o acordo que passa o início da cobrança da CBS, do IBS e do Imposto Seletivo para 1º de março de 2027, com eficácia imediata e referendo do Plenário em sessão virtual.</p>
+                <a class="news-link" href="https://noticias.uol.com.br/politica/ultimas-noticias/2026/12/21/toffoli-homologa-acordo-da-tributaria-e-pede-sessao-virtual-no-recesso.ghtm" target="_blank" rel="noopener" aria-label="Ler no UOL: Toffoli adia reforma tributária para março; STF julga no virtual hoje">Ler no UOL ↗</a>
+              </article>
+              <article class="news-item">
+                <div class="news-meta">
+                  <span class="news-source">ConJur</span>
+                  <time datetime="2026-12-21">21 dez 2026</time>
+                </div>
+                <h3><a href="https://conjur.com.br/2026-dez-21/toffoli-homologa-acordo-que-adia-implementacao-da-reforma-tributaria-para-marco/" target="_blank" rel="noopener">Toffoli adia implementação da reforma tributária para março</a></h3>
+                <p>Homologado o acordo entre União, Comitê Gestor do IBS e setor produtivo: janeiro e fevereiro de 2027 seguem no regime atual, e o adiamento é excepcional e improrrogável.</p>
+                <a class="news-link" href="https://conjur.com.br/2026-dez-21/toffoli-homologa-acordo-que-adia-implementacao-da-reforma-tributaria-para-marco/" target="_blank" rel="noopener" aria-label="Ler no ConJur: Toffoli adia implementação da reforma tributária para março">Ler no ConJur ↗</a>
+              </article>
+              <article class="news-item">
+                <div class="news-meta">
+                  <span class="news-source">UOL Economia</span>
                   <time datetime="2026-12-19">19 dez 2026</time>
                 </div>
-                <h3><a href="https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/fazenda-agu-e-o-comite-gestor-do-ibs-acolhem-pedidos-de-setores-economicos-para-propor-ao-STF-prorrogacao-inicio-da-reforma-tributaria" target="_blank" rel="noopener">Fazenda, AGU e Comitê Gestor do IBS propõem ao STF prorrogar o início da reforma</a></h3>
-                <p>Nota conjunta oficial: proposta de acordo para estender o período de testes até 1º de março de 2027. Até a homologação, a nota ressalva, valia o calendário da lei: 1º de janeiro de 2027.</p>
-                <a class="news-link" href="https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/fazenda-agu-e-o-comite-gestor-do-ibs-acolhem-pedidos-de-setores-economicos-para-propor-ao-STF-prorrogacao-inicio-da-reforma-tributaria" target="_blank" rel="noopener" aria-label="Ler no gov.br: Fazenda, AGU e Comitê Gestor do IBS propõem ao STF prorrogar o início da reforma">Ler no gov.br ↗</a>
+                <h3><a href="https://economia.uol.com.br/noticias/redacao/2026/12/19/governo-quer-adiar-para-marco-nova-fase-da-reforma-tributaria.ghtm" target="_blank" rel="noopener">Governo fecha proposta que adia para março nova fase da reforma tributária</a></h3>
+                <p>Fazenda, AGU e Comitê Gestor do IBS acolheram o pedido das confederações empresariais e propuseram ao STF prorrogar a fase de testes por dois meses.</p>
+                <a class="news-link" href="https://economia.uol.com.br/noticias/redacao/2026/12/19/governo-quer-adiar-para-marco-nova-fase-da-reforma-tributaria.ghtm" target="_blank" rel="noopener" aria-label="Ler no UOL Economia: Governo fecha proposta que adia para março nova fase da reforma tributária">Ler no UOL ↗</a>
               </article>
               <article class="news-item">
                 <div class="news-meta">
-                  <span class="news-source">STF · noticias.stf.jus.br</span>
-                  <time datetime="2026-12-16">16 dez 2026</time>
+                  <span class="news-source">UOL Economia</span>
+                  <time datetime="2026-12-09">9 dez 2026</time>
                 </div>
-                <h3><a href="https://noticias.stf.jus.br/postsnoticias/relator-rejeita-pedido-para-adiar-cobranca-de-novos-tributos-sobre-consumo-a-partir-de-janeiro-de-2027" target="_blank" rel="noopener">STF: relator rejeita pedido para adiar a cobrança prevista para janeiro de 2027</a></h3>
-                <p>Comunicação oficial do Tribunal nas ADIs 8.053 e 8.071: sem impedimento constitucional à cobrança a partir de 1º de janeiro de 2027, data definida na legislação.</p>
-                <a class="news-link" href="https://noticias.stf.jus.br/postsnoticias/relator-rejeita-pedido-para-adiar-cobranca-de-novos-tributos-sobre-consumo-a-partir-de-janeiro-de-2027" target="_blank" rel="noopener" aria-label="Ler no STF: relator rejeita pedido para adiar a cobrança prevista para janeiro de 2027">Ler no STF ↗</a>
+                <h3><a href="https://economia.uol.com.br/colunas/jessica-sant-ana/2026/12/09/senado-aprova-aliquota-de-105-para-a-cbs-em-2027.htm" target="_blank" rel="noopener">Senado aprova alíquota de 10,5% para a CBS em 2027</a></h3>
+                <p>Plenário aprovou a alíquota de referência da CBS para 2027, abaixo dos 11,3% calculados pelo TCU; com o desconto de 0,1 ponto, a cobrança fica em 10,4%.</p>
+                <a class="news-link" href="https://economia.uol.com.br/colunas/jessica-sant-ana/2026/12/09/senado-aprova-aliquota-de-105-para-a-cbs-em-2027.htm" target="_blank" rel="noopener" aria-label="Ler no UOL Economia: Senado aprova alíquota de 10,5% para a CBS em 2027">Ler no UOL ↗</a>
               </article>
               <article class="news-item">
                 <div class="news-meta">
-                  <span class="news-source">Senado Federal</span>
-                  <time datetime="2026-12">dez 2026</time>
-                </div>
-                <h3><a href="https://legis.senado.gov.br/norma/44612226/publicacao/44616287" target="_blank" rel="noopener">Resolução do Senado nº 61/2026 fixa a referência da CBS em 10,5% para 2027</a></h3>
-                <p>Com o desconto de 0,1 ponto previsto em lei, a alíquota-padrão cobrada em 2027 fica em 10,4%, somada ao IBS de 0,1%.</p>
-                <a class="news-link" href="https://legis.senado.gov.br/norma/44612226/publicacao/44616287" target="_blank" rel="noopener" aria-label="Ler no Senado: Resolução nº 61/2026 fixa a referência da CBS em 10,5% para 2027">Ler no Senado ↗</a>
-              </article>
-              <article class="news-item">
-                <div class="news-meta">
+                  <span class="news-tag">Fonte oficial</span>
                   <span class="news-source">Ministério da Fazenda · gov.br</span>
                   <time datetime="2026-11-16">16 nov 2026</time>
                 </div>
@@ -592,16 +603,8 @@
                 <p>Software oficial em repositório público, sob licença MIT — é sobre esse código que as calculadoras da Só ReformAI serão construídas.</p>
                 <a class="news-link" href="https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/novembro/receita-federal-publica-primeiro-codigo-fonte-aberto-no-github-e-amplia-transparencia-da-reforma-tributaria" target="_blank" rel="noopener" aria-label="Ler no gov.br: Receita publica o código aberto da Calculadora de Tributos no GitHub">Ler no gov.br ↗</a>
               </article>
-              <article class="news-item">
-                <div class="news-meta">
-                  <span class="news-source">Planalto · legislação</span>
-                  <time datetime="2025">2025</time>
-                </div>
-                <h3><a href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm" target="_blank" rel="noopener">Lei Complementar nº 214/2025: a data legal de início é 1º de janeiro de 2027</a></h3>
-                <p>A lei que institui IBS, CBS e Imposto Seletivo define a virada para 2027 — qualquer adiamento depende de decisão ou lei nova, publicada em fonte oficial.</p>
-                <a class="news-link" href="https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214compilado.htm" target="_blank" rel="noopener" aria-label="Ler no Planalto: Lei Complementar nº 214/2025">Ler no Planalto ↗</a>
-              </article>
             </div>
+            <p class="news-note">Manchetes repostadas dos sites citados — clique para ler a matéria original. Já o Leo responde só com base em fontes oficiais.</p>
             <div class="news-controls">
               <button class="news-btn" id="newsPrev" type="button" aria-label="Notícia anterior">‹</button>
               <div class="news-dots" id="newsDots" role="group" aria-label="Escolher notícia"></div>
@@ -1030,7 +1033,7 @@
           title: 'Só fontes oficiais',
           body: [
             'Eu respondo a partir da legislação e de atos oficiais: Planalto (EC 132/2023 e LC 214/2025), Senado, STF, Receita Federal, Ministério da Fazenda/gov.br e Comitê Gestor do IBS.',
-            'Portal de notícias não oficial não entra na minha base. Se um fato ainda não saiu em fonte oficial, eu digo que está pendente em vez de repetir manchete — e a data da minha última atualização aparece na saudação.',
+            'Portal de notícias não oficial não entra na minha base — o card de notícias da página inicial só reposta manchetes dos sites, mas eu não uso essas matérias para responder. Se um fato ainda não saiu em fonte oficial, eu digo que está pendente em vez de repetir manchete, e a data da minha última atualização aparece na saudação.',
             'Exemplo: a data de início definida na lei é 1º de janeiro de 2027; o adiamento para 1º de março só entrou na minha resposta depois da decisão do STF nas ADIs 8.053 e 8.071.'
           ],
           fonte: 'Base atualizada em 21/12/2026, somente com fontes oficiais.'
