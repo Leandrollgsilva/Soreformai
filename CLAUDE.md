@@ -11,9 +11,13 @@ Domínios do dono do projeto: `soreformai.com.br` e `soreformai.com`.
   publicada nos domínios): Oráculo da Reforma em chat, simulador de impacto
   CBS + IBS, cronograma da transição até 2033 e seção com os repositórios
   oficiais da Receita Federal no GitHub.
-- Nesta versão, o Oráculo responde de uma **base de conhecimento curada na
-  própria página** — não é um modelo de IA ao vivo. Pergunta fora dos temas
-  cobertos deve pedir reformulação, nunca inventar resposta.
+- Nesta versão, o Oráculo responde **só da base curada** (planilha
+  `oraculo-base-curada-vX.xlsx`, fontes oficiais), embutida no `index.html`
+  no bloco `BASE` — não é um modelo de IA ao vivo. Cada resposta mostra a
+  base legal, o link oficial, a vigência e o alerta da base. Pergunta fora
+  da base diz que não encontrou, nunca inventa resposta.
+- Para atualizar a base: `python3 ferramentas/atualizar_base_oraculo.py
+  <planilha.xlsx> "vX (dd/mm/aaaa)"` e conferir no navegador.
 - O simulador cobre cenários de 2026, 2027 e fase plena editável, com débito,
   crédito, saldo, carga efetiva e comparação com a carga atual.
 
