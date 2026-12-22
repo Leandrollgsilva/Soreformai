@@ -219,7 +219,7 @@
       .msg-row.from-user { align-self: flex-end; }
       .msg-avatar { flex: none; width: 2rem; height: 2rem; border-radius: 50%; object-fit: cover; }
       .msg { border-radius: 1.05rem; padding: 0.8rem 1rem; font-size: 0.95rem; overflow-wrap: anywhere; }
-      .msg p { margin: 0 0 0.55rem; }
+      .msg p { margin: 0 0 0.55rem; white-space: pre-line; }
       .msg p:last-child { margin-bottom: 0; }
       .msg ul { margin: 0.3rem 0 0.55rem; padding-left: 1.15rem; }
       .msg li { margin: 0.2rem 0; }
@@ -254,7 +254,12 @@
       }
       .chat-form {
         display: flex; gap: 0.55rem; flex: none;
-        padding: 0.8rem; background: var(--surface); border-top: 1px solid var(--line);
+        padding: 0.8rem 0.8rem 0.45rem; background: var(--surface); border-top: 1px solid var(--line);
+      }
+      .chat-privacy {
+        flex: none; margin: 0; padding: 0 1rem 0.7rem;
+        background: var(--surface); color: var(--ink-soft);
+        font-size: 0.78rem; text-align: center;
       }
       .chat-form label { position: absolute; left: -9999px; }
       .chat-form input {
@@ -758,6 +763,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
         </button>
       </form>
+      <p class="chat-privacy">Não envie dados pessoais.</p>
     </section>
     <script>
       (function () {
@@ -832,8 +838,9 @@
              destacadas em bloco próprio.
            Roteamento base-primeiro: a pergunta SEMPRE é casada com esta base
            de respostas prontas antes de qualquer IA. Só o que não casar com
-           segurança (fallback) poderia um dia ir para um modelo de IA —
-           assim, dúvida comum custa zero token. Para crescer a base, basta
+           segurança vai para a IA ao vivo (Worker leo-soreformai) — assim,
+           dúvida comum custa zero token. Se a IA falhar ou demorar, cai no
+           fallback honesto. Para crescer a base, basta
            adicionar um E(...) novo: chaves do jeito que as pessoas perguntam
            (com sinônimos), resposta direta, consequência prática, versão
            formal e as normas. */
@@ -1362,8 +1369,8 @@
             });
             if (score > bestScore) { bestScore = score; best = entry; }
           });
-          /* Só responde da base com casamento seguro; abaixo disso é fallback
-             (único ponto que um dia poderia chamar uma IA, se houver). */
+          /* Só responde da base com casamento seguro; abaixo disso, quem
+             chama decide: IA ao vivo primeiro, fallback se ela falhar. */
           return bestScore >= 9 ? best : FALLBACK;
         }
 
@@ -1479,8 +1486,11 @@
 
         /* Formato aprovado: padrão = resposta direta (1ª frase) + consequência
            prática + normas em letra menor. Formal = registro formal +
-           referências destacadas em bloco próprio. */
-        function addLeo(entry, formal) {
+           referências destacadas em bloco próprio. Vale igual para a base
+           fixa e para a IA ao vivo. Com `before`, a resposta entra no lugar
+           do indicador "digitando" (a ordem das perguntas se mantém mesmo
+           se a IA demorar). */
+        function addLeo(entry, formal, before) {
           var row = document.createElement('div');
           row.className = 'msg-row from-leo';
           row.appendChild(leoAvatar());
@@ -1498,13 +1508,15 @@
             entry.body.forEach(function (block) { para(block); });
           } else if (formal) {
             para(entry.formal);
-            var refs = document.createElement('p');
-            refs.className = 'refs';
-            var label = document.createElement('b');
-            label.textContent = 'Referências';
-            refs.appendChild(label);
-            refs.appendChild(document.createTextNode(entry.refs));
-            div.appendChild(refs);
+            if (entry.refs) {
+              var refs = document.createElement('p');
+              refs.className = 'refs';
+              var label = document.createElement('b');
+              label.textContent = 'Referências';
+              refs.appendChild(label);
+              refs.appendChild(document.createTextNode(entry.refs));
+              div.appendChild(refs);
+            }
           } else {
             para(entry.a, 'lead');
             if (entry.p) para(entry.p);
@@ -1512,8 +1524,10 @@
           }
           if (entry.fonte) para(entry.fonte, 'fonte');
           row.appendChild(div);
-          log.appendChild(row);
+          if (before && before.parentNode === log) log.insertBefore(row, before);
+          else log.appendChild(row);
           scrollLog();
+          return row;
         }
 
         function showTyping() {
@@ -1530,25 +1544,144 @@
           return row;
         }
 
+        /* IA ao vivo (só para o que não casar na base fixa): Worker
+           leo-soreformai, POST {pergunta, formal} -> {resposta, normas}
+           ou {erro}. Erro, resposta vazia ou demora além do limite caem
+           no fallback honesto — nunca em texto inventado pela página. */
+        var LEO_AI_URL = 'https://leo-soreformai.silvallg.workers.dev';
+        var LEO_AI_TIMEOUT_MS = 15000;
+
+        function cleanAiText(text) {
+          return String(text == null ? '' : text)
+            .replace(/\*\*([^*]+)\*\*/g, '$1')
+            .replace(/__([^_]+)__/g, '$1')
+            .replace(/`([^`]+)`/g, '$1')
+            .trim();
+        }
+
+        /* Mesmo formato da base: 1ª frase direta em destaque, o restante
+           como consequência prática. Abreviação ("art. 47") não é fim de
+           frase; parágrafo separado também conta como quebra. */
+        function splitAnswer(text) {
+          var paras = text.split(/\n\s*\n/)
+            .map(function (p) { return p.trim(); })
+            .filter(function (p) { return p; });
+          if (paras.length > 1) {
+            return { lead: paras[0], rest: paras.slice(1).join('\n\n') };
+          }
+          var clean = paras[0] || text;
+          var re = /[.!?]\s+(?=[A-ZÀ-ÖØ-Þ0-9"“(])/g;
+          var m;
+          while ((m = re.exec(clean)) !== null) {
+            var word = (clean.slice(0, m.index).match(/([A-Za-zÀ-ÿ]+)$/) || [])[1] || '';
+            var lw = normalize(word);
+            if (word && (lw.length <= 1 ||
+                /^(art|arts|lc|ec|cf|dr|dra|sr|sra|ex|etc|pag|fl|vol|cap|inc)$/.test(lw))) continue;
+            return {
+              lead: clean.slice(0, m.index + 1),
+              rest: clean.slice(m.index + m[0].length).trim()
+            };
+          }
+          return { lead: clean, rest: '' };
+        }
+
+        function aiEntry(pergunta, formal, data) {
+          var resposta = cleanAiText(data.resposta);
+          var normas = Array.isArray(data.normas)
+            ? data.normas.map(cleanAiText).filter(Boolean).join('; ')
+            : cleanAiText(data.normas);
+          normas = normas.replace(/^normas?\s*:\s*/i, '');
+          var parts = splitAnswer(resposta);
+          return {
+            a: parts.lead,
+            p: parts.rest,
+            formal: resposta,
+            refs: normas,
+            ai: true,
+            pergunta: pergunta,
+            aiFormal: !!formal
+          };
+        }
+
         var lastEntry = null;
+        var askSeq = 0;
+
+        function askWorker(pergunta, formal, typing, seq) {
+          var done = false;
+          function finish(entry) {
+            if (done) return;
+            done = true;
+            if (seq === askSeq) lastEntry = entry;
+            addLeo(entry, formal === true, typing);
+            typing.remove();
+          }
+          var controller = ('AbortController' in window) ? new AbortController() : null;
+          var timer = window.setTimeout(function () {
+            if (controller) controller.abort();
+            finish(FALLBACK);
+          }, LEO_AI_TIMEOUT_MS);
+          var opts = {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pergunta: pergunta, formal: !!formal })
+          };
+          if (controller) opts.signal = controller.signal;
+          fetch(LEO_AI_URL, opts)
+            .then(function (resp) {
+              if (!resp.ok) throw new Error('Worker respondeu ' + resp.status);
+              return resp.json();
+            })
+            .then(function (data) {
+              window.clearTimeout(timer);
+              if (!data || data.erro || typeof data.resposta !== 'string' ||
+                  !data.resposta.trim()) {
+                finish(FALLBACK);
+                return;
+              }
+              finish(aiEntry(pergunta, formal, data));
+            })
+            .catch(function () {
+              window.clearTimeout(timer);
+              finish(FALLBACK);
+            });
+        }
+
         function ask(question) {
           var q = question.trim();
           if (!q) return;
           addUser(q);
           var formal = wantsFormal(q);
           var typing = showTyping();
-          window.setTimeout(function () {
-            typing.remove();
-            /* Base primeiro, sempre: só o fallback (sem casamento seguro)
-               poderia um dia seguir para uma IA. Pedido só de formato
-               reaproveita a última resposta, sem nova consulta. */
-            var entry = (formal !== null && lastEntry && isFormatOnly(q, formal) &&
-                         (formal ? lastEntry.formal : lastEntry.a))
-              ? lastEntry
-              : findAnswer(q);
-            lastEntry = entry;
-            addLeo(entry, formal === true);
-          }, 700);
+          var seq = ++askSeq;
+          /* Pedido só de formato reaproveita a última resposta, sem nova
+             consulta — exceto resposta da IA no registro oposto ao pedido,
+             que é refeita no Worker com a pergunta original. */
+          if (formal !== null && lastEntry && isFormatOnly(q, formal) &&
+              (formal ? lastEntry.formal : lastEntry.a)) {
+            if (lastEntry.ai && lastEntry.aiFormal !== (formal === true)) {
+              askWorker(lastEntry.pergunta, formal, typing, seq);
+            } else {
+              var reuse = lastEntry;
+              window.setTimeout(function () {
+                if (seq === askSeq) lastEntry = reuse;
+                addLeo(reuse, formal === true, typing);
+                typing.remove();
+              }, 700);
+            }
+            return;
+          }
+          /* Base fixa primeiro, sempre (zero tokens). Só sem casamento
+             seguro a pergunta segue para a IA ao vivo. */
+          var entry = findAnswer(q);
+          if (entry !== FALLBACK) {
+            window.setTimeout(function () {
+              if (seq === askSeq) lastEntry = entry;
+              addLeo(entry, formal === true, typing);
+              typing.remove();
+            }, 700);
+            return;
+          }
+          askWorker(q, formal, typing, seq);
         }
 
         function greet() {
