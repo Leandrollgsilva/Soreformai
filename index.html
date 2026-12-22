@@ -829,7 +829,7 @@
            última atualização aparece na saudação. A data definida na
            legislação (ex.: 1º/1/2027) é sempre a resposta de partida;
            decisão posterior entra como atualização sobre ela.
-           Última atualização: 21/12/2026 (homologação do adiamento no STF).
+           Última atualização: 22/12/2026 (cronograma de emissão da NFS-e dos Atos Conjuntos RFB/CGIBS nº 4/2026 e nº 7/2026; adiamento do recolhimento homologado no STF em 21/12/2026).
            Ao atualizar o card/cronograma, revisar também esta base. */
         /* Formato de resposta do Leo (aprovado):
            - padrão: 1ª frase = resposta clara e direta; 2ª frase só com a
@@ -844,15 +844,28 @@
            adicionar um E(...) novo: chaves do jeito que as pessoas perguntam
            (com sinônimos), resposta direta, consequência prática, versão
            formal e as normas. */
-        function E(keys, direct, practical, formal, refs) {
-          return { keys: keys.split('|'), a: direct, p: practical, formal: formal, refs: refs };
+        function E(keys, direct, practical, formal, refs, tag) {
+          return { keys: keys.split('|'), a: direct, p: practical, formal: formal, refs: refs, tag: tag || '' };
         }
         var KB = [
+          /* Emissão de nota/documento fiscal é obrigação ACESSÓRIA;
+             recolhimento é a PRINCIPAL. Pergunta sobre prazo/alteração da
+             emissão NUNCA pode casar com a resposta genérica do adiamento
+             da cobrança (ver trava em findAnswer): nas novas hipóteses de
+             NFS-e, a obrigatoriedade continua em 1º/1/2027 pelo cronograma
+             oficial dos atos conjuntos RFB/CGIBS. */
+          E('emissao de nota|emissao da nota|emissao de documento fiscal|emissao do documento fiscal|prazo de emissao|prazo da emissao|prazo para emitir|prazo da nota|alteracao no prazo|alteracao neste prazo|alteracao desse prazo|mudou o prazo|prazo mudou|nota foi adiada|emissao foi adiada|documento fiscal foi adiado|novas hipoteses de nfse|nova hipotese de nfse|novas hipoteses|nfse locacao de imovel|nfse locacao de imoveis|locacao de imovel nota|locacao de imoveis nota|bens imateriais|condominio nfse|condominios nfse|nota para condominio|nfse condominio|hoje nao e exigido|nao era exigido|passa a ser exigido|passava a ser exigido|exigencia de nota|obrigatoriedade da nfse|obrigatoriedade de emissao|quando comeca a emissao|inicio da emissao|emitir nota em 2027|emissao em 2027|nota em janeiro de 2027',
+            'Não houve alteração: para as novas hipóteses de NFS-e — locações de bens móveis e imóveis, bens imateriais, condomínios e demais serviços — a emissão continua obrigatória a partir de 1º de janeiro de 2027.',
+            'O adiamento homologado no STF é do recolhimento (obrigação principal), não da emissão (obrigação acessória): prepare o emissor para janeiro, mesmo com a cobrança nova começando em 1º de março de 2027.',
+            'Nas novas hipóteses de emissão de NFS-e, abrangidas locações de bens móveis e imóveis, operações com bens imateriais, condomínios e demais serviços, a obrigatoriedade mantém-se a partir de 1º de janeiro de 2027, conforme o cronograma oficial do Ato Conjunto RFB/CGIBS nº 4/2026, alterado pelo Ato Conjunto RFB/CGIBS nº 7/2026. O adiamento homologado pelo STF alcança o recolhimento da CBS e do IBS — obrigação tributária principal —, prorrogado para 1º de março de 2027, e não a emissão do documento fiscal, obrigação acessória.',
+            'LC 214/2025, art. 60 (documento fiscal eletrônico); Ato Conjunto RFB/CGIBS nº 4/2026, alterado pelo Ato Conjunto RFB/CGIBS nº 7/2026 (cronograma oficial de obrigatoriedade da NFS-e); CTN, art. 113, §§ 1º e 2º (obrigação principal e acessória); STF, ADIs 8.053 e 8.071, decisão de 21/12/2026 (adiamento do recolhimento).',
+            'emissao-nfse-prazo'),
           E('data de inicio|inicio da reforma|inicio da cobranca|quando comeca a reforma|quando a reforma comeca|quando comeca|comeca a cobranca|qual a data|data legal|definida na legislacao|prevista na lei|quando entra em vigor|entrada em vigor|vigencia|comeca a valer|vale a partir|inicio em 2027|1 de janeiro|primeiro de janeiro|janeiro de 2027|adiamento|adiada|adiado|prorrogacao|prorrogada|marco de 2027|1o de marco|01/03|01/01|janeiro ou marco|toffoli|homolog|stf|plenario|referendo',
             'Pela lei, a cobrança começa em 1º de janeiro de 2027 — mas, com o adiamento homologado no STF, na prática ela começa em 1º de março de 2027.',
-            'Janeiro e fevereiro de 2027 seguem nas regras de 2026, então use esses dois meses para deixar cadastro, ERP e nota prontos, sem contar com novo adiamento.',
-            'Nos termos da EC 132/2023 e da LC 214/2025, o início da cobrança da CBS, do IBS e do Imposto Seletivo está previsto para 1º de janeiro de 2027. Em 21/12/2026, o STF homologou acordo que prorroga esse início para 1º de março de 2027, com eficácia imediata, pendente de referendo do Plenário; janeiro e fevereiro de 2027 permanecem sob as regras de 2026.',
-            'EC 132/2023 (ADCT, arts. 125 a 127); LC 214/2025; STF, ADIs 8.053 e 8.071, decisão de 21/12/2026 (rel. Min. Dias Toffoli), ad referendum do Plenário.'),
+            'Janeiro e fevereiro de 2027 seguem nas regras de 2026 para o recolhimento; isso não adia a emissão de nota nas novas hipóteses de NFS-e, que continua em 1º de janeiro de 2027.',
+            'Nos termos da EC 132/2023 e da LC 214/2025, o início da cobrança da CBS, do IBS e do Imposto Seletivo está previsto para 1º de janeiro de 2027. Em 21/12/2026, o STF homologou acordo que prorroga esse início para 1º de março de 2027, com eficácia imediata, pendente de referendo do Plenário; janeiro e fevereiro de 2027 permanecem sob as regras de recolhimento de 2026, sem alteração dos prazos de emissão de documento fiscal.',
+            'EC 132/2023 (ADCT, arts. 125 a 127); LC 214/2025; STF, ADIs 8.053 e 8.071, decisão de 21/12/2026 (rel. Min. Dias Toffoli), ad referendum do Plenário.',
+            'adiamento-cobranca'),
           E('aliquota 2027|aliquota cbs|aliquota|quanto e a cbs|quanto vai ser a aliquota|percentual|10,5|10.5|10,4|referencia da cbs',
             'Em 2027, a operação padrão paga 10,5% no total: CBS de 10,4% mais IBS de 0,1%.',
             'Quem tem redução de 30% paga 7,35% no total, quem tem redução de 60% paga 4,2% e item de alíquota zero não paga — sempre antes de abater os créditos das compras.',
@@ -906,12 +919,12 @@
             'Sim — a emissão da NFS-e na locação de bens móveis e veículos continua a partir de 1º de janeiro de 2027; o adiamento para março é só do recolhimento, não da nota.',
             'São obrigações diferentes: emitir a nota é obrigação acessória, recolher IBS e CBS é a obrigação principal. Deixe o emissor pronto para janeiro; em janeiro e fevereiro o recolhimento segue as regras de 2026, e a cobrança nova começa em 1º de março de 2027.',
             'A exigência de emissão de NFS-e nas operações de locação de bens móveis, incluídos veículos, mantém-se a partir de 1º de janeiro de 2027, por se tratar de obrigação tributária acessória. O adiamento homologado pelo STF alcança a obrigação principal — o recolhimento da CBS e do IBS —, cujo início foi prorrogado para 1º de março de 2027, permanecendo janeiro e fevereiro de 2027 sob as regras de recolhimento de 2026.',
-            'CTN, art. 113, §§ 1º e 2º (obrigação principal e acessória); LC 214/2025, art. 60 (documento fiscal eletrônico); STF, ADIs 8.053 e 8.071, decisão de 21/12/2026 (adiamento do recolhimento).'),
+            'LC 214/2025, art. 60 (documento fiscal eletrônico); Ato Conjunto RFB/CGIBS nº 4/2026, alterado pelo Ato Conjunto RFB/CGIBS nº 7/2026 (cronograma oficial de obrigatoriedade da NFS-e); CTN, art. 113, §§ 1º e 2º (obrigação principal e acessória); STF, ADIs 8.053 e 8.071, decisão de 21/12/2026 (adiamento do recolhimento).'),
           E('obrigacao acessoria|obrigacoes acessorias|obrigacao principal|acessoria ou principal|emissao ou recolhimento|adiamento da nota|nota fiscal adiada|emissao adiada|adiamento vale para a nota|adiamento vale para nota|preciso emitir nota|emitir nota em janeiro|emissao em janeiro|documento fiscal em janeiro|acessoria continua|acessoria foi adiada',
             'O adiamento para 1º de março de 2027 é do recolhimento, a obrigação principal — obrigação acessória, como emitir a nota, não foi adiada junto.',
             'Recolher IBS e CBS é a obrigação principal; emitir o documento fiscal é a acessória, e uma não segue automaticamente o prazo da outra. Prepare a emissão para janeiro de 2027, mesmo com a cobrança nova só em março.',
             'O adiamento homologado pelo STF prorroga o início da cobrança da CBS e do IBS para 1º de março de 2027, alcançando a obrigação tributária principal, consistente no recolhimento do tributo. As obrigações acessórias, como a emissão de documento fiscal eletrônico, não se confundem com a principal e mantêm os prazos próprios previstos na legislação.',
-            'CTN, art. 113, §§ 1º e 2º (obrigação principal e acessória); LC 214/2025, art. 60 (documento fiscal eletrônico); STF, ADIs 8.053 e 8.071, decisão de 21/12/2026 (adiamento do recolhimento).'),
+            'LC 214/2025, art. 60 (documento fiscal eletrônico); Ato Conjunto RFB/CGIBS nº 4/2026, alterado pelo Ato Conjunto RFB/CGIBS nº 7/2026 (cronograma oficial de obrigatoriedade da NFS-e); CTN, art. 113, §§ 1º e 2º (obrigação principal e acessória); STF, ADIs 8.053 e 8.071, decisão de 21/12/2026 (adiamento do recolhimento).'),
           E('github|codigo da receita|calculadora oficial|receita federal calculadora|open source|licenca mit|codigo aberto',
             'Sim, a calculadora oficial da Receita é código aberto, publicada no GitHub sob licença MIT.',
             'Qualquer pessoa pode usar e incorporar o código, inclusive em produto comercial — é sobre esses repositórios que as calculadoras da Só ReformAI serão construídas.',
@@ -961,7 +974,7 @@
             'Eu respondo só com base em fontes oficiais: legislação, STF, Senado, Receita Federal e Fazenda/gov.br.',
             'Manchete de portal não entra na minha base — se um fato ainda não saiu em fonte oficial, eu digo que está pendente em vez de repetir a notícia.',
             'As respostas são elaboradas exclusivamente a partir de fontes oficiais — Constituição Federal, EC 132/2023, LC 214/2025, atos do Senado Federal, do STF, da Receita Federal, do Ministério da Fazenda e do Comitê Gestor do IBS —, sem utilização de portais de notícias como fundamento.',
-            'Base atualizada em 21/12/2026, somente com fontes oficiais.'),
+            'Base atualizada em 22/12/2026, somente com fontes oficiais.'),
           E('o que e a cbs|o que e cbs|significa cbs|contribuicao sobre bens',
             'A CBS é o tributo federal novo, que substitui PIS e Cofins a partir de março de 2027.',
             'Ela segue as mesmas regras do IBS — crédito amplo, preço por fora e alíquota uniforme com reduções listadas em lei.',
@@ -1318,7 +1331,7 @@
           a: 'Ainda não tenho uma resposta pronta e segura para essa formulação — e prefiro não chutar em matéria tributária.',
           p: 'Tente perguntar por um tema, como data de início, alíquota de 2027, crédito, Simples Nacional, split payment, Imposto Seletivo, nota fiscal ou cashback; para impacto na sua empresa, a aba Simulador estima com os seus números.',
           formal: 'Não há, na base atual, resposta fundamentada para a formulação apresentada. Recomenda-se reformular a consulta indicando o tema e o período pretendidos, para enquadramento nas normas oficiais aplicáveis.',
-          refs: 'Base do Leo atualizada em 21/12/2026, somente com fontes oficiais.'
+          refs: 'Base do Leo atualizada em 22/12/2026, somente com fontes oficiais.'
         };
 
         function normalize(s) {
@@ -1353,12 +1366,36 @@
         });
         Object.keys(IDF).forEach(function (t) { IDF[t] = Math.log(1 + KB.length / IDF[t]); });
 
+        /* Trava emissão × recolhimento: pergunta sobre emissão de
+           nota/documento fiscal é obrigação acessória e nunca pode casar
+           com a resposta genérica do adiamento da cobrança (obrigação
+           principal), mesmo citando 01/01/2027 ou "adiamento". Com sinal
+           de prazo/alteração, vai direto para a resposta das novas
+           hipóteses de NFS-e (cronograma dos atos conjuntos), antes de
+           qualquer pontuação — e, portanto, antes da IA ao vivo. */
+        var EMISSAO_PRAZO_ENTRY = null;
+        KB.forEach(function (entry) {
+          if (entry.tag === 'emissao-nfse-prazo') EMISSAO_PRAZO_ENTRY = entry;
+        });
+        function isEmissaoPrazoQuestion(q) {
+          var strongEmissao = /(emis|emit|obrigatoriedade)/.test(q);
+          var docTerm = /(nota|documento fiscal|nfse|nfs-e)/.test(q);
+          var prazo = /(prazo|alter|mudan|mudou|adiament|adiad|prorrog|exigid|exigencia|obrigatoriedade|passa a ser|passava a ser|novas? hipoteses?|quando (comeca|inicia)|inicio da emis|comeca a emis|continua|mantem|janeiro|01\/01|1o? de janeiro)/.test(q);
+          var strongPrazo = /(prazo|alter|mudan|mudou|adiament|adiad|prorrog|exigid|exigencia|obrigatoriedade|passa a ser|passava a ser|novas? hipoteses?|continua|mantem)/.test(q);
+          return (strongEmissao && prazo) || (docTerm && strongPrazo);
+        }
+
         function findAnswer(question) {
           var q = ' ' + normalize(question) + ' ';
+          if (EMISSAO_PRAZO_ENTRY && isEmissaoPrazoQuestion(q)) {
+            return EMISSAO_PRAZO_ENTRY;
+          }
+          var hasEmissaoTerm = /(emis|emit|nota|documento fiscal|nfse|nfs-e)/.test(q);
           var qTokens = {};
           tokens(question).forEach(function (t) { qTokens[t] = true; });
           var best = null, bestScore = 0;
           KB.forEach(function (entry) {
+            if (hasEmissaoTerm && entry.tag === 'adiamento-cobranca') return;
             var score = 0, seen = {};
             entry.keys.forEach(function (key) {
               var nk = normalize(key);
