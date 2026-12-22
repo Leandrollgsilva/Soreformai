@@ -1353,19 +1353,80 @@
           return bestScore >= 9 ? best : FALLBACK;
         }
 
-        var FORMAL_RE = /(formal|formalmente|referencia|referencias|fundament|base legal|norma|artigo da lei|com fonte|documentad)/;
+        /* \b antes de "formal" para "informal" não disparar o registro formal. */
+        var FORMAL_RE = /\b(formal\b|formalmente\b|referencias?\b|fundament|base legal|normas?\b|normativ|artigo da lei|com fonte|documentad)/;
         var INFORMAL_RE = /(informal|resposta simples|mais simples|de forma simples|simples e direta|\bresumid|resposta direta|direto ao ponto|\bobjetiv|\bhumanizad|sem juridiqu)/;
+
+        /* Erro de digitação nas palavras de formato não pode derrubar o
+           pedido: "de uma repsosta formal" é o mesmo pedido que "resposta
+           formal". Compara com distância de edição (troca de letras
+           vizinhas conta 1), mesma inicial e tolerância curta, para palavra
+           de tema ("normal", "formato", "nota") não virar palavra de formato. */
+        function editDistance(a, b) {
+          var i, j, prev = [], cur = [], prev2 = null;
+          for (j = 0; j <= b.length; j++) prev[j] = j;
+          for (i = 1; i <= a.length; i++) {
+            cur[0] = i;
+            for (j = 1; j <= b.length; j++) {
+              var cost = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+              cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+              if (i > 1 && j > 1 && prev2 &&
+                  a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) {
+                cur[j] = Math.min(cur[j], prev2[j - 2] + 1);
+              }
+            }
+            prev2 = prev; prev = cur; cur = [];
+          }
+          return prev[b.length];
+        }
+        function closeWord(t, w) {
+          if (t === w) return true;
+          if (t.length < 5 || w.length < 5) return false;
+          if (t.charAt(0) !== w.charAt(0)) return false;
+          var tol = w.length >= 9 ? 2 : 1;
+          if (Math.abs(t.length - w.length) > tol) return false;
+          return editDistance(t, w) <= tol;
+        }
+        /* Palavras comuns parecidas com "formal" que não pedem registro formal. */
+        var NOT_FORMAL = { forma: true, formar: true, formando: true, formacao: true, formato: true };
         function wantsFormal(question) {
           var q = normalize(question);
           if (FORMAL_RE.test(q)) return true;
           if (INFORMAL_RE.test(q)) return false;
+          var ts = tokens(question), i;
+          for (i = 0; i < ts.length; i++) {
+            if (NOT_FORMAL[ts[i]]) continue;
+            if (closeWord(ts[i], 'formal') || closeWord(ts[i], 'formalmente') ||
+                closeWord(ts[i], 'referencia') || closeWord(ts[i], 'fundamentacao')) return true;
+            if (closeWord(ts[i], 'informal')) return false;
+            /* "repsosta simples/direta": descritor logo após "resposta" (com ou sem typo). */
+            if (closeWord(ts[i], 'resposta') && ts[i + 1] &&
+                /^(simple|simples|direta|direto|resumida|resumido|objetiva|objetivo|humanizada|humanizado)$/.test(ts[i + 1])) return false;
+          }
           return null;
         }
-        /* Pedido só de formato ("me dá a resposta formal") reaproveita a
-           última resposta, sem nova consulta. */
-        function isFormatOnly(question) {
+        /* Pedido só de formato ("me dá a resposta formal", "versão formal",
+           "de uma repsosta formal") reaproveita a última resposta, sem nova
+           consulta. Sobrando palavra de tema ("resposta formal sobre
+           crédito"), é consulta nova. As palavras estão na forma que tokens()
+           devolve (sem acento, sem o "s" final: "simples" vira "simple"). */
+        var FORMAT_WORDS = ('formal formalmente referencia fundamentacao fundamento base legal norma fonte ' +
+          'resposta responde responder agora mesma mesmo isso aquilo anterior ultima ultimo acima ' +
+          'informal simple simples resumido resumida direto direta objetivo objetiva humanizado humanizada ' +
+          'versao texto linguagem tom registro modo jeito maneira forma formato outro outra diferente ' +
+          'favor obrigado obrigada manda mande envia envie mostra mostre apresenta apresente passa passe ' +
+          'traz traga transforma transforme converte converta repete repita refaz refaca escreve escreva ' +
+          'redige redija muda mude mudar troca troque deixa faz faca coloca pra destacada destacado destaque ' +
+          'completa completo integra inteiro inteira bem so apenas somente novo nova documentada documentado ' +
+          'citada citado citacao artigo lei').split(' ');
+        function isFormatOnly(question, formal) {
           var rest = tokens(question).filter(function (t) {
-            return !/^(formal|formalmente|referencia|referencias|fundamentacao|base|legal|norma|normas|fonte|fontes|resposta|responde|responder|agora|mesma|mesmo|isso|aquilo|anterior|ultima|ultimo|informal|simples|resumido|resumida|direto|direta|objetivo|objetiva)$/.test(t);
+            return !FORMAT_WORDS.some(function (w) {
+              /* "formal do Simples" é tema (Simples Nacional), não formato;
+                 "resposta simples" é formato. */
+              if (formal === true && (w === 'simple' || w === 'simples')) return false;
+              return closeWord(t, w);
+            });
           });
           return rest.length === 0;
         }
@@ -1467,7 +1528,8 @@
             /* Base primeiro, sempre: só o fallback (sem casamento seguro)
                poderia um dia seguir para uma IA. Pedido só de formato
                reaproveita a última resposta, sem nova consulta. */
-            var entry = (formal !== null && lastEntry && isFormatOnly(q))
+            var entry = (formal !== null && lastEntry && isFormatOnly(q, formal) &&
+                         (formal ? lastEntry.formal : lastEntry.a))
               ? lastEntry
               : findAnswer(q);
             lastEntry = entry;
