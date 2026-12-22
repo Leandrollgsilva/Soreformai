@@ -229,6 +229,16 @@
         color: var(--ink-soft); border-top: 1px solid var(--line);
         padding-top: 0.55rem; margin-top: 0.7rem;
       }
+      .msg .lead { font-weight: 600; }
+      .msg .refs {
+        background: var(--leo-soft); border-radius: 0.7rem;
+        padding: 0.65rem 0.8rem; margin-top: 0.75rem; font-size: 0.86rem;
+      }
+      .msg .refs b {
+        display: block; font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem; font-weight: 500; letter-spacing: 0.04em;
+        text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.25rem;
+      }
       .msg-leo { background: var(--surface); border: 1px solid var(--line); border-bottom-left-radius: 0.3rem; }
       .msg-user { background: var(--leo); color: #ffffff; border-bottom-right-radius: 0.3rem; font-weight: 500; }
       .typing { display: inline-flex; gap: 0.32rem; align-items: center; padding: 0.95rem 1.05rem; }
@@ -815,255 +825,549 @@
            decisão posterior entra como atualização sobre ela.
            Última atualização: 21/12/2026 (homologação do adiamento no STF).
            Ao atualizar o card/cronograma, revisar também esta base. */
+        /* Formato de resposta do Leo (aprovado):
+           - padrão: 1ª frase = resposta clara e direta; 2ª frase só com a
+             consequência prática; abaixo, em letra menor, as normas usadas.
+           - formal (quando a pessoa pede): registro formal e referências
+             destacadas em bloco próprio.
+           Roteamento base-primeiro: a pergunta SEMPRE é casada com esta base
+           de respostas prontas antes de qualquer IA. Só o que não casar com
+           segurança (fallback) poderia um dia ir para um modelo de IA —
+           assim, dúvida comum custa zero token. Para crescer a base, basta
+           adicionar um E(...) novo: chaves do jeito que as pessoas perguntam
+           (com sinônimos), resposta direta, consequência prática, versão
+           formal e as normas. */
+        function E(keys, direct, practical, formal, refs) {
+          return { keys: keys.split('|'), a: direct, p: practical, formal: formal, refs: refs };
+        }
         var KB = [
-          {
-            keys: ['data de inicio', 'inicio da reforma', 'inicio da cobranca', 'quando comeca a reforma', 'quando a reforma comeca', 'quando comeca', 'comeca a cobranca', 'qual a data', 'data legal', 'definida na legislacao', 'prevista na lei', 'quando entra em vigor', 'entrada em vigor', 'vigencia', 'comeca a valer', 'vale a partir', 'inicio em 2027', '1 de janeiro', 'primeiro de janeiro', 'janeiro de 2027', 'adiamento', 'adiada', 'adiado', 'prorrogacao', 'prorrogada', 'marco de 2027', '1o de marco', '01/03', '01/01', 'janeiro ou marco', 'toffoli', 'homolog', 'stf', 'plenario', 'referendo'],
-            title: 'Pela lei, 1º de janeiro de 2027; com o adiamento homologado, 1º de março',
-            body: [
-              'A data definida na legislação é 1º de janeiro de 2027: a Emenda Constitucional nº 132/2023 (ADCT, art. 126) e a Lei Complementar nº 214/2025 preveem a CBS e o Imposto Seletivo a partir de 2027, com a extinção do PIS e da Cofins e o IBS a 0,1%. Mesmo sem nenhuma decisão nova, é essa a data da lei.',
-              'Atualização oficial sobre essa data: em 21 de dezembro de 2026, o ministro Dias Toffoli, do STF, homologou o acordo entre a União, o Comitê Gestor do IBS e as confederações do setor produtivo que adia para 1º de março de 2027 o início da cobrança da CBS, das novas alíquotas do IBS e do Imposto Seletivo.',
-              'A decisão tem eficácia imediata, efeito vinculante e alcance geral — ou seja, o calendário de março já vale. Ela ainda passa por referendo do Plenário, em sessão virtual extraordinária de 21/12 (18h) a 22/12/2026 (18h); se o Plenário não referendar, o cenário volta a ser reavaliado.',
-              { list: [
-                'Janeiro e fevereiro de 2027 — seguem as regras de 2026: PIS/Pasep, Cofins, IPI, IOF-Seguros, ICMS e ISS cobrados normalmente, e o período de testes da CBS/IBS é prorrogado.',
-                'A partir de 1º de março de 2027 — CBS cobrada a 10,4% na regra geral (referência de 10,5% menos 0,1 ponto), IBS a 0,1% e início do Imposto Seletivo; PIS e Cofins deixam de ser cobrados.',
-                'O adiamento foi classificado como excepcional, único e improrrogável, sem reabertura dos prazos de anterioridade.'
-              ] },
-              'Na prática: use os dois meses extras para fechar cadastro de itens, ERP e emissão de documentos — não conte com novo adiamento.'
-            ],
-            fonte: 'Fontes oficiais: EC 132/2023 (ADCT, arts. 125 a 127); LC 214/2025; STF, ADIs 8.053 e 8.071, decisão de 21/12/2026 (rel. Min. Dias Toffoli), ad referendum do Plenário. Atualizado em 21/12/2026 — sem portais de notícias.'
-          },
-          {
-            keys: ['aliquota 2027', 'aliquota cbs', 'aliquota', 'quanto e a cbs', 'quanto vai ser', 'quanto vou pagar', 'percentual', '10,5', '10.5', '10,4', 'referencia'],
-            title: 'Alíquota em 2027: CBS de 10,4% + IBS de 0,1%',
-            body: [
-              'A alíquota de referência da CBS para 2027 foi fixada em 10,5% pela Resolução do Senado nº 61/2026. A lei manda descontar 0,1 ponto percentual da CBS em 2027 e 2028 para abrir espaço ao IBS — então, em 2027, a CBS-padrão cobrada fica em 10,4%. Para 2028, a alíquota de referência ainda será recalculada com os dados do primeiro ano de cobrança.',
-              'O IBS nesses dois anos é de 0,1% no total: 0,05% estadual + 0,05% municipal. Somando os dois, a operação sem tratamento diferenciado paga 10,5% em 2027.',
-              'Itens com redução de 30% pagam 7,35% no total; com redução de 60%, 4,2%; e os de alíquota zero, nada. Na aba Simulador você vê o efeito depois dos créditos.'
-            ],
-            fonte: 'Base legal: Resolução do Senado nº 61/2026; LC 214/2025, arts. 344 e 347.'
-          },
-          {
-            keys: ['cronograma', 'transicao', 'prazo', 'quando muda', '2033', '2029', 'calendario'],
-            title: 'Cronograma da transição (2026–2033)',
-            body: [
-              { list: [
-                '2026 — ano de teste: CBS a 0,9% e IBS a 0,1% na nota, com recolhimento dispensado para quem cumpre as obrigações acessórias.',
-                '2027–2028 — pela legislação, a cobrança começaria em 1º de janeiro de 2027; com o adiamento homologado no STF em 21/12/2026, começa em 1º de março de 2027 (janeiro e fevereiro seguem as regras de 2026): CBS cobrada (10,4% na regra geral em 2027; referência de 2028 a recalcular), IBS a 0,1%, PIS e Cofins extintos, IPI a zero (salvo exceções) e início do Imposto Seletivo. ICMS e ISS continuam integrais.',
-                '2029–2032 — o IBS sobe e ICMS/ISS caem para 90%, 80%, 70% e 60% das alíquotas atuais.',
-                '2033 — ICMS e ISS extintos; fica o IVA dual (CBS + IBS).'
-              ] }
-            ],
-            fonte: 'Base legal: EC 132/2023 (ADCT, arts. 125 a 129); LC 214/2025, arts. 343 a 353.'
-          },
-          {
-            keys: ['credito', 'como funciona o credito', 'nao cumulativ', 'cumulativ', 'abater', 'compensar credito', 'ressarcimento'],
-            title: 'Crédito: não cumulatividade ampla',
-            body: [
-              'No regime regular, o IBS e a CBS pagos nas aquisições viram crédito para abater do tributo devido nas vendas. A regra é ampla: em princípio, toda compra de bem ou serviço gera crédito.',
-              'As exceções principais são os bens e serviços de uso ou consumo pessoal e as hipóteses expressas na lei. E o crédito é “financeiro”: além do documento fiscal idôneo, é preciso que o débito do fornecedor tenha sido extinto (pago, compensado ou via split payment, por exemplo).',
-              'Se o crédito superar o débito no período, o saldo pode ser compensado nos períodos seguintes ou ressarcido, nas condições da lei.'
-            ],
-            fonte: 'Base legal: LC 214/2025, arts. 47 e seguintes.'
-          },
-          {
-            keys: ['simples', 'mei', 'microempresa', 'das', 'hibrido', 'regime regular simples'],
-            title: 'Simples Nacional: dentro do DAS ou pelo regime regular',
-            body: [
-              'Quem está no Simples pode manter IBS e CBS dentro do recolhimento unificado (DAS), sem apropriar créditos das próprias compras — e o cliente do regime regular só credita o montante de IBS/CBS efetivamente devido dentro do Simples.',
-              'A alternativa é optar por apurar e recolher IBS e CBS pelo regime regular, mantendo os demais tributos no DAS (o chamado “Simples híbrido”). Aí a empresa apropria créditos das compras e transfere crédito integral aos clientes — o que pode valer muito para quem vende para outras empresas.',
-              'A opção é semestral, com janelas próprias de comunicação. A decisão depende do perfil de clientes, da margem, dos custos creditáveis e da alíquota efetiva no Simples: simule os dois cenários antes de optar.'
-            ],
-            fonte: 'Base legal: LC 214/2025, art. 41, §§ 2º e 3º, e art. 47, § 9º; regulamentação do CGSN.'
-          },
-          {
-            keys: ['reducao', 'reduzida', 'aliquota zero', 'cesta basica', 'saude', 'educacao', 'profissional', 'profissoes', '30%', '60%', 'contador paga', 'advogado'],
-            title: 'Quem paga menos: reduções de 30%, 60% e alíquota zero',
-            body: [
-              { list: [
-                'Redução de 30% — serviços de profissões intelectuais de natureza científica, literária ou artística fiscalizadas por conselho profissional (contabilistas, advogados, engenheiros, arquitetos, administradores, economistas etc.), nas condições da lei.',
-                'Redução de 60% — entre outros: serviços de saúde e de educação listados nos anexos, medicamentos e dispositivos médicos, alimentos fora da cesta básica, produtos de higiene e limpeza listados, insumos agropecuários e produções artísticas/culturais nacionais.',
-                'Alíquota zero — itens da Cesta Básica Nacional de Alimentos (arroz, feijão, carnes, leite, café, pão francês etc.), hortifrutícolas e ovos, e hipóteses específicas como certos medicamentos e produtos de saúde menstrual.'
-              ] },
-              'A redução vale para o item listado, não para tudo o que a empresa vende. O enquadramento depende de NCM/NBS, do anexo da lei e das condições de cada hipótese.'
-            ],
-            fonte: 'Base legal: LC 214/2025, arts. 125 a 156 e anexos.'
-          },
-          {
-            keys: ['split', 'pagamento dividido', 'segregacao', 'recolhimento na liquidacao'],
-            title: 'Split payment: o tributo separado no pagamento',
-            body: [
-              'No split payment, quando o cliente paga, a parcela de IBS e CBS é segregada e recolhida diretamente aos entes, e o fornecedor recebe o valor líquido do tributo.',
-              'O efeito prático é duplo: o crédito do adquirente fica vinculado ao recolhimento efetivo, e o fluxo de caixa do fornecedor muda — o tributo não “passa” pela conta da empresa para ser recolhido depois.',
-              'A implantação é gradual, começando pelas operações em que o pagamento é eletrônico e o documento fiscal está vinculado à transação. Vale mapear meios de pagamento e prazos com clientes e fornecedores.'
-            ],
-            fonte: 'Base legal: LC 214/2025, arts. 27 e 31 a 35 (modalidades de extinção do débito e recolhimento na liquidação).'
-          },
-          {
-            keys: ['base de calculo', 'por fora', 'preco', 'precificar', 'valor da operacao', 'incluido no preco'],
-            title: 'Base de cálculo e preço “por fora”',
-            body: [
-              'A base do IBS e da CBS é o valor da operação, sem incluir os próprios IBS/CBS. Diferente do ICMS “por dentro”, o tributo novo é calculado por fora e somado ao preço: um serviço de R$ 1.000,00 com alíquota total de 10,5% sai por R$ 1.105,00, com R$ 105,00 de tributo destacado.',
-              'Na transição, até 2032, a base também não inclui o ICMS e o ISS da operação.',
-              'Para precificar, o número que importa não é só a alíquota: é o saldo depois dos créditos das compras. É exatamente o que a aba Simulador estima.'
-            ],
-            fonte: 'Base legal: LC 214/2025, arts. 12 e 13.'
-          },
-          {
-            keys: ['seletivo', 'imposto seletivo', 'cigarro', 'bebida alcoolica', 'acucarada', 'veiculo'],
-            title: 'Imposto Seletivo: o tributo sobre o que faz mal',
-            body: [
-              'O Imposto Seletivo incide sobre bens e serviços prejudiciais à saúde ou ao meio ambiente — como produtos fumígenos, bebidas alcoólicas e açucaradas, veículos, embarcações e aeronaves, e extração de bens minerais, nas hipóteses da lei.',
-              'Ele começa junto com a CBS: pela lei, em 1º de janeiro de 2027; com o adiamento homologado no STF em 21/12/2026, em 1º de março de 2027, ao mesmo tempo em que o IPI vai a zero como regra geral (com exceções, como produtos com industrialização incentivada na Zona Franca de Manaus). As alíquotas do Seletivo são fixadas por lei própria, por produto.',
-              'Diferente do IBS/CBS, o Seletivo não gera crédito na cadeia: é um tributo regulatório, para desestimular o consumo.'
-            ],
-            fonte: 'Base legal: CF, art. 153, VIII; LC 214/2025, arts. 409 e seguintes.'
-          },
-          {
-            keys: ['nota fiscal', 'documento fiscal', 'nfe', 'nf-e', 'nfse', 'nfs-e', 'danfse', 'cst', 'cclasstrib', 'xml'],
-            title: 'Documento fiscal: IBS e CBS na nota',
-            body: [
-              'Os documentos fiscais eletrônicos (NF-e, NFC-e, NFS-e etc.) passam a trazer os grupos de tributação do IBS e da CBS, com CST e código de classificação tributária (cClassTrib) por item — é esse enquadramento que define alíquota, redução ou regime específico de cada operação.',
-              'Cadastro de itens limpo (NCM/NBS corretos) vira pré-requisito: item mal classificado significa alíquota errada, crédito errado e retrabalho.',
-              'A calculadora oficial da Receita gera e valida os grupos de tributação no XML, e o gerador de DANFSe produz a representação impressa da NFS-e em PDF. Os links oficiais estão nas fontes, na tela principal.'
-            ],
-            fonte: 'Base legal: LC 214/2025; notas técnicas dos documentos fiscais eletrônicos; Portaria Cotec nº 342/2026.'
-          },
-          {
-            keys: ['github', 'codigo da receita', 'calculadora oficial', 'receita federal calculadora', 'open source', 'mit'],
-            title: 'A calculadora oficial da Receita é código aberto',
-            body: [
-              'Em novembro de 2026, a Receita Federal publicou no GitHub, sob licença MIT, o código-fonte da sua Calculadora de Tributos: regime regular (CBS, IBS e Imposto Seletivo), Simples Nacional (CBS e IBS) e o gerador de DANFSe.',
-              'Licença MIT significa que qualquer pessoa pode usar, modificar e incorporar o código, inclusive em produto comercial. A Portaria Cotec nº 342/2026 ressalva apenas que não há garantia de suporte nem efeito normativo do código — a lei continua sendo a referência.',
-              'É sobre esses repositórios que as calculadoras da Só ReformAI serão construídas. Os links oficiais estão nas fontes, na tela principal.'
-            ],
-            fonte: 'Base legal: Portaria Cotec nº 342, de 12/11/2026; github.com/ReceitaFederal.'
-          },
-          {
-            keys: ['pis', 'cofins', 'ipi', 'icms', 'iss', 'extinto', 'acaba', 'substitu'],
-            title: 'O que acaba, e quando',
-            body: [
-              { list: [
-                'PIS e Cofins — extintos com a entrada da CBS: pela lei, em 1º de janeiro de 2027; com o adiamento homologado no STF, a partir de 1º de março de 2027, e em janeiro e fevereiro ainda são cobrados normalmente.',
-                'IPI — alíquota zero como regra geral a partir de março de 2027, com exceções como a Zona Franca de Manaus; a função seletiva passa ao Imposto Seletivo.',
-                'ICMS e ISS — continuam integrais em 2027–2028, reduzem de 2029 a 2032 (90%, 80%, 70%, 60%) e são extintos em 2033, substituídos pelo IBS.'
-              ] },
-              'Ou seja: em 2027 a troca é federal (CBS no lugar de PIS/Cofins); a troca estadual/municipal (IBS no lugar de ICMS/ISS) é gradual e só termina em 2033.'
-            ],
-            fonte: 'Base legal: EC 132/2023 (ADCT, arts. 126 a 129); LC 214/2025.'
-          },
-          {
-            keys: ['regime especifico', 'combustivel', 'financeiro', 'imovel', 'imobiliario', 'plano de saude', 'hotelaria', 'restaurante', 'bar'],
-            title: 'Regimes específicos: quando a regra geral não basta',
-            body: [
-              'Algumas atividades têm mecânica própria de base, alíquota e crédito — não é só uma redução percentual. É o caso, entre outros, de combustíveis, serviços financeiros, operações com imóveis, planos de saúde, hotelaria, bares e restaurantes e sociedades cooperativas.',
-              'Nesses regimes, simular com a alíquota padrão pode distorcer o resultado. A aba Simulador estima a regra geral; para regime específico, o enquadramento precisa ser analisado item a item.',
-              'Se a sua empresa está em um desses setores, traga a dúvida com o segmento que eu indico o caminho — e valide o cálculo com o contador.'
-            ],
-            fonte: 'Base legal: LC 214/2025, Título V do Livro I (regimes específicos).'
-          },
-          {
-            keys: ['cashback', 'baixa renda', 'devolucao'],
-            title: 'Cashback para famílias de baixa renda',
-            body: [
-              'A reforma prevê a devolução de parte do IBS e da CBS para famílias de baixa renda inscritas no CadÚnico, em consumos como energia elétrica, água, esgoto, gás de cozinha e telecomunicações, além de uma devolução geral sobre os demais consumos.',
-              'Os percentuais e o operacional são definidos na regulamentação de cada ente, dentro dos limites da LC 214/2025.',
-              'Para empresas, o ponto prático é o cadastro correto do consumidor e do documento fiscal, para que a devolução chegue a quem tem direito.'
-            ],
-            fonte: 'Base legal: CF, arts. 156-A, § 5º, VIII, e 195, § 18; LC 214/2025, arts. 112 a 124.'
-          },
-          {
-            keys: ['exportacao', 'importacao', 'exterior', 'destino', 'origem'],
-            title: 'Destino, exportação e importação',
-            body: [
-              'O IBS e a CBS seguem o princípio do destino: o tributo pertence ao lugar onde o bem ou serviço é consumido, e não onde é produzido. Isso encerra a guerra fiscal entre estados e municípios.',
-              'Exportações são imunes, com manutenção dos créditos das aquisições — quem exporta não carrega tributo no preço e pode compensar ou ressarcir o saldo credor.',
-              'Importações de bens e serviços são tributadas nas mesmas condições das operações internas, para não desvantajar o produto nacional.'
-            ],
-            fonte: 'Base legal: CF, arts. 156-A e 195; LC 214/2025, arts. 8º, 9º e 64 e seguintes.'
-          },
-          {
-            keys: ['autonomo', 'pessoa fisica', 'profissional liberal', 'contribuinte', 'quem paga', 'quem e contribuinte'],
-            title: 'Quem é contribuinte do IBS e da CBS',
-            body: [
-              'É contribuinte quem realiza operações com bens ou serviços no exercício de atividade econômica, de forma habitual ou em volume que caracterize atividade econômica — empresas e também pessoas físicas nessa condição, nas hipóteses da lei.',
-              'Ficam fora, por exemplo, o fornecimento de serviços por empregado ao empregador e a atuação como administrador ou membro de conselho.',
-              'Profissionais liberais que prestam serviços por pessoa jurídica seguem o regime da empresa; a redução de 30% para profissões regulamentadas pode se aplicar, nas condições da lei.'
-            ],
-            fonte: 'Base legal: LC 214/2025, arts. 4º a 6º e 21.'
-          },
-          {
-            keys: ['compra publica', 'governo', 'licitacao', 'administracao publica', 'redutor'],
-            title: 'Compras públicas têm redutor próprio',
-            body: [
-              'Nas operações contratadas pela administração pública direta, autarquias e fundações públicas, aplica-se um redutor sobre as alíquotas da CBS (e regra correspondente para o IBS), para manter a carga das compras governamentais.',
-              'Para 2027, a Resolução do Senado nº 61/2026 fixou o redutor da CBS em 39,7%, observadas as exceções legais.',
-              'Quem vende para o governo precisa considerar esse redutor na formação de preço das propostas a partir de 2027.'
-            ],
-            fonte: 'Base legal: LC 214/2025, art. 472; Resolução do Senado nº 61/2026, art. 2º.'
-          },
-          {
-            keys: ['o que fazer', 'como me preparar', 'preparar', 'por onde comecar', 'checklist', 'adaptar', 'erp', 'sistema'],
-            title: 'Por onde começar a se preparar',
-            body: [
-              { list: [
-                'Mapeie o enquadramento de cada item vendido e comprado (NCM/NBS, CST, cClassTrib, redução ou regime específico).',
-                'Simule o impacto com débito e crédito reais — não só com a alíquota nominal — e revise a formação de preço “por fora”.',
-                'Atualize ERP e emissor de documentos fiscais para os grupos de IBS/CBS e teste a emissão.',
-                'Revise contratos de longo prazo: quem absorve a mudança de carga na transição?',
-                'Se estiver no Simples, compare DAS × regime regular antes da janela de opção.',
-                'Organize o fluxo de caixa para o split payment e para os novos prazos de recolhimento.'
-              ] }
-            ],
-            fonte: 'Roteiro prático a partir da LC 214/2025 e do cronograma de transição.'
-          },
-          {
-            keys: ['iva dual', 'o que e a reforma', 'o que muda', 'resumo da reforma', 'explica a reforma'],
-            title: 'A reforma em uma frase: IVA dual',
-            body: [
-              'A reforma do consumo troca cinco tributos (PIS, Cofins, IPI, ICMS e ISS) por um IVA dual: a CBS, federal, e o IBS, de estados e municípios — mais o Imposto Seletivo sobre o que faz mal à saúde ou ao meio ambiente.',
-              'As regras são as mesmas para os dois: base ampla, alíquota uniforme com reduções listadas em lei, crédito amplo nas compras, tributação no destino e preço com tributo por fora.',
-              'A transição vai de 2026 (teste) a 2033 (modelo completo). Pergunte por “cronograma”, “alíquota 2027” ou “crédito” que eu detalho.'
-            ],
-            fonte: 'Base legal: EC 132/2023; LC 214/2025.'
-          }
+          E('data de inicio|inicio da reforma|inicio da cobranca|quando comeca a reforma|quando a reforma comeca|quando comeca|comeca a cobranca|qual a data|data legal|definida na legislacao|prevista na lei|quando entra em vigor|entrada em vigor|vigencia|comeca a valer|vale a partir|inicio em 2027|1 de janeiro|primeiro de janeiro|janeiro de 2027|adiamento|adiada|adiado|prorrogacao|prorrogada|marco de 2027|1o de marco|01/03|01/01|janeiro ou marco|toffoli|homolog|stf|plenario|referendo',
+            'Pela lei, a cobrança começa em 1º de janeiro de 2027 — mas, com o adiamento homologado no STF, na prática ela começa em 1º de março de 2027.',
+            'Janeiro e fevereiro de 2027 seguem nas regras de 2026, então use esses dois meses para deixar cadastro, ERP e nota prontos, sem contar com novo adiamento.',
+            'Nos termos da EC 132/2023 e da LC 214/2025, o início da cobrança da CBS, do IBS e do Imposto Seletivo está previsto para 1º de janeiro de 2027. Em 21/12/2026, o STF homologou acordo que prorroga esse início para 1º de março de 2027, com eficácia imediata, pendente de referendo do Plenário; janeiro e fevereiro de 2027 permanecem sob as regras de 2026.',
+            'EC 132/2023 (ADCT, arts. 125 a 127); LC 214/2025; STF, ADIs 8.053 e 8.071, decisão de 21/12/2026 (rel. Min. Dias Toffoli), ad referendum do Plenário.'),
+          E('aliquota 2027|aliquota cbs|aliquota|quanto e a cbs|quanto vai ser a aliquota|percentual|10,5|10.5|10,4|referencia da cbs',
+            'Em 2027, a operação padrão paga 10,5% no total: CBS de 10,4% mais IBS de 0,1%.',
+            'Quem tem redução de 30% paga 7,35% no total, quem tem redução de 60% paga 4,2% e item de alíquota zero não paga — sempre antes de abater os créditos das compras.',
+            'A alíquota de referência da CBS para 2027 foi fixada em 10,5% pela Resolução do Senado nº 61/2026, com desconto legal de 0,1 ponto percentual em 2027 e 2028, resultando em CBS-padrão de 10,4% em 2027. O IBS corresponde a 0,1% (0,05% estadual e 0,05% municipal), totalizando 10,5% na operação sem tratamento diferenciado.',
+            'Resolução do Senado nº 61/2026; LC 214/2025, arts. 344 e 347.'),
+          E('cronograma|transicao|quando muda|calendario da reforma|anos da transicao',
+            'A transição vai de 2026 a 2033: teste em 2026, CBS cobrada a partir de março de 2027, troca gradual do ICMS/ISS pelo IBS de 2029 a 2032 e modelo completo em 2033.',
+            'Nada muda de uma vez — o planejamento precisa acompanhar ano a ano, principalmente preço, contrato e crédito.',
+            'O cronograma de transição compreende: 2026, ano de teste (CBS a 0,9% e IBS a 0,1%); 2027–2028, cobrança da CBS e IBS a 0,1%, com extinção de PIS/Cofins; 2029–2032, elevação do IBS e redução progressiva de ICMS e ISS; 2033, extinção de ICMS e ISS e vigência plena do IVA dual.',
+            'EC 132/2023 (ADCT, arts. 125 a 129); LC 214/2025, arts. 343 a 353.'),
+          E('credito|como funciona o credito|nao cumulativ|cumulativ|abater|aproveitar credito|credito nas compras',
+            'Sim, o IBS e a CBS pagos nas suas compras viram crédito para abater do tributo devido nas vendas — a não cumulatividade é ampla.',
+            'Na prática, o que pesa no caixa é o saldo (débito menos crédito), não a alíquota cheia sobre a receita; uso ou consumo pessoal é a exceção clássica que não credita.',
+            'No regime regular, o contribuinte apropria créditos do IBS e da CBS incidentes sobre suas aquisições de bens e serviços, para compensação com os débitos das operações realizadas, ressalvadas as hipóteses legais de vedação, como bens e serviços de uso ou consumo pessoal. O crédito pressupõe documento fiscal idôneo e a extinção do débito do fornecedor.',
+            'LC 214/2025, arts. 47 e seguintes.'),
+          E('simples|mei|microempresa|das|hibrido|regime regular simples|sair do simples',
+            'Quem está no Simples pode manter IBS e CBS dentro do DAS ou optar por apurá-los pelo regime regular, o chamado Simples híbrido.',
+            'O híbrido costuma valer para quem vende para outras empresas, porque apropria crédito das compras e transfere crédito integral ao cliente — simule os dois lados antes de optar.',
+            'O optante pelo Simples Nacional pode recolher IBS e CBS no regime unificado ou optar pela apuração e recolhimento pelo regime regular, mantidos os demais tributos no DAS. Na primeira hipótese, não apropria créditos próprios e o adquirente credita apenas o montante devido no Simples; na segunda, apropria e transfere créditos na forma do regime regular.',
+            'LC 214/2025, art. 41, §§ 2º e 3º, e art. 47, § 9º; regulamentação do CGSN.'),
+          E('reducao|reduzida|aliquota zero|30%|60%|quem paga menos|desconto na aliquota|tratamento diferenciado',
+            'Existem três tratamentos diferenciados: redução de 30%, redução de 60% e alíquota zero, sempre para itens listados em lei.',
+            'A redução vale para o item enquadrado, não para tudo o que a empresa vende — confira NCM/NBS e o anexo correspondente antes de precificar.',
+            'A LC 214/2025 prevê redução de 30% para serviços de profissões intelectuais fiscalizadas por conselho profissional, redução de 60% para hipóteses como saúde, educação, medicamentos e insumos agropecuários listados, e alíquota zero para itens da Cesta Básica Nacional de Alimentos e demais hipóteses expressas, observadas as condições de cada enquadramento.',
+            'LC 214/2025, arts. 125 a 156 e anexos.'),
+          E('split|pagamento dividido|segregacao|recolhimento na liquidacao|imposto separado no pagamento',
+            'No split payment, o tributo é separado no ato do pagamento: a parcela de IBS e CBS vai direto aos entes e você recebe o valor líquido.',
+            'Isso muda o fluxo de caixa, porque o tributo não passa mais pela sua conta para ser recolhido depois — mapeie meios de pagamento e prazos com clientes e fornecedores.',
+            'Na modalidade de recolhimento na liquidação financeira, os prestadores de serviços de pagamento segregam e recolhem IBS e CBS no momento da liquidação da transação, com implantação gradual conforme a regulamentação. O mecanismo vincula o crédito do adquirente ao recolhimento efetivo do débito.',
+            'LC 214/2025, arts. 27 e 31 a 35.'),
+          E('base de calculo|por fora|preco|precificar|valor da operacao|incluido no preco|por dentro|formacao de preco|margem',
+            'O IBS e a CBS são calculados por fora: o tributo não entra na própria base e é somado ao preço.',
+            'Um serviço de R$ 1.000 com alíquota total de 10,5% sai por R$ 1.105 — e, para precificar, o número decisivo é o saldo depois dos créditos, que a aba Simulador estima.',
+            'A base de cálculo do IBS e da CBS é o valor da operação, excluídos os montantes dos próprios tributos; durante a transição, também se excluem ICMS e ISS. O tributo é, portanto, calculado por fora e acrescido ao preço da operação.',
+            'LC 214/2025, arts. 12 e 13.'),
+          E('seletivo|imposto seletivo|cigarro|bebida alcoolica|acucarada|refrigerante|veiculo|imposto do pecado',
+            'O Imposto Seletivo é o tributo extra sobre o que faz mal à saúde ou ao meio ambiente, como cigarro, bebida alcoólica e açucarada e veículos.',
+            'Ele começa junto com a CBS, em março de 2027, e não gera crédito na cadeia — é custo para desestimular o consumo, com alíquotas fixadas por lei própria, por produto.',
+            'O Imposto Seletivo incide sobre produção, extração, comercialização ou importação de bens e serviços prejudiciais à saúde ou ao meio ambiente, nas hipóteses da LC 214/2025, com alíquotas fixadas em lei específica. Não se submete à não cumulatividade do IBS e da CBS.',
+            'CF, art. 153, VIII; LC 214/2025, arts. 409 e seguintes.'),
+          E('nota fiscal|documento fiscal|nfe|nf-e|nfse|nfs-e|danfse|xml|emitir nota|destaque na nota',
+            'A nota fiscal eletrônica passa a trazer os grupos de IBS e CBS por item, com CST e cClassTrib definindo o tratamento de cada operação.',
+            'Cadastro de itens limpo, com NCM/NBS corretos, vira pré-requisito: item mal classificado significa alíquota errada e crédito errado.',
+            'Os documentos fiscais eletrônicos devem conter as informações de tributação do IBS e da CBS por item, incluídos código de situação tributária e código de classificação tributária, nos termos da LC 214/2025 e das notas técnicas dos documentos fiscais eletrônicos.',
+            'LC 214/2025, art. 60; notas técnicas dos documentos fiscais eletrônicos; Portaria Cotec nº 342/2026.'),
+          E('github|codigo da receita|calculadora oficial|receita federal calculadora|open source|licenca mit|codigo aberto',
+            'Sim, a calculadora oficial da Receita é código aberto, publicada no GitHub sob licença MIT.',
+            'Qualquer pessoa pode usar e incorporar o código, inclusive em produto comercial — é sobre esses repositórios que as calculadoras da Só ReformAI serão construídas.',
+            'A Receita Federal publicou, sob licença MIT, o código-fonte de sua Calculadora de Tributos (regime regular, Simples Nacional e gerador de DANFSe), autorizada pela Portaria Cotec nº 342/2026, sem garantia de suporte e sem efeito normativo, permanecendo a legislação como referência.',
+            'Portaria Cotec nº 342, de 12/11/2026; github.com/ReceitaFederal.'),
+          E('pis|cofins|ipi|icms|iss|extinto|acaba|substitu|quais impostos somem|quais tributos acabam',
+            'PIS e Cofins acabam com a entrada da CBS em março de 2027; ICMS e ISS só são extintos em 2033.',
+            'Em 2027 a troca é federal; a troca estadual e municipal é gradual, então ICMS e ISS continuam integrais em 2027 e 2028.',
+            'PIS e Cofins são extintos com o início da cobrança da CBS; o IPI tem alíquota zero como regra geral, com exceções como a Zona Franca de Manaus; ICMS e ISS permanecem integrais em 2027–2028, reduzem progressivamente de 2029 a 2032 e são extintos em 2033, substituídos pelo IBS.',
+            'EC 132/2023 (ADCT, arts. 126 a 129); LC 214/2025.'),
+          E('regime especifico|regimes especificos|regime proprio|setor especifico|quais setores tem regime',
+            'Alguns setores têm regime específico, com base, alíquota e crédito próprios — não é só uma redução percentual.',
+            'É o caso de combustíveis, serviços financeiros, imóveis, planos de saúde, hotelaria, bares e restaurantes e cooperativas: simular com a alíquota padrão distorce o resultado nesses segmentos.',
+            'A LC 214/2025 institui regimes específicos de tributação para atividades como combustíveis, serviços financeiros, operações com bens imóveis, planos de assistência à saúde, hotelaria, bares e restaurantes e sociedades cooperativas, com regras próprias de base de cálculo, alíquota e apropriação de créditos.',
+            'LC 214/2025, Título V do Livro I (regimes específicos).'),
+          E('cashback|baixa renda|devolucao do imposto|devolve imposto',
+            'Sim, famílias de baixa renda inscritas no CadÚnico recebem de volta parte do IBS e da CBS pagos no consumo.',
+            'A devolução é maior em itens como energia, água, esgoto, gás de cozinha e telecomunicações — para a empresa, o ponto prático é o cadastro correto do consumidor na nota.',
+            'É assegurada a devolução de IBS e CBS a pessoas físicas de baixa renda, nos percentuais e condições da LC 214/2025 e da regulamentação de cada ente, com percentuais diferenciados para consumos essenciais como energia elétrica, água, esgoto, gás liquefeito de petróleo e telecomunicações.',
+            'CF, arts. 156-A, § 5º, VIII, e 195, § 18; LC 214/2025, arts. 112 a 124.'),
+          E('destino|origem|guerra fiscal|onde o imposto fica|qual estado recebe',
+            'O tributo passa a pertencer ao lugar do consumo, não ao da produção — é o princípio do destino.',
+            'Isso encerra a guerra fiscal: benefício para atrair fábrica deixa de fazer sentido, e a alíquota aplicável é a do destino da operação.',
+            'IBS e CBS observam o princípio do destino, sendo o IBS devido ao estado e ao município de destino da operação, conforme as regras de local da operação da LC 214/2025, o que suprime a competição fiscal entre entes pela origem da produção.',
+            'CF, art. 156-A; LC 214/2025, arts. 11 e seguintes.'),
+          E('autonomo|pessoa fisica|profissional liberal|contribuinte|quem paga|quem e contribuinte|preciso pagar ibs',
+            'É contribuinte quem vende bem ou serviço no exercício de atividade econômica, de forma habitual — empresa ou pessoa física nessa condição.',
+            'Empregado prestando serviço ao empregador e administrador ou membro de conselho ficam fora; profissional liberal via pessoa jurídica segue o regime da empresa.',
+            'São contribuintes do IBS e da CBS os fornecedores que realizam operações com bens ou serviços no desenvolvimento de atividade econômica, de modo habitual ou em volume que a caracterize, bem como o importador, ressalvadas as hipóteses de não incidência e de não contribuinte previstas em lei.',
+            'LC 214/2025, arts. 4º a 6º, 21 e 26.'),
+          E('compra publica|governo|licitacao|administracao publica|redutor|vender para o governo',
+            'Venda para o governo tem redutor próprio de alíquota, para manter a carga das compras públicas.',
+            'Para 2027, o redutor da CBS foi fixado em 39,7% — quem vende para a administração pública precisa considerá-lo na formação de preço das propostas.',
+            'Nas operações contratadas pela administração pública direta, autarquias e fundações públicas, aplica-se redutor sobre as alíquotas de CBS e IBS, fixado para a CBS em 39,7% para 2027 pela Resolução do Senado nº 61/2026, observadas as exceções legais.',
+            'LC 214/2025, art. 472; Resolução do Senado nº 61/2026, art. 2º.'),
+          E('o que fazer|como me preparar|preparar|por onde comecar|checklist|adaptar|erp|sistema|pronto para a reforma',
+            'Comece pelo enquadramento de cada item vendido e comprado e pela simulação com débito e crédito reais.',
+            'Depois vêm ERP e emissor de nota atualizados, contratos de longo prazo revisados e, no Simples, a comparação DAS × regime regular antes da janela de opção.',
+            'A preparação recomendada compreende o mapeamento do enquadramento tributário dos itens, a estimativa de impacto com base em débitos e créditos, a adequação de sistemas de gestão e emissão de documentos fiscais, a revisão de contratos e o planejamento de fluxo de caixa para as novas modalidades de recolhimento.',
+            'Roteiro prático a partir da LC 214/2025 e do cronograma de transição (EC 132/2023, ADCT).'),
+          E('iva dual|o que e a reforma|o que muda|resumo da reforma|explica a reforma|entender a reforma',
+            'A reforma troca cinco tributos sobre o consumo por um IVA dual: CBS federal mais IBS de estados e municípios.',
+            'As regras são as mesmas para os dois — base ampla, crédito nas compras, tributação no destino e preço por fora — com transição de 2026 a 2033.',
+            'A reforma tributária do consumo substitui PIS, Cofins, IPI, ICMS e ISS por um imposto sobre valor agregado dual, composto pela CBS, de competência da União, e pelo IBS, de competência compartilhada de estados, Distrito Federal e municípios, acrescido do Imposto Seletivo, com transição entre 2026 e 2033.',
+            'EC 132/2023; LC 214/2025.'),
+          E('fonte oficial|fontes oficiais|de onde voce tira|como voce se atualiza|voce se atualiza|atualizacao do leo|portal de noticias|noticia de portal|confiavel|quem e voce|o que voce sabe',
+            'Eu respondo só com base em fontes oficiais: legislação, STF, Senado, Receita Federal e Fazenda/gov.br.',
+            'Manchete de portal não entra na minha base — se um fato ainda não saiu em fonte oficial, eu digo que está pendente em vez de repetir a notícia.',
+            'As respostas são elaboradas exclusivamente a partir de fontes oficiais — Constituição Federal, EC 132/2023, LC 214/2025, atos do Senado Federal, do STF, da Receita Federal, do Ministério da Fazenda e do Comitê Gestor do IBS —, sem utilização de portais de notícias como fundamento.',
+            'Base atualizada em 21/12/2026, somente com fontes oficiais.'),
+          E('o que e a cbs|o que e cbs|significa cbs|contribuicao sobre bens',
+            'A CBS é o tributo federal novo, que substitui PIS e Cofins a partir de março de 2027.',
+            'Ela segue as mesmas regras do IBS — crédito amplo, preço por fora e alíquota uniforme com reduções listadas em lei.',
+            'A Contribuição Social sobre Bens e Serviços (CBS), de competência da União, incide sobre operações onerosas com bens e serviços e substitui PIS e Cofins, observada a não cumulatividade e as demais regras gerais do IVA dual.',
+            'CF, art. 195, V; LC 214/2025, art. 1º.'),
+          E('o que e o ibs|o que e ibs|significa ibs|imposto sobre bens',
+            'O IBS é o tributo de estados e municípios que substitui, aos poucos, o ICMS e o ISS.',
+            'Ele entra a 0,1% em 2027 e 2028, sobe de 2029 a 2032 enquanto ICMS e ISS caem, e fica completo em 2033.',
+            'O Imposto sobre Bens e Serviços (IBS), de competência compartilhada de estados, Distrito Federal e municípios, incide sobre operações onerosas com bens e serviços, com alíquota composta pelas parcelas estadual e municipal do destino, substituindo gradualmente ICMS e ISS até 2033.',
+            'CF, art. 156-A; LC 214/2025, art. 1º.'),
+          E('diferenca entre cbs e ibs|diferenca cbs ibs|cbs ou ibs|dois impostos',
+            'A diferença é quem cobra: CBS é da União, IBS é de estados e municípios — as regras de cálculo são as mesmas.',
+            'Na prática você apura os dois juntos, na mesma nota e na mesma lógica de débito e crédito, cada um com sua alíquota.',
+            'CBS e IBS compõem o IVA dual com regras harmonizadas de incidência, base de cálculo, não cumulatividade e regimes diferenciados, diferindo quanto ao ente competente e à destinação da arrecadação: União, no caso da CBS; estados, Distrito Federal e municípios, no caso do IBS.',
+            'CF, arts. 149-B, 156-A e 195, V; LC 214/2025.'),
+          E('quem fixa a aliquota|quem define a aliquota|senado fixa|aliquota de referencia|como e definida',
+            'A alíquota de referência é fixada pelo Senado, e cada estado e município define sua parcela do IBS dentro das regras da lei.',
+            'Para 2027, a referência da CBS já saiu: 10,5%, cobrada a 10,4% com o desconto legal de 0,1 ponto.',
+            'As alíquotas de referência do IBS e da CBS são fixadas por resolução do Senado Federal, cabendo a cada estado, Distrito Federal e município fixar sua alíquota do IBS por lei própria, observadas as regras de uniformidade e de transição.',
+            'CF, arts. 156-A e 195; EC 132/2023 (ADCT); LC 214/2025.'),
+          E('aliquota plena|aliquota final|quanto vai ser no final|aliquota cheia|fase plena|aliquota definitiva',
+            'A alíquota plena ainda não está definida — ela será fixada pelo Senado ao longo da transição.',
+            'Para a fase plena, trabalhe com cenários no simulador, não com um número fechado que ainda não virou norma.',
+            'As alíquotas plenas de IBS e CBS serão fixadas por resolução do Senado Federal ao longo do período de transição, de modo a manter a carga tributária sobre o consumo, não havendo, até o momento, percentual definitivo estabelecido em norma.',
+            'EC 132/2023 (ADCT, arts. 125 e seguintes); LC 214/2025.'),
+          E('2028|aliquota 2028|segundo ano',
+            'Em 2028 o desenho se repete — IBS a 0,1% e CBS cobrada — mas a alíquota de referência da CBS será recalculada.',
+            'O recálculo usa os dados do primeiro ano de cobrança, então não trave preço de 2028 na alíquota de 2027 sem cláusula de revisão.',
+            'Em 2028, o IBS permanece em 0,1% e a CBS continua sendo cobrada com o desconto de 0,1 ponto percentual, com alíquota de referência recalculada a partir da arrecadação observada no primeiro ano de cobrança.',
+            'LC 214/2025, arts. 344 a 348; EC 132/2023 (ADCT).'),
+          E('2029|2030|2031|2032|90%|80%|70%|60% do icms|reducao do icms|reducao do iss',
+            'De 2029 a 2032, o IBS sobe e o ICMS e o ISS caem para 90%, 80%, 70% e 60% das alíquotas atuais, ano a ano.',
+            'Benefício fiscal de ICMS e ISS reduz na mesma proporção — contrato longo e planejamento precisam acompanhar essa curva.',
+            'Entre 2029 e 2032, as alíquotas de ICMS e ISS são reduzidas para, respectivamente, 90%, 80%, 70% e 60% das vigentes, com elevação correspondente das alíquotas de referência do IBS fixadas pelo Senado, até a extinção de ICMS e ISS em 2033.',
+            'EC 132/2023 (ADCT, arts. 127 e 128); LC 214/2025.'),
+          E('2033|modelo completo|fim da transicao',
+            'Em 2033 o ICMS e o ISS são extintos e fica só o IVA dual: CBS mais IBS.',
+            'É o desenho final da reforma, com crédito amplo e tributação no destino para toda a cadeia.',
+            'A partir de 2033, ficam extintos ICMS e ISS, vigorando integralmente o IBS, em conjunto com a CBS, sob as regras de não cumulatividade ampla e tributação no destino.',
+            'EC 132/2023 (ADCT, art. 129); LC 214/2025.'),
+          E('ano de teste|2026|teste 0,9|preciso pagar em 2026|recolher em 2026|dispensa 2026',
+            'Em 2026 é só teste: CBS a 0,9% e IBS a 0,1% destacados na nota, sem recolhimento para quem cumpre as obrigações acessórias.',
+            'Use 2026 para adaptar ERP, cadastro e emissão — e, se algo for recolhido, compensa com PIS e Cofins.',
+            'Em 2026, CBS e IBS são apurados às alíquotas de teste de 0,9% e 0,1%, respectivamente, com dispensa de recolhimento para o contribuinte que cumprir as obrigações acessórias, e compensação do montante eventualmente recolhido com PIS e Cofins.',
+            'LC 214/2025, arts. 343, 346 e 348.'),
+          E('janeiro e fevereiro|janeiro fevereiro 2027|o que pago em janeiro|dois meses|regras de 2026 em 2027',
+            'Em janeiro e fevereiro de 2027, nada muda: seguem PIS, Cofins, IPI, ICMS e ISS como em 2026.',
+            'O período de testes da CBS e do IBS é prorrogado nesses dois meses, e a cobrança nova só começa em 1º de março de 2027.',
+            'Por força do acordo homologado pelo STF em 21/12/2026, em janeiro e fevereiro de 2027 permanecem aplicáveis as regras de 2026, incluídos PIS/Pasep, Cofins, IPI, ICMS e ISS, com prorrogação do período de testes de CBS e IBS e início da cobrança em 1º de março de 2027.',
+            'STF, ADIs 8.053 e 8.071, decisão de 21/12/2026; LC 214/2025.'),
+          E('marco de 2027 o que muda|o que muda em marco|a partir de marco|comeca em marco',
+            'A partir de 1º de março de 2027, a CBS é cobrada, o IBS fica a 0,1%, começa o Imposto Seletivo e PIS e Cofins deixam de ser cobrados.',
+            'ICMS e ISS continuam integrais — é o momento de rever preço, contrato e crédito com os números novos.',
+            'A partir de 1º de março de 2027, inicia-se a cobrança da CBS e do Imposto Seletivo e das novas alíquotas do IBS, com extinção de PIS e Cofins e manutenção integral de ICMS e ISS, nos termos do acordo homologado pelo STF.',
+            'LC 214/2025; STF, ADIs 8.053 e 8.071, decisão de 21/12/2026.'),
+          E('mei|microempreendedor individual|sou mei',
+            'Para o MEI, IBS e CBS ficam dentro do recolhimento mensal fixo, sem apuração separada na regra geral.',
+            'A atenção é outra: vender para empresa que quer crédito pode mudar a conversa comercial, porque o crédito do cliente fica limitado ao montante devido no regime favorecido.',
+            'O microempreendedor individual recolhe IBS e CBS no âmbito do regime favorecido do Simples Nacional, em valor fixo mensal, sem apropriação de créditos próprios, observadas as regras de transferência de crédito ao adquirente do regime regular.',
+            'LC 214/2025, art. 41; LC 123/2006.'),
+          E('nanoempreendedor|nano|fatura pouco|receita pequena pessoa fisica',
+            'O nanoempreendedor — pessoa física com receita bruta inferior à metade do limite do MEI e que não aderiu ao MEI — não é contribuinte de IBS e CBS.',
+            'Ele pode optar pelo regime regular se quiser creditar e transferir crédito, mas, sem optar, fica fora da cobrança.',
+            'Não é contribuinte do IBS e da CBS o nanoempreendedor, assim considerada a pessoa física que exerce atividade econômica, não aderiu ao MEI e aufere receita bruta anual inferior a 50% do limite do MEI, facultada a opção pelo regime regular.',
+            'LC 214/2025, art. 26, IV e § 1º.'),
+          E('produtor rural|agro|fazenda|produtor integrado|3,6 milhoes',
+            'Produtor rural com receita anual inferior a R$ 3,6 milhões não é contribuinte de IBS e CBS; acima disso, entra no regime.',
+            'Quem fica fora pode optar pelo regime regular, e quem compra do produtor não contribuinte apropria crédito presumido — a decisão depende de para quem você vende.',
+            'O produtor rural, pessoa física ou jurídica, com receita bruta anual inferior a R$ 3.600.000,00, bem como o produtor integrado, não é contribuinte do IBS e da CBS, facultada a opção pelo regime regular; o adquirente do regime regular apropria crédito presumido nas aquisições desses fornecedores.',
+            'LC 214/2025, arts. 164 a 168.'),
+          E('credito presumido|compra de produtor|compra de nao contribuinte|transportador autonomo|reciclagem',
+            'Quem compra de não contribuinte em hipóteses previstas em lei, como produtor rural, apropria crédito presumido de IBS e CBS.',
+            'O percentual é fixado periodicamente e o documento da aquisição discrimina o crédito — sem esse registro, o crédito não se sustenta.',
+            'O contribuinte do regime regular que adquire bens ou serviços de fornecedores não contribuintes nas hipóteses legais, como produtor rural e produtor integrado, pode apropriar créditos presumidos de IBS e CBS, nos percentuais e condições fixados na forma da LC 214/2025.',
+            'LC 214/2025, arts. 168 e seguintes.'),
+          E('profissao regulamentada|profissoes|contador|advogado|engenheiro|arquiteto|reducao 30|30 por cento',
+            'Serviço de profissão intelectual fiscalizada por conselho profissional tem redução de 30% na alíquota.',
+            'Vale para contabilistas, advogados, engenheiros, arquitetos e similares, nas condições da lei — em 2027, o total cai de 10,5% para 7,35% antes dos créditos.',
+            'Os serviços prestados por profissionais intelectuais de natureza científica, literária ou artística, fiscalizados por conselho profissional, listados na LC 214/2025, sujeitam-se à redução de 30% das alíquotas de IBS e CBS, observadas as condições legais.',
+            'LC 214/2025, art. 127 e anexo correspondente.'),
+          E('saude|medico|clinica|hospital|reducao saude|servico de saude',
+            'Serviços de saúde listados em lei têm redução de 60% na alíquota de IBS e CBS.',
+            'Em 2027, isso leva o total de 10,5% para 4,2% antes dos créditos — o enquadramento depende do serviço estar no anexo.',
+            'Os serviços de saúde relacionados nos anexos da LC 214/2025 sujeitam-se à redução de 60% das alíquotas de IBS e CBS, observadas as condições e a listagem legal de cada serviço.',
+            'LC 214/2025, arts. 130 e seguintes e anexos.'),
+          E('educacao|escola|faculdade|curso|ensino|reducao educacao',
+            'Serviços de educação listados em lei têm redução de 60% na alíquota de IBS e CBS.',
+            'Em 2027, o total vai de 10,5% para 4,2% antes dos créditos, para os serviços enquadrados no anexo.',
+            'Os serviços de educação relacionados nos anexos da LC 214/2025 sujeitam-se à redução de 60% das alíquotas de IBS e CBS, observadas as condições e a listagem legal de cada serviço.',
+            'LC 214/2025, arts. 129 e seguintes e anexos.'),
+          E('cesta basica|arroz|feijao|carne|leite|cafe|pao|alimento|comida',
+            'Os itens da Cesta Básica Nacional de Alimentos têm alíquota zero de IBS e CBS.',
+            'Entram itens como arroz, feijão, carnes, leite, café e pão francês — alimento fora da cesta pode ter redução de 60%, conforme o anexo.',
+            'Os produtos que compõem a Cesta Básica Nacional de Alimentos, listados na LC 214/2025, sujeitam-se à alíquota zero de IBS e CBS, assim como hortifrutícolas e ovos nas hipóteses legais.',
+            'CF, art. 8º da EC 132/2023; LC 214/2025, arts. 125 e 148 e anexos.'),
+          E('medicamento|remedio|dispositivo medico|farmacia',
+            'Medicamentos e dispositivos médicos listados têm redução de 60%, e hipóteses específicas chegam à alíquota zero.',
+            'O enquadramento é por item e por lista — confira o anexo antes de assumir a alíquota do produto.',
+            'Medicamentos e dispositivos médicos relacionados nos anexos da LC 214/2025 sujeitam-se à redução de 60% das alíquotas de IBS e CBS, com alíquota zero nas hipóteses expressamente previstas.',
+            'LC 214/2025, arts. 133 e seguintes e anexos.'),
+          E('aluguel|locacao|imovel|venda de imovel|incorporacao|construcao civil',
+            'Operação com imóvel tem regime específico, com redutores próprios sobre a alíquota e regras de base diferentes da regra geral.',
+            'Locação, venda e incorporação não se simulam com a alíquota padrão — o enquadramento depende do tipo de operação e de quem vende.',
+            'As operações com bens imóveis, incluídas locação, cessão onerosa, alienação e incorporação imobiliária, submetem-se a regime específico de IBS e CBS, com redutores de alíquota e regras próprias de base de cálculo e de créditos.',
+            'LC 214/2025, arts. 251 e seguintes (regime específico de bens imóveis).'),
+          E('servico financeiro|banco|seguro|credito bancario|juros|instituicao financeira',
+            'Serviços financeiros têm regime específico, com base de cálculo própria sobre a remuneração da operação.',
+            'Não é a alíquota padrão sobre a receita bruta — banco, seguro e afins precisam da regra do regime para precificar.',
+            'Os serviços financeiros, incluídos operações de crédito, seguros e demais hipóteses listadas, submetem-se a regime específico de IBS e CBS, com base de cálculo e apropriação de créditos próprias.',
+            'LC 214/2025, arts. 181 e seguintes (regime específico de serviços financeiros).'),
+          E('combustivel|gasolina|diesel|etanol|monofasico',
+            'Combustível é tributado uma única vez na cadeia, no regime monofásico, com alíquotas específicas por produto.',
+            'Na prática, o tributo concentra-se no início da cadeia e não vai se acumulando a cada revenda.',
+            'As operações com combustíveis submetem-se a regime monofásico de IBS e CBS, com incidência única e alíquotas específicas por unidade de medida, fixadas na forma da LC 214/2025.',
+            'LC 214/2025, arts. 172 e seguintes (regime específico de combustíveis).'),
+          E('hotel|hotelaria|restaurante|bar|alimentacao fora|hospedagem',
+            'Hotelaria, bares e restaurantes têm regime específico, com redução de alíquota e regras próprias de crédito.',
+            'O simulador pela regra geral não representa bem esses segmentos — vale enquadrar o serviço antes de mexer no preço.',
+            'Os serviços de hotelaria, parques de diversão e temáticos, bares e restaurantes submetem-se a regime específico de IBS e CBS, com redução de alíquotas e regras próprias de apropriação de créditos.',
+            'LC 214/2025, arts. 279 e seguintes (regimes específicos).'),
+          E('cooperativa|cooperado|sociedade cooperativa',
+            'Sociedade cooperativa tem regime específico, desenhado para não tributar duas vezes o ato cooperativo.',
+            'O tratamento depende do ramo e da operação com o cooperado — enquadramento item a item, não alíquota padrão.',
+            'As sociedades cooperativas submetem-se a regime específico de IBS e CBS, com regras próprias para as operações entre cooperativa e cooperados, observadas as hipóteses e condições da LC 214/2025.',
+            'LC 214/2025, arts. 271 e seguintes (regime específico das cooperativas).'),
+          E('zona franca|manaus|zfm|area de livre comercio',
+            'A Zona Franca de Manaus mantém tratamento favorecido: é a principal exceção ao IPI zero a partir de 2027.',
+            'Produto com industrialização incentivada na ZFM segue regra própria — quem compra ou vende para lá precisa do enquadramento específico.',
+            'São mantidos os incentivos da Zona Franca de Manaus e das áreas de livre comércio, inclusive a exceção à redução a zero das alíquotas do IPI para produtos com industrialização incentivada, nos termos da EC 132/2023 e da LC 214/2025.',
+            'EC 132/2023 (ADCT, art. 126); LC 214/2025.'),
+          E('beneficio fiscal|incentivo fiscal|isencao icms|beneficio icms acaba',
+            'Benefício fiscal de ICMS e ISS reduz na mesma proporção da queda desses tributos, de 2029 a 2032, e some com eles em 2033.',
+            'Quem precificou contando com incentivo precisa refazer a conta ano a ano — e há regra de compensação para benefícios onerosos em hipóteses previstas.',
+            'Os benefícios fiscais relativos ao ICMS e ao ISS são reduzidos proporcionalmente à redução das alíquotas desses tributos entre 2029 e 2032, extinguindo-se em 2033, com mecanismo de compensação de benefícios onerosos nas hipóteses da EC 132/2023.',
+            'EC 132/2023 (ADCT, arts. 127, 128 e 130 e seguintes).'),
+          E('saldo credor|ressarcimento|credito maior que debito|devolver credito|restituicao',
+            'Se o crédito superar o débito, o saldo pode ser compensado nos períodos seguintes ou ressarcido em dinheiro.',
+            'Exportador e empresa em fase de investimento são os casos clássicos — o pedido segue prazos e condições da lei, então organize a documentação desde já.',
+            'Apurado saldo credor de IBS e CBS, o contribuinte pode utilizá-lo na compensação com débitos de períodos subsequentes ou requerer seu ressarcimento, observados os prazos de análise e as condições estabelecidas na LC 214/2025.',
+            'LC 214/2025, arts. 38 a 40 e 47 e seguintes.'),
+          E('uso e consumo pessoal|consumo pessoal|despesa pessoal|credito vedado|nao gera credito',
+            'Compra para uso ou consumo pessoal não gera crédito de IBS e CBS.',
+            'É a exceção principal à regra ampla: despesa da empresa ligada à atividade credita, benefício pessoal de sócio ou empregado, em regra, não.',
+            'É vedada a apropriação de créditos de IBS e CBS relativos a bens e serviços de uso ou consumo pessoal, assim definidos na LC 214/2025, ressalvadas as hipóteses em que sejam necessários à atividade do contribuinte.',
+            'LC 214/2025, arts. 47 e 57 e seguintes.'),
+          E('fornecedor nao pagou|extincao do debito|credito financeiro|depende do fornecedor|fornecedor inadimplente',
+            'O crédito é financeiro: ele se confirma quando o débito do fornecedor é extinto — pago, compensado ou recolhido via split payment.',
+            'Por isso o split payment importa: ele amarra o seu crédito ao recolhimento na liquidação, em vez de depender do caixa do fornecedor.',
+            'A apropriação do crédito de IBS e CBS está condicionada à comprovação da operação por documento fiscal idôneo e à extinção do débito do fornecedor por qualquer das modalidades legais, incluído o recolhimento na liquidação financeira.',
+            'LC 214/2025, arts. 27 e 47.'),
+          E('compra do simples|fornecedor do simples|credito do simples|cliente credita simples',
+            'Comprando de fornecedor do Simples que recolhe no DAS, seu crédito fica limitado ao IBS e CBS efetivamente devidos dentro do Simples.',
+            'Se o fornecedor optar pelo regime regular (híbrido), o crédito passa a ser integral — isso vira argumento comercial nas negociações B2B.',
+            'O adquirente contribuinte do regime regular apropria crédito correspondente ao montante de IBS e CBS devido pelo fornecedor optante pelo Simples Nacional que recolhe no regime unificado; optando o fornecedor pelo regime regular, o crédito é apropriado na forma geral.',
+            'LC 214/2025, art. 47, § 9º.'),
+          E('ativo imobilizado|bem de capital|maquina|equipamento|investimento credito',
+            'Compra de bem de capital gera crédito integral de IBS e CBS, sem parcelamento ao longo de anos.',
+            'Isso melhora o retorno de investimento em máquina e equipamento em comparação com a sistemática antiga de créditos parcelados.',
+            'Os créditos de IBS e CBS relativos à aquisição de bens de capital são apropriados integralmente, observadas as regras gerais de não cumulatividade e as hipóteses de estorno previstas em lei.',
+            'LC 214/2025, arts. 47 e seguintes e 108.'),
+          E('estoque|credito do estoque|inventario transicao|estoque abertura',
+            'Há regra de transição para o estoque existente na virada do sistema, com crédito presumido nas hipóteses previstas em lei.',
+            'Inventário bem feito na data de corte é o que sustenta esse crédito — deixe a contagem e a documentação organizadas.',
+            'A LC 214/2025 prevê crédito presumido de CBS sobre o estoque de bens existente na data de início da cobrança, nas hipóteses e condições legais, de forma a evitar a dupla tributação na transição.',
+            'LC 214/2025, arts. 381 e seguintes.'),
+          E('credito pis cofins acumulado|saldo pis cofins|creditos acumulados pis',
+            'Crédito de PIS e Cofins não usado até a extinção continua válido e pode compensar a CBS devida.',
+            'Mantenha a escrituração desses saldos em dia: crédito sem registro é crédito perdido na virada.',
+            'Os créditos de PIS e Cofins não apropriados ou não utilizados até a extinção das contribuições permanecem válidos, observados os prazos de utilização, podendo ser compensados com a CBS devida, nos termos da LC 214/2025.',
+            'LC 214/2025, art. 378.'),
+          E('credito icms acumulado|saldo credor icms|credito icms transicao',
+            'O saldo credor de ICMS existente na transição pode ser aproveitado contra o IBS, nas condições e prazos da lei.',
+            'É crédito que se usa aos poucos ao longo da transição — mapeie o saldo e a documentação antes de 2029.',
+            'Os saldos credores de ICMS existentes ao final de 2032 podem ser utilizados para compensação com o IBS, ou transferidos e ressarcidos, nas hipóteses, prazos e condições estabelecidos na EC 132/2023 e na LC 214/2025.',
+            'EC 132/2023 (ADCT, art. 134); LC 214/2025.'),
+          E('preco aumenta|vai encarecer|servico mais caro|carga maior|imposto aumenta|pagar mais imposto|aumentar o preco|preco sobe|supermercado|preco dos produtos',
+            'Depende do seu perfil: quem tem pouca compra creditável, como muito serviço, tende a sentir mais; quem compra muito de contribuinte, credita e compensa.',
+            'A comparação certa é saldo depois dos créditos contra a carga atual — é exatamente o que a aba Simulador estima com os seus números.',
+            'O impacto da reforma varia conforme a estrutura de custos e de créditos de cada contribuinte, a alíquota aplicável às suas operações e a carga atualmente suportada, não havendo majoração ou redução uniforme para todos os setores.',
+            'LC 214/2025 (regra geral de não cumulatividade, arts. 47 e seguintes).'),
+          E('industria|comercio|varejo|atacado|impacto no comercio',
+            'Indústria e comércio, que compram muito insumo e mercadoria de contribuintes, tendem a creditar bastante e pagar sobre a margem.',
+            'O efeito final depende da cadeia: quanto mais compra creditável e quanto menor a alíquota do item, menor o saldo.',
+            'Nas cadeias com elevado volume de aquisições creditáveis, o IBS e a CBS incidem, em termos econômicos, sobre o valor adicionado em cada etapa, por força da não cumulatividade ampla.',
+            'LC 214/2025, arts. 47 e seguintes.'),
+          E('vende para empresa|b2b|cliente empresa|credito para o cliente',
+            'Vendendo para outra empresa do regime regular, seu cliente credita o IBS e a CBS da sua nota.',
+            'Por isso, em B2B, preço se compara líquido de tributo creditável — e fornecedor do Simples no DAS transfere crédito menor que o do regime regular.',
+            'O adquirente contribuinte do regime regular apropria créditos de IBS e CBS correspondentes ao tributo incidente nas aquisições, observadas as condições legais, o que torna o custo relevante, nas operações entre empresas, o preço líquido de créditos.',
+            'LC 214/2025, arts. 47 e seguintes.'),
+          E('contrato|contrato longo|reajuste contrato|contrato vigente|clausula tributaria',
+            'Contrato de longo prazo precisa de cláusula dizendo quem absorve a mudança de carga na transição.',
+            'Sem isso, a troca de PIS/Cofins por CBS em 2027 — e a curva do IBS depois — vira disputa de preço com cliente e fornecedor.',
+            'Recomenda-se a revisão de contratos de execução continuada para disciplinar a repercussão econômica da substituição dos tributos sobre o consumo durante a transição, observada a legislação aplicável a cada relação contratual.',
+            'EC 132/2023; LC 214/2025 (cronograma de transição).'),
+          E('venda outro estado|venda outro municipio|outro estado|outro municipio|para outro estado|para outro municipio|interestadual|intermunicipal|aliquota do destino|qual aliquota aplico',
+            'Vale a alíquota do destino: a do estado e do município onde o bem ou serviço é consumido.',
+            'Vendeu para outro estado ou município, aplica a parcela de IBS de lá — o sistema precisa saber o destino de cada operação.',
+            'O IBS é devido ao estado e ao município de destino da operação, aplicando-se as alíquotas estadual e municipal correspondentes ao local da operação definido na LC 214/2025.',
+            'CF, art. 156-A; LC 214/2025, arts. 11 e seguintes.'),
+          E('marketplace|plataforma digital|plataforma|ecommerce|e-commerce|loja virtual|venda online',
+            'A plataforma digital que controla elementos essenciais da operação responde pelo IBS e CBS do fornecedor nas hipóteses da lei.',
+            'Quem vende por marketplace precisa confirmar como a plataforma emite documento e recolhe — a responsabilidade pode ser solidária.',
+            'A plataforma digital, inclusive domiciliada no exterior, é responsável tributária pelo IBS e pela CBS das operações que intermedeia controlando elementos essenciais, nas hipóteses e condições da LC 214/2025, devendo inscrever-se no cadastro dos tributos.',
+            'LC 214/2025, arts. 22 e 23.'),
+          E('exportacao|exportar|exporto|exporta|exportando|venda para o exterior|imunidade exportacao|vendo para fora',
+            'Exportação é imune a IBS e CBS, e os créditos das compras são mantidos.',
+            'Quem exporta não carrega tributo no preço e pode compensar ou pedir ressarcimento do saldo credor acumulado.',
+            'São imunes ao IBS e à CBS as exportações de bens e serviços, assegurada a manutenção e o aproveitamento dos créditos relativos às aquisições, inclusive mediante ressarcimento do saldo credor.',
+            'CF, arts. 156-A, § 1º, III, e 195; LC 214/2025, arts. 8º e 9º.'),
+          E('importacao|importar|importo|importa|compra do exterior|servico do exterior|software estrangeiro|compro de fora',
+            'Importação de bem ou serviço paga IBS e CBS nas mesmas condições da operação interna.',
+            'É para não desvantajar o produto nacional — inclusive serviço digital contratado de fornecedor estrangeiro entra na regra.',
+            'O IBS e a CBS incidem sobre a importação de bens materiais e imateriais e de serviços, nas mesmas condições das operações internas, sendo contribuinte o importador, observadas as hipóteses legais.',
+            'LC 214/2025, arts. 64 e seguintes.'),
+          E('fato gerador|quando incide|momento da venda|pagamento a prazo|venda a prazo|recebimento',
+            'O tributo incide no fornecimento do bem ou serviço, não no recebimento do pagamento.',
+            'Venda a prazo gera débito na entrega, mesmo com o dinheiro entrando depois — fluxo de caixa precisa considerar esse descasamento.',
+            'Considera-se ocorrido o fato gerador do IBS e da CBS no momento do fornecimento de bens ou serviços, ainda que de execução continuada ou fracionada, observadas as hipóteses específicas previstas em lei.',
+            'LC 214/2025, art. 10.'),
+          E('devolucao|cancelamento|desconto|bonificacao|amostra gratis|estorno de venda',
+            'Devolução e cancelamento ajustam o débito e o crédito da operação original, conforme o documento fiscal correspondente.',
+            'Desconto incondicional reduz a base; já bonificação e amostra seguem hipóteses próprias — documente cada caso na nota.',
+            'O cancelamento da operação e a devolução de bens ensejam o ajuste dos débitos e créditos de IBS e CBS correspondentes, e os descontos incondicionais são excluídos da base de cálculo, observadas as condições da LC 214/2025.',
+            'LC 214/2025, arts. 12 e 13 e regras de ajuste de débitos e créditos.'),
+          E('frete|entrega|transporte na venda|valor do frete entra',
+            'O frete cobrado do cliente como parte da operação entra na base de cálculo do IBS e da CBS.',
+            'Frete contratado à parte, por conta do comprador, segue a regra da operação de transporte — o desenho da venda muda a base.',
+            'Integram a base de cálculo do IBS e da CBS os valores cobrados como parte do valor da operação, incluídos frete e demais encargos, observadas as exclusões expressas em lei.',
+            'LC 214/2025, arts. 12 e 13.'),
+          E('apuracao|como apura|como recolhe|guia|pagamento do ibs|apuracao assistida|pre preenchida',
+            'A apuração é assistida: o sistema apresenta débitos e créditos do período e você confere e ajusta antes de recolher o saldo.',
+            'Conferir a apuração vira rotina mensal — silêncio pode significar concordância com o saldo apresentado.',
+            'A apuração do IBS e da CBS é realizada de forma assistida pelas administrações tributárias, com apresentação dos débitos e créditos do período de apuração para conferência e eventual ajuste pelo contribuinte, recolhendo-se o saldo devido no prazo regulamentar.',
+            'LC 214/2025, arts. 42 a 46.'),
+          E('comite gestor|cgibs|quem administra o ibs',
+            'O Comitê Gestor do IBS é o órgão de estados e municípios que administra o IBS de forma unificada.',
+            'É ele que centraliza arrecadação, distribuição e a apuração do IBS, em harmonia com a Receita Federal na CBS.',
+            'O Comitê Gestor do IBS, entidade pública sob regime especial integrada por estados, Distrito Federal e municípios, exerce as funções de administração, arrecadação, distribuição e fiscalização do IBS, de forma harmonizada com a administração da CBS.',
+            'CF, art. 156-B; LC 214/2025.'),
+          E('cadastro|inscricao|cnpj tecnico|preciso me cadastrar|registro contribuinte',
+            'Contribuinte de IBS e CBS tem cadastro próprio, integrado entre União, estados e municípios.',
+            'Pessoa física contribuinte também se inscreve nesse cadastro — confirme com o contador como fica a sua situação antes de março de 2027.',
+            'Os contribuintes do IBS e da CBS inscrevem-se em cadastro único, administrado de forma integrada pelas administrações tributárias, nos termos da LC 214/2025 e de sua regulamentação.',
+            'LC 214/2025, arts. 21 a 26 e 59 e seguintes.'),
+          E('cclasstrib|cst|codigo de classificacao|classificacao tributaria',
+            'O cClassTrib é o código que diz, item a item, qual tratamento tributário se aplica: alíquota padrão, redução, zero ou regime específico.',
+            'Ele vai na nota junto com o CST — código errado significa tributo errado e crédito errado para o cliente.',
+            'Os documentos fiscais eletrônicos devem indicar, por item, o código de situação tributária e o código de classificação tributária (cClassTrib) do IBS e da CBS, que identificam o tratamento aplicável à operação.',
+            'LC 214/2025, art. 60; notas técnicas dos documentos fiscais eletrônicos.'),
+          E('simulador|simular|calcular impacto|quanto vou pagar|estimar',
+            'Use a aba Simulador: informe receita, compras com crédito e o tratamento das vendas e das compras.',
+            'Ele mostra débito, crédito, saldo e a comparação com a sua carga atual — estimativa pela regra geral, não apuração fiscal.',
+            'A simulação de impacto pela regra geral do regime regular considera débitos sobre as operações de saída e créditos sobre as aquisições, apurando o saldo estimado de IBS e CBS para fins de planejamento, sem substituir a apuração fiscal.',
+            'LC 214/2025 (regra geral do regime regular).'),
+          E('debito credito saldo|diferenca debito credito|o que e debito|o que e saldo',
+            'Débito é o tributo das suas vendas, crédito é o das suas compras, e saldo é a diferença que você recolhe — ou acumula, se o crédito for maior.',
+            'É esse saldo, e não a alíquota cheia, que deve entrar na sua formação de preço e no fluxo de caixa.',
+            'Na apuração do IBS e da CBS, confrontam-se os débitos relativos às operações realizadas e os créditos apropriados nas aquisições, resultando saldo a recolher ou saldo credor, conforme o caso.',
+            'LC 214/2025, arts. 42 a 47.'),
+          E('irpj|csll|imposto de renda|folha de pagamento|inss|encargo trabalhista',
+            'A reforma do consumo não muda imposto de renda, CSLL nem encargos sobre a folha.',
+            'Ela troca só os tributos sobre o consumo — PIS, Cofins, IPI, ICMS e ISS — por CBS, IBS e Imposto Seletivo.',
+            'A EC 132/2023 e a LC 214/2025 disciplinam a tributação sobre o consumo, sem alterar a incidência do imposto de renda, da CSLL ou das contribuições sobre a folha de salários.',
+            'EC 132/2023; LC 214/2025.'),
+          E('iss continua|icms continua|iss em 2027|icms em 2027|pago iss e ibs',
+            'Sim, em 2027 e 2028 você paga ICMS e ISS integrais, junto com a CBS e o IBS de 0,1%.',
+            'A troca estadual e municipal só começa em 2029 — não desmonte a apuração de ICMS e ISS antes da hora.',
+            'Em 2027 e 2028, ICMS e ISS permanecem exigíveis integralmente, concomitantemente à cobrança da CBS e do IBS à alíquota de 0,1%, iniciando-se a redução progressiva de ICMS e ISS apenas em 2029.',
+            'EC 132/2023 (ADCT, arts. 126 a 128); LC 214/2025.'),
+          E('transferencia entre filiais|transferencia filial|mesmo contribuinte|remessa entre estabelecimentos',
+            'Transferência de bem entre estabelecimentos do mesmo contribuinte não sofre IBS e CBS.',
+            'Mesmo sem tributo, a emissão do documento fiscal eletrônico continua obrigatória para acompanhar a mercadoria.',
+            'Não incidem IBS e CBS sobre a transferência de bens entre estabelecimentos pertencentes ao mesmo contribuinte, observada a obrigatoriedade de emissão de documento fiscal eletrônico.',
+            'LC 214/2025, art. 6º, II.'),
+          E('empregado|administrador|conselho|pro labore|salario',
+            'Serviço de empregado ao empregador não sofre IBS e CBS, e o mesmo vale para administrador e membro de conselho.',
+            'Contratou pessoa física como prestador habitual fora dessas hipóteses, aí ela pode ser contribuinte — o vínculo é o que define.',
+            'Não incidem IBS e CBS sobre o fornecimento de serviços por pessoa física em decorrência de relação de emprego ou de atuação como administrador ou membro de conselho de administração e fiscal e comitês de assessoramento previstos em lei.',
+            'LC 214/2025, art. 6º, I.'),
+          E('associacao|sem fins lucrativos|igreja|templo|imunidade|entidade beneficente',
+            'Não existe isenção automática para entidade sem fins lucrativos: valem as imunidades constitucionais e as hipóteses expressas em lei.',
+            'Templo, livro e demais imunidades seguem protegidos; fora delas, a atividade econômica da entidade pode ser tributada.',
+            'As imunidades constitucionais são preservadas no IBS e na CBS, não havendo isenção geral para entidades sem fins lucrativos, cuja tributação depende da natureza da operação e das hipóteses legais aplicáveis.',
+            'CF, art. 150, VI; LC 214/2025, arts. 8º e 9º.'),
+          E('consumidor final|preco na prateleira|tributo destacado|valor na nota para consumidor',
+            'Para o consumidor final, o preço mostra o tributo por fora, destacado no documento fiscal.',
+            'Isso aumenta a transparência: dá para ver quanto do preço é produto e quanto é IBS e CBS.',
+            'O IBS e a CBS são calculados por fora e destacados no documento fiscal, de modo a evidenciar ao adquirente o montante do tributo incidente sobre a operação.',
+            'LC 214/2025, arts. 12, 13 e 60.'),
+          E('quem recolhe|responsavel pelo recolhimento|adquirente recolhe|substituicao tributaria',
+            'Quem recolhe, em regra, é o fornecedor contribuinte — mas há hipóteses em que o adquirente ou a plataforma recolhem.',
+            'Split payment, plataforma digital e recolhimento pelo adquirente são os casos práticos: confirme quem recolhe em cada canal de venda.',
+            'O recolhimento do IBS e da CBS cabe, em regra, ao contribuinte fornecedor, admitidas modalidades de extinção do débito por recolhimento na liquidação financeira, pelo adquirente ou por responsável tributário, nas hipóteses legais.',
+            'LC 214/2025, arts. 27 a 37.'),
+          E('multa|penalidade|descumprir|autuacao|fiscalizacao|quem fiscaliza',
+            'Descumprir obrigação de IBS e CBS sujeita a autuação e penalidades previstas na legislação e na regulamentação de cada tributo.',
+            'A fiscalização da CBS é da Receita Federal e a do IBS, de estados e municípios de forma harmonizada — documento e cadastro corretos evitam a maior parte dos problemas.',
+            'A fiscalização da CBS compete à Receita Federal e a do IBS, às administrações tributárias de estados, Distrito Federal e municípios, de forma harmonizada, sujeitando-se o descumprimento das obrigações às penalidades previstas na legislação aplicável.',
+            'CF, arts. 156-A e 156-B; LC 214/2025.'),
+          E('anterioridade|improrrogavel|novo adiamento|vai adiar de novo|pode adiar mais',
+            'O adiamento para março de 2027 foi classificado como excepcional, único e improrrogável.',
+            'Não conte com nova prorrogação no planejamento: trate 1º de março de 2027 como data firme.',
+            'O acordo homologado pelo STF qualificou a prorrogação do início da cobrança para 1º de março de 2027 como excepcional, única e improrrogável, sem reabertura dos prazos de anterioridade.',
+            'STF, ADIs 8.053 e 8.071, decisão de 21/12/2026.'),
+          E('aliquota varia|aliquota por municipio|aliquota por estado|cada cidade uma aliquota',
+            'A parcela do IBS varia conforme o estado e o município de destino, cada um com sua alíquota própria.',
+            'A CBS, federal, é a mesma no país inteiro — quem muda por destino é o IBS.',
+            'A alíquota do IBS corresponde à soma das alíquotas fixadas pelo estado e pelo município de destino da operação, ao passo que a alíquota da CBS é uniforme em todo o território nacional.',
+            'CF, arts. 156-A e 195; LC 214/2025.'),
+          E('janela de opcao|quando optar|prazo para optar|optar pelo hibrido|mudar de regime simples',
+            'A opção pelo regime regular no Simples é semestral, com janelas próprias de comunicação definidas na regulamentação.',
+            'Não deixe para a última hora: a comparação DAS × híbrido precisa estar pronta antes da janela abrir.',
+            'A opção do optante pelo Simples Nacional pela apuração de IBS e CBS no regime regular é exercida semestralmente, nos prazos e condições estabelecidos na regulamentação do Comitê Gestor do Simples Nacional.',
+            'LC 214/2025, art. 41; regulamentação do CGSN.'),
+          E('das continua|o que fica no das|outros tributos simples',
+            'No Simples híbrido, só IBS e CBS saem do DAS; os demais tributos continuam no recolhimento unificado.',
+            'IRPJ, CSLL, contribuição previdenciária e, na transição, ICMS e ISS seguem a regra do Simples.',
+            'Exercida a opção pelo regime regular para IBS e CBS, os demais tributos abrangidos pelo Simples Nacional permanecem recolhidos no documento de arrecadação unificado, observadas as regras de transição.',
+            'LC 214/2025, art. 41; LC 123/2006.'),
+          E('lucro presumido|lucro real|regime de apuracao empresa',
+            'Lucro presumido e lucro real continuam existindo para o imposto de renda; para IBS e CBS, vale o regime regular.',
+            'Some a escolha entre cumulativo e não cumulativo de PIS/Cofins: na CBS, a não cumulatividade é a regra para todos.',
+            'A apuração do imposto de renda pelos regimes do lucro real ou presumido não se confunde com a tributação do consumo, submetendo-se IBS e CBS ao regime regular de não cumulatividade, ressalvados os regimes favorecidos e específicos.',
+            'LC 214/2025 (regime regular); legislação do imposto de renda.'),
+          E('plano de saude|convenio medico|operadora de saude',
+            'Plano de saúde tem regime específico, com base própria sobre a remuneração da operadora.',
+            'Não se aplica a alíquota padrão sobre a mensalidade cheia — o cálculo segue a regra do regime.',
+            'Os planos de assistência à saúde submetem-se a regime específico de IBS e CBS, com base de cálculo e apropriação de créditos próprias, nos termos da LC 214/2025.',
+            'LC 214/2025, arts. 234 e seguintes (regime específico de planos de saúde).'),
+          E('insumo agropecuario|insumo agricola|fertilizante|defensivo|semente|racao',
+            'Insumos agropecuários listados têm redução de 60% na alíquota de IBS e CBS.',
+            'Em 2027, o total cai de 10,5% para 4,2% antes dos créditos, para os itens do anexo.',
+            'Os insumos agropecuários e aquícolas relacionados nos anexos da LC 214/2025 sujeitam-se à redução de 60% das alíquotas de IBS e CBS, observadas as condições legais.',
+            'LC 214/2025, arts. 137 e seguintes e anexos.'),
+          E('doacao|permuta|troca|operacao nao onerosa|sem pagamento|brinde',
+            'Operação sem pagamento pode, sim, sofrer IBS e CBS nas hipóteses previstas em lei, como fornecimento a parte relacionada.',
+            'Doação, permuta e brinde não são automaticamente livres de tributo — o enquadramento depende da hipótese e de quem recebe.',
+            'Além das operações onerosas, o IBS e a CBS incidem sobre hipóteses expressas de operações não onerosas, como fornecimentos a partes relacionadas e a sócios e empregados nas condições legais, com base de cálculo correspondente ao valor de mercado.',
+            'LC 214/2025, arts. 4º e 5º.'),
+          E('prazo de recolhimento|quando recolhe|vencimento|data de pagamento do imposto|mensal',
+            'O recolhimento segue o período de apuração mensal, com vencimento no prazo definido na regulamentação.',
+            'Com o split payment, parte do tributo já sai na liquidação da venda — o saldo mensal tende a ficar menor e mais previsível.',
+            'O saldo de IBS e CBS apurado no período mensal é recolhido no prazo estabelecido na regulamentação, admitidas as modalidades de extinção do débito previstas em lei, incluído o recolhimento na liquidação financeira.',
+            'LC 214/2025, arts. 27 e 42 a 46.'),
+          E('transporte de carga|transportadora|frete credito|transportador',
+            'Transporte de carga segue a regra geral, com crédito nas aquisições ligadas à atividade, como combustível e manutenção.',
+            'Comprando serviço de transportador autônomo não contribuinte, há hipótese de crédito presumido — confirme o enquadramento do fornecedor.',
+            'Os serviços de transporte submetem-se, em regra, ao regime regular de IBS e CBS, com apropriação de créditos das aquisições, admitido crédito presumido nas hipóteses legais de aquisição de fornecedor não contribuinte.',
+            'LC 214/2025, arts. 47 e seguintes e hipóteses de crédito presumido.')
         ];
 
-        KB.push({
-          keys: ['fonte oficial', 'fontes oficiais', 'de onde voce tira', 'como voce se atualiza', 'voce se atualiza', 'atualizacao do leo', 'portal de noticias', 'noticia de portal', 'confiavel'],
-          title: 'Só fontes oficiais',
-          body: [
-            'Eu respondo a partir da legislação e de atos oficiais: Planalto (EC 132/2023 e LC 214/2025), Senado, STF, Receita Federal, Ministério da Fazenda/gov.br e Comitê Gestor do IBS.',
-            'Portal de notícias não oficial não entra na minha base — o card de notícias da página inicial só reposta manchetes dos sites, mas eu não uso essas matérias para responder. Se um fato ainda não saiu em fonte oficial, eu digo que está pendente em vez de repetir manchete, e a data da minha última atualização aparece na saudação.',
-            'Exemplo: a data de início definida na lei é 1º de janeiro de 2027; o adiamento para 1º de março só entrou na minha resposta depois da decisão do STF nas ADIs 8.053 e 8.071.'
-          ],
-          fonte: 'Base atualizada em 21/12/2026, somente com fontes oficiais.'
-        });
-
         var FALLBACK = {
-          title: 'Boa pergunta — vamos por partes',
-          body: [
-            'Ainda não tenho uma resposta pronta e segura para essa formulação, e prefiro não chutar em matéria tributária.',
-            'Tente perguntar por um destes temas: data de início na lei (1º de janeiro de 2027) e o adiamento para março, alíquota de 2027, cronograma da transição, crédito, Simples Nacional, alíquota reduzida ou zero, split payment, Imposto Seletivo, nota fiscal, cashback ou como se preparar.',
-            'Se a dúvida é sobre o impacto na sua empresa, a aba Simulador estima débito, crédito e saldo com os seus números.'
-          ],
-          fonte: 'Dica: inclua o tema e o ano (ex.: “crédito em 2027” ou “Simples híbrido”).'
+          a: 'Ainda não tenho uma resposta pronta e segura para essa formulação — e prefiro não chutar em matéria tributária.',
+          p: 'Tente perguntar por um tema, como data de início, alíquota de 2027, crédito, Simples Nacional, split payment, Imposto Seletivo, nota fiscal ou cashback; para impacto na sua empresa, a aba Simulador estima com os seus números.',
+          formal: 'Não há, na base atual, resposta fundamentada para a formulação apresentada. Recomenda-se reformular a consulta indicando o tema e o período pretendidos, para enquadramento nas normas oficiais aplicáveis.',
+          refs: 'Base do Leo atualizada em 21/12/2026, somente com fontes oficiais.'
         };
 
         function normalize(s) {
           return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         }
 
+        /* Casamento com a base (antes de qualquer IA): frase conhecida vale
+           mais que palavra solta, e palavra rara na base vale mais que palavra
+           comum — assim "crédito do Simples" não cai na resposta genérica de
+           crédito, e dúvida comum nunca precisa de modelo de IA. */
+        var STOP = {};
+        ('a o e de da do das dos em no na nos nas um uma uns umas para por pelo pela com sem que se ao aos as os meu minha seu sua eu voce como quando onde qual quais quanto quanta e isso esse essa este esta ja mais muito sobre entre ser sao foi vai vou tem ter pode podem devo deve preciso quero saber explica me diz fala').split(' ')
+          .forEach(function (w) { STOP[w] = true; });
+        var SYN = { taxa: 'aliquota', comeca: 'inicio', comecar: 'inicio', inicia: 'inicio', iniciar: 'inicio', acaba: 'extinto', acabar: 'extinto', termina: 'extinto', imposto: 'tributo', impostos: 'tributo', tributos: 'tributo', pagar: 'pagamento', pago: 'pagamento', empresa: 'contribuinte', empresas: 'contribuinte' };
+        function tokens(s) {
+          return normalize(s).replace(/[^a-z0-9%.,/]+/g, ' ').split(' ')
+            .map(function (w) { return SYN[w] || w; })
+            .filter(function (w) { return w && !STOP[w]; })
+            .map(function (w) {
+              if (w.length > 4 && w.slice(-3) === 'oes') return w.slice(0, -3) + 'ao';
+              if (w.length > 3 && w.slice(-1) === 's') return w.slice(0, -1);
+              return w;
+            });
+        }
+        var IDF = {};
+        KB.forEach(function (entry) {
+          var seen = {};
+          entry.keys.forEach(function (key) {
+            tokens(key).forEach(function (t) { seen[t] = true; });
+          });
+          Object.keys(seen).forEach(function (t) { IDF[t] = (IDF[t] || 0) + 1; });
+        });
+        Object.keys(IDF).forEach(function (t) { IDF[t] = Math.log(1 + KB.length / IDF[t]); });
+
         function findAnswer(question) {
           var q = ' ' + normalize(question) + ' ';
+          var qTokens = {};
+          tokens(question).forEach(function (t) { qTokens[t] = true; });
           var best = null, bestScore = 0;
           KB.forEach(function (entry) {
-            var score = 0;
+            var score = 0, seen = {};
             entry.keys.forEach(function (key) {
-              if (q.indexOf(normalize(key)) !== -1) score += key.length;
+              var nk = normalize(key);
+              if (q.indexOf(nk) !== -1) score += 8 + nk.split(' ').length * 5;
+              tokens(key).forEach(function (t) {
+                if (qTokens[t] && !seen[t]) { seen[t] = true; score += 2 + (IDF[t] || 1) * 2; }
+              });
             });
             if (score > bestScore) { bestScore = score; best = entry; }
           });
-          return bestScore > 0 ? best : FALLBACK;
+          /* Só responde da base com casamento seguro; abaixo disso é fallback
+             (único ponto que um dia poderia chamar uma IA, se houver). */
+          return bestScore >= 9 ? best : FALLBACK;
+        }
+
+        var FORMAL_RE = /(formal|formalmente|referencia|referencias|fundament|base legal|norma|artigo da lei|com fonte|documentad)/;
+        var INFORMAL_RE = /(informal|resposta simples|mais simples|de forma simples|simples e direta|\bresumid|resposta direta|direto ao ponto|\bobjetiv|\bhumanizad|sem juridiqu)/;
+        function wantsFormal(question) {
+          var q = normalize(question);
+          if (FORMAL_RE.test(q)) return true;
+          if (INFORMAL_RE.test(q)) return false;
+          return null;
+        }
+        /* Pedido só de formato ("me dá a resposta formal") reaproveita a
+           última resposta, sem nova consulta. */
+        function isFormatOnly(question) {
+          var rest = tokens(question).filter(function (t) {
+            return !/^(formal|formalmente|referencia|referencias|fundamentacao|base|legal|norma|normas|fonte|fontes|resposta|responde|responder|agora|mesma|mesmo|isso|aquilo|anterior|ultima|ultimo|informal|simples|resumido|resumida|direto|direta|objetivo|objetiva)$/.test(t);
+          });
+          return rest.length === 0;
         }
 
         var log = document.getElementById('chatLog');
@@ -1098,39 +1402,40 @@
           scrollLog();
         }
 
-        function addLeo(entry) {
+        /* Formato aprovado: padrão = resposta direta (1ª frase) + consequência
+           prática + normas em letra menor. Formal = registro formal +
+           referências destacadas em bloco próprio. */
+        function addLeo(entry, formal) {
           var row = document.createElement('div');
           row.className = 'msg-row from-leo';
           row.appendChild(leoAvatar());
           var div = document.createElement('div');
           div.className = 'msg msg-leo';
-          if (entry.title) {
-            var title = document.createElement('p');
-            title.className = 'msg-title';
-            title.textContent = entry.title;
-            div.appendChild(title);
+          function para(text, cls) {
+            var p = document.createElement('p');
+            if (cls) p.className = cls;
+            p.textContent = text;
+            div.appendChild(p);
+            return p;
           }
-          entry.body.forEach(function (block) {
-            if (typeof block === 'string') {
-              var p = document.createElement('p');
-              p.textContent = block;
-              div.appendChild(p);
-            } else if (block.list) {
-              var ul = document.createElement('ul');
-              block.list.forEach(function (item) {
-                var li = document.createElement('li');
-                li.textContent = item;
-                ul.appendChild(li);
-              });
-              div.appendChild(ul);
-            }
-          });
-          if (entry.fonte) {
-            var f = document.createElement('p');
-            f.className = 'fonte';
-            f.textContent = entry.fonte;
-            div.appendChild(f);
+          if (entry.title) para(entry.title, 'msg-title');
+          if (entry.body) {
+            entry.body.forEach(function (block) { para(block); });
+          } else if (formal) {
+            para(entry.formal);
+            var refs = document.createElement('p');
+            refs.className = 'refs';
+            var label = document.createElement('b');
+            label.textContent = 'Referências';
+            refs.appendChild(label);
+            refs.appendChild(document.createTextNode(entry.refs));
+            div.appendChild(refs);
+          } else {
+            para(entry.a, 'lead');
+            if (entry.p) para(entry.p);
+            if (entry.refs) para('Normas: ' + entry.refs, 'fonte');
           }
+          if (entry.fonte) para(entry.fonte, 'fonte');
           row.appendChild(div);
           log.appendChild(row);
           scrollLog();
@@ -1150,14 +1455,23 @@
           return row;
         }
 
+        var lastEntry = null;
         function ask(question) {
           var q = question.trim();
           if (!q) return;
           addUser(q);
+          var formal = wantsFormal(q);
           var typing = showTyping();
           window.setTimeout(function () {
             typing.remove();
-            addLeo(findAnswer(q));
+            /* Base primeiro, sempre: só o fallback (sem casamento seguro)
+               poderia um dia seguir para uma IA. Pedido só de formato
+               reaproveita a última resposta, sem nova consulta. */
+            var entry = (formal !== null && lastEntry && isFormatOnly(q))
+              ? lastEntry
+              : findAnswer(q);
+            lastEntry = entry;
+            addLeo(entry, formal === true);
           }, 700);
         }
 
@@ -1172,7 +1486,7 @@
               body: [
                 'Pergunta do seu jeito — respondo com base legal, sem juridiquês.'
               ],
-              fonte: 'Base atualizada em 21/12/2026, só com fontes oficiais (legislação, STF, Senado, Receita e Fazenda/gov.br) — já com o adiamento da cobrança para 1º de março de 2027.'
+              fonte: 'Base com ' + KB.length + ' respostas prontas, atualizada em 21/12/2026, só com fontes oficiais — já com o adiamento da cobrança para 1º de março de 2027. Quer a versão formal, com referências destacadas? É só pedir.'
             });
           }, 550);
         }
