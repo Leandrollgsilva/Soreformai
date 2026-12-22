@@ -891,6 +891,20 @@
             'Cadastro de itens limpo, com NCM/NBS corretos, vira pré-requisito: item mal classificado significa alíquota errada e crédito errado.',
             'Os documentos fiscais eletrônicos devem conter as informações de tributação do IBS e da CBS por item, incluídos código de situação tributária e código de classificação tributária, nos termos da LC 214/2025 e das notas técnicas dos documentos fiscais eletrônicos.',
             'LC 214/2025, art. 60; notas técnicas dos documentos fiscais eletrônicos; Portaria Cotec nº 342/2026.'),
+          /* Emissão de nota é obrigação ACESSÓRIA; recolhimento é a
+             PRINCIPAL. Pergunta sobre emissão/NFS-e nunca pode cair na
+             resposta do adiamento da cobrança: o adiamento homologado no
+             STF é só do recolhimento, não da nota. */
+          E('nfse locacao|emissao de nfse|obrigacao de emissao|emitir nfse|locacao de moveis|locacao de bens moveis|locacao de veiculos|locacao de veiculo|aluguel de veiculo|aluguel de carro|locadora de veiculos|locadora|bens moveis|emissao de nota para locacao|nota para locacao|nfse continua|emissao continua',
+            'Sim — a emissão da NFS-e na locação de bens móveis e veículos continua a partir de 1º de janeiro de 2027; o adiamento para março é só do recolhimento, não da nota.',
+            'São obrigações diferentes: emitir a nota é obrigação acessória, recolher IBS e CBS é a obrigação principal. Deixe o emissor pronto para janeiro; em janeiro e fevereiro o recolhimento segue as regras de 2026, e a cobrança nova começa em 1º de março de 2027.',
+            'A exigência de emissão de NFS-e nas operações de locação de bens móveis, incluídos veículos, mantém-se a partir de 1º de janeiro de 2027, por se tratar de obrigação tributária acessória. O adiamento homologado pelo STF alcança a obrigação principal — o recolhimento da CBS e do IBS —, cujo início foi prorrogado para 1º de março de 2027, permanecendo janeiro e fevereiro de 2027 sob as regras de recolhimento de 2026.',
+            'CTN, art. 113, §§ 1º e 2º (obrigação principal e acessória); LC 214/2025, art. 60 (documento fiscal eletrônico); STF, ADIs 8.053 e 8.071, decisão de 21/12/2026 (adiamento do recolhimento).'),
+          E('obrigacao acessoria|obrigacoes acessorias|obrigacao principal|acessoria ou principal|emissao ou recolhimento|adiamento da nota|nota fiscal adiada|emissao adiada|adiamento vale para a nota|adiamento vale para nota|preciso emitir nota|emitir nota em janeiro|emissao em janeiro|documento fiscal em janeiro|acessoria continua|acessoria foi adiada',
+            'O adiamento para 1º de março de 2027 é do recolhimento, a obrigação principal — obrigação acessória, como emitir a nota, não foi adiada junto.',
+            'Recolher IBS e CBS é a obrigação principal; emitir o documento fiscal é a acessória, e uma não segue automaticamente o prazo da outra. Prepare a emissão para janeiro de 2027, mesmo com a cobrança nova só em março.',
+            'O adiamento homologado pelo STF prorroga o início da cobrança da CBS e do IBS para 1º de março de 2027, alcançando a obrigação tributária principal, consistente no recolhimento do tributo. As obrigações acessórias, como a emissão de documento fiscal eletrônico, não se confundem com a principal e mantêm os prazos próprios previstos na legislação.',
+            'CTN, art. 113, §§ 1º e 2º (obrigação principal e acessória); LC 214/2025, art. 60 (documento fiscal eletrônico); STF, ADIs 8.053 e 8.071, decisão de 21/12/2026 (adiamento do recolhimento).'),
           E('github|codigo da receita|calculadora oficial|receita federal calculadora|open source|licenca mit|codigo aberto',
             'Sim, a calculadora oficial da Receita é código aberto, publicada no GitHub sob licença MIT.',
             'Qualquer pessoa pode usar e incorporar o código, inclusive em produto comercial — é sobre esses repositórios que as calculadoras da Só ReformAI serão construídas.',
@@ -1548,7 +1562,7 @@
               body: [
                 'Pergunta do seu jeito — respondo com base legal, sem juridiquês.'
               ],
-              fonte: 'Base com ' + KB.length + ' respostas prontas, atualizada em 21/12/2026, só com fontes oficiais — já com o adiamento da cobrança para 1º de março de 2027. Quer a versão formal, com referências destacadas? É só pedir.'
+              fonte: 'Só com fontes oficiais'
             });
           }, 550);
         }
