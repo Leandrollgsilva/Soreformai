@@ -763,7 +763,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
         </button>
       </form>
-      <p class="chat-privacy">Não envie dados pessoais.</p>
+      <p class="chat-privacy"><strong>Não digite dados pessoais nem de clientes</strong> (nome, CPF, CNPJ, valores de contrato). Dúvidas fora da base do Leo são respondidas por uma IA do Google, que pode guardar e ler as perguntas.</p>
     </section>
     <script>
       (function () {
@@ -1622,6 +1622,16 @@
           return { lead: clean, rest: '' };
         }
 
+        /* Reforço de privacidade: CPF, CNPJ, e-mail e celular são apagados
+           antes de a pergunta sair do navegador (o Worker apaga de novo). */
+        function maskPersonalData(text) {
+          return String(text)
+            .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '[dado removido]')
+            .replace(/\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/g, '[dado removido]')
+            .replace(/\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g, '[dado removido]')
+            .replace(/\(?\b\d{2}\)?\s?9\d{4}-?\d{4}\b/g, '[dado removido]');
+        }
+
         function aiEntry(pergunta, formal, data) {
           var resposta = cleanAiText(data.resposta);
           var normas = Array.isArray(data.normas)
@@ -1634,6 +1644,9 @@
             p: parts.rest,
             formal: resposta,
             refs: normas,
+            fonte: 'Texto escrito por IA a partir da base do Leo' +
+              (data.base ? ' (atualizada em ' + cleanAiText(data.base) + ')' : '') +
+              ' — confira as normas antes de decidir.',
             ai: true,
             pergunta: pergunta,
             aiFormal: !!formal
@@ -1660,7 +1673,7 @@
           var opts = {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ pergunta: pergunta, formal: !!formal })
+            body: JSON.stringify({ pergunta: maskPersonalData(pergunta), formal: !!formal })
           };
           if (controller) opts.signal = controller.signal;
           fetch(LEO_AI_URL, opts)

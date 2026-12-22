@@ -1,0 +1,24 @@
+# Worker da IA ao vivo do Leo (Oráculo da Reforma).
+# A chave do Gemini NÃO fica aqui: ela entra como segredo GEMINI_API_KEY
+# (painel da Cloudflare ou `npx wrangler secret put GEMINI_API_KEY`).
+name = "leo-soreformai"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Modelo do Gemini. Troque aqui se o AI Studio indicar outro Flash-Lite.
+GEMINI_MODEL = "gemini-2.5-flash-lite"
+# Endereços extras autorizados a chamar o Worker, separados por vírgula
+# (os domínios soreformai.com.br e soreformai.com já estão no código).
+# Para testar no computador: "http://localhost:8080"
+ORIGENS_EXTRAS = "http://localhost:8080"
+
+# Limite por visitante: até 6 perguntas por minuto que cheguem à IA.
+# (A página já responde da base sem chamar o Worker quando a pergunta casa.)
+[[ratelimits]]
+name = "LIMITE"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 6
+  period = 60
