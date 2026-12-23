@@ -829,7 +829,7 @@
            última atualização aparece na saudação. A data definida na
            legislação (ex.: 1º/1/2027) é sempre a resposta de partida;
            decisão posterior entra como atualização sobre ela.
-           Última atualização: 22/12/2026 (incorporação das normas faltantes verificadas em fonte oficial: 43 respostas novas e 27 existentes com normas acrescidas, base de 136 respostas; cronograma de emissão da NFS-e dos Atos Conjuntos RFB/CGIBS nº 4/2026 e nº 7/2026; adiamento do recolhimento homologado no STF em 21/12/2026).
+           Última atualização: 23/12/2026 (incorporação dos Atos Conjuntos RFB/CGIBS nº 19, 20 e 21/2026 verificados em fonte oficial, base de 139 respostas; em 22/12/2026: 43 respostas novas e 27 existentes com normas acrescidas; cronograma de emissão da NFS-e dos Atos Conjuntos RFB/CGIBS nº 4/2026 e nº 7/2026; adiamento do recolhimento homologado no STF em 21/12/2026).
            Ao atualizar o card/cronograma, revisar também esta base. */
         /* Formato de resposta do Leo (aprovado):
            - padrão: 1ª frase = resposta clara e direta; 2ª frase só com a
@@ -974,7 +974,7 @@
             'Eu respondo só com base em fontes oficiais: legislação, STF, Senado, Receita Federal e Fazenda/gov.br.',
             'Manchete de portal não entra na minha base — se um fato ainda não saiu em fonte oficial, eu digo que está pendente em vez de repetir a notícia.',
             'As respostas são elaboradas exclusivamente a partir de fontes oficiais — Constituição Federal, EC 132/2023, LC 214/2025, atos do Senado Federal, do STF, da Receita Federal, do Ministério da Fazenda e do Comitê Gestor do IBS —, sem utilização de portais de notícias como fundamento.',
-            'Base atualizada em 22/12/2026, somente com fontes oficiais; Portal CGIBS — Atos Conjuntos.'),
+            'Base atualizada em 23/12/2026 (139 respostas), somente com fontes oficiais; Portal CGIBS — Atos Conjuntos.'),
           E('o que e a cbs|o que e cbs|significa cbs|contribuicao sobre bens',
             'A CBS é o tributo federal novo, que substitui PIS e Cofins a partir de março de 2027.',
             'Ela segue as mesmas regras do IBS — crédito amplo, preço por fora e alíquota uniforme com reduções listadas em lei.',
@@ -1585,14 +1585,41 @@
             'Roteie pelo documento: NF-e e NFC-e no Portal da Nota Fiscal Eletrônica (nfe.fazenda.gov.br, lista de Notas Técnicas); NFS-e na página RTC do Portal da NFS-e (gov.br/nfse, documentação técnica). Confira número, versão e data de implantação no ato técnico aprovador antes de ajustar o sistema: nota técnica é regra de emissão, obrigação acessória, não de recolhimento, obrigação principal.',
             'A documentação técnica dos documentos fiscais eletrônicos e das demais soluções da Reforma Tributária do Consumo é aprovada por Atos Técnicos Conjuntos da Secretaria Especial da Receita Federal do Brasil e do Comitê Gestor do IBS, disponibilizados no sítio oficial do CGIBS (cgibs.gov.br), página Atos Técnicos Conjuntos, e os arquivos técnicos são publicados nos portais oficiais de cada documento, como o Portal da Nota Fiscal Eletrônica e o Portal da NFS-e, devendo ser consultada a versão vigente na data da consulta.',
             'Portal do CGIBS (cgibs.gov.br), página Atos Técnicos Conjuntos RFB/CGIBS; Portal da NF-e (nfe.fazenda.gov.br); Portal da NFS-e (gov.br/nfse), documentação técnica RTC',
-            'portal-cgibs-atos-t-cnicos-conjuntos')
+            'portal-cgibs-atos-t-cnicos-conjuntos'),
+          /* Incorporação de 23/12/2026: Atos Conjuntos RFB/CGIBS
+             nº 19, 20 e 21/2026, textos integrais lidos nos PDFs
+             oficiais do CGIBS (DOU extra de 21/12/2026)
+             (base: 136 -> 139). */
+          // Fonte verificada: https://www.cgibs.gov.br/upload/arquivos/202612/22064506-ato-conjunto-rfb-cgibs-19-18-12-dou-1.pdf
+          E("taxas na importacao|base de calculo importacao taxas|taxa metrologica importacao|tfpc|tcif|taxa suframa importacao|taxa agropecuaria importacao|duimp outros componentes",
+            "Na importação de bens materiais, quatro grupos de taxas incidentes até a liberação também entram na base da CBS e do IBS: avaliação da conformidade e serviços metrológicos, TFPC do Exército, TCIF e Taxa de Serviços da Suframa e taxas de fiscalização/inspeção agropecuária.",
+            "Informe o valor em campo próprio da DUIMP ou da DIR, até o sistema reconhecer e ratear automaticamente; se a licença amparar mais de uma declaração, o valor inteiro vai para a base da primeira operação.",
+            "Integram a base de cálculo da CBS e do IBS na importação de bens materiais, quando incidentes até a liberação, a Taxa de Avaliação da Conformidade e a Taxa de Serviços Metrológicos (Lei nº 9.933/1999), a Taxa de Fiscalização dos Produtos Controlados pelo Exército (Lei nº 10.834/2003), a Taxa de Controle de Incentivos Fiscais e a Taxa de Serviços (Lei nº 13.451/2017) e as taxas de fiscalização, classificação e inspeção de produtos vegetais e de interesse agropecuário (Decreto-Lei nº 1.899/1981), informadas em campo próprio da DUIMP ou da DIR.",
+            "Ato Conjunto RFB/CGIBS nº 19/2026, arts. 1º a 3º; Decreto nº 12.955/2026 e Resolução CGIBS nº 6/2026, arts. 80, XIII e § 3º.",
+            "ato-conjunto-rfb-cgibs-n-19-2026-base-importacao"),
+
+          // Fonte verificada: https://cgibs.gov.br/upload/arquivos/202612/22064508-ato-conjunto-rfb-cgibs-20-18-12-dou-1.pdf
+          E("credito incorporacao imobiliaria|credito por empreendimento|alocacao de creditos imovel|cib-obra|centro de custo incorporadora|credito loteamento|contrapartida redutor credito",
+            "Incorporadora e loteadora alocam os créditos de CBS e IBS por empreendimento, cada um como centro de custo identificado pelo CIB-Obra (enquanto ele não opera, usa-se o CNO), emitindo NF-e ABI modelo 77 do tipo Alocação de Créditos.",
+            "Custo indireto é distribuído todo mês na proporção dos custos diretos de cada empreendimento, e crédito de compra para contrapartida que integra o redutor de ajuste não pode ser apropriado — se foi usado, estorna.",
+            "Na incorporação imobiliária e no parcelamento do solo, cada empreendimento é centro de custo distinto, identificado pelo CIB-Obra (CNO até sua efetiva operação), com alocação de créditos mediante NF-e ABI modelo 77; é vedada a apropriação de créditos sobre bens e serviços adquiridos para as contrapartidas que integram o redutor de ajuste.",
+            "Ato Conjunto RFB/CGIBS nº 20/2026, arts. 1º a 5º; Decreto nº 12.955/2026 e Resolução CGIBS nº 6/2026, arts. 365, § 1º, 375, 380, §§ 4º a 6º, 389 e 390.",
+            "ato-conjunto-rfb-cgibs-n-20-2026-creditos-incorporacao"),
+
+          // Fonte verificada: https://cgibs.gov.br/upload/arquivos/202612/22064508-ato-conjunto-rfb-cgibs-21-18-12-dou-1.pdf
+          E("recalculo redutor de ajuste|valor estimado redutor|recalculo conclusao obra|habite-se recalculo|contrapartida estimada|terreno percentual vendas redutor",
+            "Se o redutor de ajuste nasceu de valor estimado (contrapartida urbanística/ambiental futura ou terreno pago por percentual das vendas), a CBS e o IBS são recalculados até o último dia útil do mês seguinte à conclusão da obra (habite-se ou equivalente), e depois anualmente para o terreno.",
+            "O recálculo não muda o redutor já atribuído às unidades: a diferença vira recolhimento complementar, crédito ou restituição, com valores atualizados pelo IPCA; entrega parcial não dispara o recálculo, só a entrega final.",
+            "O recálculo da CBS e do IBS nas alienações de unidades de incorporação imobiliária ou parcelamento do solo com valor estimado no redutor de ajuste ocorre até o último dia útil do mês seguinte à conclusão da obra e, quanto ao terreno pago por percentual das vendas, anualmente até o último dia útil de dezembro, sem alterar o redutor atribuído às unidades, com diferenças recolhidas, apropriadas como crédito ou restituídas.",
+            "Ato Conjunto RFB/CGIBS nº 21/2026, arts. 1º a 8º e 13; Decreto nº 12.955/2026 e Resolução CGIBS nº 6/2026, arts. 375 e 375-A.",
+            "ato-conjunto-rfb-cgibs-n-21-2026-recalculo-redutor"),
         ];
 
         var FALLBACK = {
           a: 'Ainda não tenho uma resposta pronta e segura para essa formulação — e prefiro não chutar em matéria tributária.',
           p: 'Tente perguntar por um tema, como data de início, alíquota de 2027, crédito, Simples Nacional, split payment, Imposto Seletivo, nota fiscal ou cashback; para impacto na sua empresa, a aba Simulador estima com os seus números.',
           formal: 'Não há, na base atual, resposta fundamentada para a formulação apresentada. Recomenda-se reformular a consulta indicando o tema e o período pretendidos, para enquadramento nas normas oficiais aplicáveis.',
-          refs: 'Base do Leo atualizada em 22/12/2026, somente com fontes oficiais.'
+          refs: 'Base do Leo atualizada em 23/12/2026 (139 respostas), somente com fontes oficiais.'
         };
 
         function normalize(s) {
@@ -1654,17 +1681,35 @@
           var hasEmissaoTerm = /(emis|emit|nota|documento fiscal|nfse|nfs-e)/.test(q);
           var qTokens = {};
           tokens(question).forEach(function (t) { qTokens[t] = true; });
+          /* Pergunta em linguagem natural raramente repete a chave inteira:
+             um trecho contíguo dela (3+ palavras, 2+ de conteúdo) presente
+             na pergunta também vale como frase — senão "taxas na base de
+             cálculo na importação" cairia na resposta genérica de base de
+             cálculo, e "recalcula o redutor de ajuste" na de valor de
+             mercado do imóvel, em vez das entradas específicas. */
+          var qPad = ' ' + normalize(question).replace(/[^a-z0-9]+/g, ' ') + ' ';
           var best = null, bestScore = 0;
           KB.forEach(function (entry) {
             if (hasEmissaoTerm && entry.tag === 'adiamento-cobranca') return;
-            var score = 0, seen = {};
+            var score = 0, seen = {}, bestRun = 0;
             entry.keys.forEach(function (key) {
               var nk = normalize(key);
               if (q.indexOf(nk) !== -1) score += 8 + nk.split(' ').length * 5;
+              var words = nk.split(' ');
+              for (var len = words.length - 1; len >= 3 && len > bestRun; len--) {
+                for (var i = 0; i + len <= words.length; i++) {
+                  var run = words.slice(i, i + len).join(' ');
+                  if (tokens(run).length >= 2 && qPad.indexOf(' ' + run + ' ') !== -1) {
+                    bestRun = len;
+                    break;
+                  }
+                }
+              }
               tokens(key).forEach(function (t) {
                 if (qTokens[t] && !seen[t]) { seen[t] = true; score += 2 + (IDF[t] || 1) * 2; }
               });
             });
+            if (bestRun) score += 8 + bestRun * 5;
             if (score > bestScore) { bestScore = score; best = entry; }
           });
           /* Só responde da base com casamento seguro; abaixo disso, quem
