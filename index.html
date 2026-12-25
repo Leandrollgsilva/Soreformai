@@ -529,7 +529,7 @@
         <section class="section" id="fontes">
           <div class="section-head">
             <h2>Confira na fonte oficial</h2>
-            <p>Tudo o que está nesta página pode ser verificado nestes documentos — <strong>só fontes oficiais</strong> (Planalto, Senado, STF, Receita Federal e Fazenda/gov.br). É dessa base oficial que o Leo responde. O card de notícias logo abaixo é outra coisa: ali só repostamos manchetes dos sites de notícias, com link para a matéria original. Atualizado em 23 de dezembro de 2026.</p>
+            <p>Tudo o que está nesta página pode ser verificado nestes documentos — <strong>só fontes oficiais</strong> (Planalto, Senado, STF, Receita Federal e Fazenda/gov.br). É dessa base oficial que o Leo responde. O card de notícias logo abaixo é outra coisa: ali só repostamos manchetes dos sites de notícias, com link para a matéria original. Atualizado em 25 de dezembro de 2026.</p>
           </div>
           <ul class="sources">
             <li>
@@ -555,6 +555,14 @@
             <li>
               <span><span class="src-name">Cronograma oficial da RFB — Ato Conjunto RFB/CGIBS nº 27/2026</span> <span class="src-desc">— prazos de emissão dos documentos fiscais eletrônicos, atualizado em 23/12/2026: novas hipóteses de NFS-e (locações, bens imateriais e condomínios) a partir de 1º de março de 2027</span></span>
               <a href="https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma" target="_blank" rel="noopener">Receita ↗</a>
+            </li>
+            <li>
+              <span><span class="src-name">Atos Conjuntos RFB/CGIBS nº 24, 25 e 26/2026</span> <span class="src-desc">— de 22/12/2026, publicados no CGIBS em 23/12/2026: habilitação para suspensão na exportação, percentuais do valor de referência de imóveis e suspensão para insumos petroquímicos</span></span>
+              <a href="https://cgibs.gov.br/atos-conjuntos" target="_blank" rel="noopener">CGIBS ↗</a>
+            </li>
+            <li>
+              <span><span class="src-name">Receita Federal — canal do PNCT 2027</span> <span class="src-desc">— manifestações técnicas de conformidade de entidades representativas e do CFC, aberto em 24/12/2026</span></span>
+              <a href="https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-canal-para-receber-manifestacoes-tecnicas-de-conformidade-no-ambito-do-pnct-2027" target="_blank" rel="noopener">Receita ↗</a>
             </li>
             <li>
               <span><span class="src-name">Portaria Cotec nº 342/2026</span> <span class="src-desc">— autoriza a publicação das calculadoras da Receita no GitHub, licença MIT</span></span>
@@ -1633,13 +1641,42 @@
             "O recálculo da CBS e do IBS nas alienações de unidades de incorporação imobiliária ou parcelamento do solo com valor estimado no redutor de ajuste ocorre até o último dia útil do mês seguinte à conclusão da obra e, quanto ao terreno pago por percentual das vendas, anualmente até o último dia útil de dezembro, sem alterar o redutor atribuído às unidades, com diferenças recolhidas, apropriadas como crédito ou restituídas.",
             "Ato Conjunto RFB/CGIBS nº 21/2026, arts. 1º a 8º e 13; Decreto nº 12.955/2026 e Resolução CGIBS nº 6/2026, arts. 375 e 375-A.",
             "ato-conjunto-rfb-cgibs-n-21-2026-recalculo-redutor"),
+          /* Atualização de 25/12/2026: Atos Conjuntos RFB/CGIBS
+             nº 24, 25 e 26/2026 (de 22/12/2026, publicados no CGIBS
+             em 23/12/2026; textos oficiais CGIBS/DOU) e canal de
+             manifestações técnicas do PNCT 2027 (Receita, 24/12/2026)
+             (base: 139 -> 143). */
+          E("comercial exportadora suspensao|habilitacao exportadora cbs|empresa comercial exportadora ibs|produto agropecuario in natura suspensao|industrializacao exportacao suspensao|oea habilitada marco 2027|ato conjunto 24",
+            "A suspensão de CBS e IBS no fornecimento com fim específico de exportação a empresa comercial exportadora — e no fornecimento de produtos agropecuários in natura a contribuinte do regime regular que industrialize para exportar — depende de habilitação conjunta da Receita Federal e do CGIBS.",
+            "Exceção de transição: as comerciais exportadoras certificadas no Programa OEA já ficam habilitadas de 1º/01 a 31/03/2027, sob verificação posterior dos demais requisitos; a partir de 01/04/2027, só vale a habilitação regular. O pedido é protocolado na Receita, em processo eletrônico compartilhado com o CGIBS, e a suspensão só produz efeitos da publicação do ato específico de habilitação.",
+            "A habilitação para fruição da suspensão do pagamento da CBS e do IBS nas hipóteses do Ato Conjunto RFB/CGIBS nº 24/2026 é concedida por ato conjunto da RFB e do CGIBS, mediante verificação dos requisitos dos arts. 97 e 99 dos regulamentos, incluído patrimônio líquido mínimo de R$ 1.000.000,00 na hipótese da empresa comercial exportadora; as comerciais exportadoras certificadas no Programa OEA ficam habilitadas, sob condição resolutória, de 1º de janeiro a 31 de março de 2027, dependendo a fruição posterior de habilitação regular.",
+            "Ato Conjunto RFB/CGIBS nº 24/2026, arts. 1º a 9º; Decreto nº 12.955/2026 e Resolução CGIBS nº 6/2026, arts. 97, 99 a 101.",
+            "ato-conjunto-rfb-cgibs-n-24-2026-exportacao"),
+          E("locacao abaixo mercado valor referencia|aluguel nao oneroso base calculo|percentual valor referencia imovel|usufruto valor mercado cbs|direito real valor referencia|ato conjunto 25|locacao residencial percentual referencia",
+            "Na locação, cessão ou arrendamento não oneroso ou abaixo do mercado, quando não dá para apurar o valor de mercado pelo critério principal, a base mensal é um percentual do valor de referência do imóvel no CIB: residencial de 0,35% a 0,80% ao mês; não residencial de 0,45% a 1,00%; rural em arrendamento ou parceria tributável de 0,30% a 0,65%.",
+            "Para direitos reais, o ato fixa percentuais próprios sobre o valor de referência — por exemplo, direito de superfície e concessão de uso 50%, usufruto temporário 33% e usufruto vitalício de 33% a 50% conforme a idade. Percentual dentro da faixa não impede o fisco de arbitrar outro na mesma faixa, com decisão fundamentada.",
+            "Nas operações não onerosas ou a valor inferior ao de mercado de locação, cessão e arrendamento de bens imóveis, bem como de constituição, transmissão ou cessão de direitos reais, o valor de mercado como base de cálculo da CBS e do IBS é determinado pelos limites e parâmetros percentuais sobre o valor de referência fixados no Ato Conjunto RFB/CGIBS nº 25/2026, revisados anualmente pela RFB e pelo CGIBS.",
+            "Ato Conjunto RFB/CGIBS nº 25/2026, arts. 1º a 8º; Decreto nº 12.955/2026 e Resolução CGIBS nº 6/2026, art. 364, §§ 7º a 9º.",
+            "ato-conjunto-rfb-cgibs-n-25-2026-valor-referencia-imovel"),
+          E("nafta suspensao cbs|central petroquimica suspensao|hidrocarboneto petroquimica ibs|insumo petroquimico suspensao|ato conjunto 26|condensado petroquimica",
+            "CBS e IBS ficam suspensos no fornecimento e na importação de hidrocarbonetos líquidos não combustíveis de petróleo ou gás natural — inclusive nafta e condensado — adquiridos por central petroquímica habilitada para uso como insumo no processo industrial petroquímico.",
+            "A habilitação é prévia, por estabelecimento, com autorização da ANP, regularidade cadastral e fiscal e controle de estoques e produção. O insumo deve ser utilizado em até 6 meses da entrada, com balanço de massa mensal; desvio de finalidade, uso fora do prazo ou perda acima do limite obriga a recolher CBS e IBS com juros e multa de mora. Mistura mecânica para gasolina ou diesel não é uso petroquímico protegido: é corrente do regime de combustíveis.",
+            "A suspensão da CBS e do IBS nas operações com hidrocarbonetos líquidos derivados de petróleo não combustíveis ou de gás natural, inclusive nafta, adquiridos por centrais petroquímicas habilitadas para utilização como insumo pela indústria petroquímica observa as hipóteses, critérios e condições do Ato Conjunto RFB/CGIBS nº 26/2026, com efeitos para fatos geradores a partir de 1º de janeiro de 2027, sem prejuízo do adiamento geral da cobrança para 1º de março de 2027.",
+            "Ato Conjunto RFB/CGIBS nº 26/2026, arts. 1º a 11; Decreto nº 12.955/2026 e Resolução CGIBS nº 6/2026, art. 259, §§ 2º e 3º.",
+            "ato-conjunto-rfb-cgibs-n-26-2026-petroquimica"),
+          E("manifestacao tecnica conformidade|canal manifestacao pnct|manifestacoes tecnicas pnct 2027|entidade representativa duvida cbs|cfc manifestacao tecnica",
+            "A Receita Federal abriu, em 24/12/2026, o canal de manifestações técnicas de conformidade do PNCT 2027 para dúvidas relevantes de interpretação e aplicação da legislação da CBS.",
+            "Não é consulta individual do contribuinte: podem apresentar as entidades representativas de categorias econômicas responsáveis pela indicação de representantes dos contribuintes nos órgãos de julgamento administrativo do IBS e da CBS, e o Conselho Federal de Contabilidade (CFC), por processo digital com formulário próprio, à Receita Federal ou ao CGIBS. As manifestações podem subsidiar normas, orientações e harmonização interpretativa.",
+            "No âmbito do Programa Nacional de Conformidade Tributária — PNCT 2027, as entidades representativas de categorias econômicas indicadas e o Conselho Federal de Contabilidade podem apresentar manifestações técnicas de conformidade sobre dúvidas relevantes de interpretação e aplicação da legislação da CBS, por meio de processo digital e formulário próprio dirigido à Receita Federal ou ao CGIBS, conforme divulgado pela Receita Federal em 24 de dezembro de 2026.",
+            "Receita Federal (gov.br), notícia de 24/12/2026 sobre o canal de manifestações técnicas do PNCT 2027; Ato Conjunto RFB/CGIBS nº 9/2026 (PNCT 2027).",
+            "receita-canal-manifestacoes-pnct-2027"),
         ];
 
         var FALLBACK = {
           a: 'Ainda não tenho uma resposta pronta e segura para essa formulação — e prefiro não chutar em matéria tributária.',
           p: 'Tente perguntar por um tema, como data de início, alíquota de 2027, crédito, Simples Nacional, split payment, Imposto Seletivo, nota fiscal ou cashback; para impacto na sua empresa, a aba Simulador estima com os seus números.',
           formal: 'Não há, na base atual, resposta fundamentada para a formulação apresentada. Recomenda-se reformular a consulta indicando o tema e o período pretendidos, para enquadramento nas normas oficiais aplicáveis.',
-          refs: 'Base do Leo atualizada em 23/12/2026 (139 respostas), somente com fontes oficiais.'
+          refs: 'Base do Leo atualizada em 25/12/2026 (143 respostas), somente com fontes oficiais.'
         };
 
         function normalize(s) {
