@@ -247,6 +247,30 @@ export default {
     if (request.method !== "POST") {
       return responderJson({ erro: "use POST" }, 405, origem);
     }
+
+    // Cadastro opcional (nome + e-mail) gravado no KV CADASTROS.
+    if (new URL(request.url).pathname === "/cadastro") {
+      if (!env.CADASTROS) {
+        return responderJson({ erro: "cadastro ainda não configurado" }, 503, origem);
+      }
+      let dados;
+      try {
+        dados = await request.json();
+      } catch (_) {
+        return responderJson({ erro: "JSON inválido" }, 400, origem);
+      }
+      const nome = typeof dados?.nome === "string" ? dados.nome.trim().slice(0, 120) : "";
+      const email = typeof dados?.email === "string" ? dados.email.trim().toLowerCase().slice(0, 160) : "";
+      if (!nome || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return responderJson({ erro: "nome ou e-mail inválido" }, 400, origem);
+      }
+      await env.CADASTROS.put(
+        email,
+        JSON.stringify({ nome, email, data: new Date().toISOString() })
+      );
+      return responderJson({ ok: true }, 200, origem);
+    }
+
     if (!env.GEMINI_API_KEY) {
       return responderJson({ erro: "secret GEMINI_API_KEY não configurado" }, 502, origem);
     }
