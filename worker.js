@@ -119,6 +119,7 @@ BASE CURADA (fatos oficiais resumidos; use só isto e a legislação citada)
   • Canal de manifestações técnicas do PNCT 2027: Receita Federal divulgou em 24/12/2026 formulário/processo digital para manifestações técnicas de conformidade sobre dúvidas relevantes de interpretação/aplicação da CBS, apresentadas à RFB ou ao CGIBS apenas por entidades representativas de categorias econômicas que indicam representantes dos contribuintes nos órgãos de julgamento administrativo do IBS/CBS e pelo Conselho Federal de Contabilidade (CFC); não é consulta individual. Podem subsidiar normas, orientações e harmonização interpretativa.
   • Ato Conjunto RFB/CGIBS nº 28/2026 (conformidade jan–fev/2027): Ato de 29/12/2026, publicado no CGIBS em 29/12/2026, estende o Programa de Conformidade de 2026 (Ato Conjunto nº 5/2026) a 01/01–28/02/2027 enquanto perdurarem os efeitos da decisão que homologou o acordo nas ADIs 8.053 e 8.071 (art. 1º); prazo para retificar inconsistências comunicadas fixado em 28/02/2027 (art. 2º). Proteção na obrigação acessória durante o adiamento; cobrança segue em 01/03/2027.
   • Ato Conjunto RFB/CGIBS nº 29/2026 (alíquotas de 2027): Ato de 29/12/2026, publicado no CGIBS em 29/12/2026, detalha as alíquotas de CBS/IBS de 2027: referência da CBS 10,5% (Resolução do Senado nº 61/2026), aplicável reduzida de 0,1 ponto — 10,4% na regra geral na ausência de lei específica (arts. 2º e 3º); IBS 0,05% estadual + 0,05% municipal, distrital pela soma (art. 4º). Agregadas: serviços financeiros especificados 10,85% (8,85% com ISS), FGTS especificado 1%, incorporação no regime especial 2,08%/0,53%, parcelamento do solo e locação/cessão/arrendamento de imóvel dos optantes especificados 3,65% (art. 5º). Redutor uniforme de 39,7% sobre CBS e IBS nas contratações da administração pública direta, autarquias e fundações, cumulativo com reduções de regimes (art. 6º). Arredondamento de alíquotas reduzidas ao milésimo de ponto percentual mais próximo, para cima no empate (art. 7º). Destaque em jan–fev/2027 segue como teste, sem recolhimento; cobrança em 01/03/2027 pelo acordo homologado no STF.
+  • Resolução CGSN nº 200/2026 (Simples jan–fev/2027): De 28/12/2026, divulgada pela Receita Federal em 30/12/2026, suspende de 01/01 a 28/02/2027 os dispositivos das Resoluções CGSN nº 186, 190, 196 e 199/2026 que alteram a tributação pela cobrança de IBS/CBS; Simples segue com tabelas de 2026 em janeiro e fevereiro, mudanças da reforma para 01/03/2027. Não suspensos: fim do regime de caixa, opções pelo Simples e pelo regime regular feitas em 2026 (efeitos do regime regular desde 01/03/2027, sem nova opção) e sublimite único de R$ 3,6 milhões para ICMS/ISS no Simples. Na mesma data a Receita Federal divulgou a plataforma de Perguntas e Respostas da reforma com o CFC (portal Conexão RTC), orientação com curadoria técnica, sem substituir a legislação.
   • Receita Federal — habilitação de exportadoras (29/12/2026): orientação oficial sobre o Ato Conjunto nº 24/2026: comerciais exportadoras certificadas no Programa OEA até 31/12/2026, com patrimônio líquido de pelo menos R$ 1 milhão e demais requisitos, habilitadas automaticamente de 01/01 a 31/03/2027, sem requerimento prévio; a partir de 01/04/2027, habilitação específica solicitável à RFB desde 01/01/2027. Adquirente de produto agropecuário in natura para industrializar e exportar: sem exigência de OEA e sem habilitação automática; requerimento por processo administrativo eletrônico, patrimônio líquido mínimo de R$ 1 milhão e receita de exportações superior a 30% da receita bruta total de venda de bens e serviços nos três anos-calendário anteriores.
   • Ato Técnico Conjunto RFB/SUFIS/CGIBS/DIRETORIA-EXECUTIVA nº 13/2026: De 30/11/2026, aprova documentação técnica de DF-e (NF-e/NFC-e NT 2026.005 v1.01, 2026.006 v1.02 e 2026.008 v1.02; CT-e, BP-e, NFCom, NF3e, NFAg e NFGas), da NFS-e (NT SE/CGNFS-e 009 v1.02, Anexo VI v1.04.02) e da DeRE (manual, leiautes, tabelas, validações e XSD v1.4.0). ERP/emissor precisa seguir essas versões para Simples, vinculação ao pagamento, valor líquido, NFS-e e DeRE; é obrigação acessória, não muda data d
   • Ato Técnico Conjunto RFB/SUFIS/CGIBS/DIRETORIA-EXECUTIVA nº 14/2026: De 03/12/2026, aprova NF-e/NFC-e NT 2025.002-RTC v1.60, NT 2026.011 Eventos v1.00, NT 2026.010 DANFE RTC v1.10, Manual DANFE NFC-e/QR Code v6.1 e BP-e NT 2026.006 Confirmação do Embarque v1.00. Atualizar emissor NF-e/NFC-e, eventos, DANFE e BP-e; não confundir aprovação técnica com início de cobrança.
@@ -247,30 +248,6 @@ export default {
     if (request.method !== "POST") {
       return responderJson({ erro: "use POST" }, 405, origem);
     }
-
-    // Cadastro opcional (nome + e-mail) gravado no KV CADASTROS.
-    if (new URL(request.url).pathname === "/cadastro") {
-      if (!env.CADASTROS) {
-        return responderJson({ erro: "cadastro ainda não configurado" }, 503, origem);
-      }
-      let dados;
-      try {
-        dados = await request.json();
-      } catch (_) {
-        return responderJson({ erro: "JSON inválido" }, 400, origem);
-      }
-      const nome = typeof dados?.nome === "string" ? dados.nome.trim().slice(0, 120) : "";
-      const email = typeof dados?.email === "string" ? dados.email.trim().toLowerCase().slice(0, 160) : "";
-      if (!nome || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        return responderJson({ erro: "nome ou e-mail inválido" }, 400, origem);
-      }
-      await env.CADASTROS.put(
-        email,
-        JSON.stringify({ nome, email, data: new Date().toISOString() })
-      );
-      return responderJson({ ok: true }, 200, origem);
-    }
-
     if (!env.GEMINI_API_KEY) {
       return responderJson({ erro: "secret GEMINI_API_KEY não configurado" }, 502, origem);
     }
